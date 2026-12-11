@@ -30,6 +30,12 @@ import { PRACTICE as SOCIAL_COLLOCATIONS } from "../socialCollocations/data";
 import { PRACTICE as MONEY_CAREER } from "../moneyCareer/data";
 import { PRACTICE as COMPARATIVES } from "../comparatives/data";
 import { PRACTICE as PAST_PROGRESSIVE } from "../pastProgressive/data";
+import { PRACTICE as COUNTABLE_NOUNS } from "../countableNouns/data";
+import { PRACTICE as QUANTIFIERS } from "../quantifiers/data";
+import { PRACTICE as ENOUGH } from "../enough/data";
+import { PRACTICE as COMPARATIVE_ADJECTIVES } from "../comparativeAdjectives/data";
+import { PRACTICE as INDEFINITE_PRONOUNS } from "../indefinitePronouns/data";
+import { PRACTICE as USED_TO } from "../usedTo/data";
 import { VERB_BANK } from "../verbFinder/data";
 
 const sentence = pts => pts.map(p => typeof p === "string" ? p : p.r === "zero" ? "" : p.t).join("").replace(/\s+/g, " ");
@@ -91,6 +97,12 @@ function verbBankQuestions(v) {
 
 export const MODULE_QUESTIONS = [
   ...PAST_PROGRESSIVE.map(row => ({ ...row, topic: "pastProgressive" })),
+  ...COUNTABLE_NOUNS.map(row => ({ ...row, topic: "countableNouns" })),
+  ...QUANTIFIERS.map(row => ({ ...row, topic: "quantifiers" })),
+  ...ENOUGH.map(row => ({ ...row, topic: "enough" })),
+  ...COMPARATIVE_ADJECTIVES.map(row => ({ ...row, topic: "comparativeAdjectives" })),
+  ...INDEFINITE_PRONOUNS.map(row => ({ ...row, topic: "indefinitePronouns" })),
+  ...USED_TO.map(row => ({ ...row, topic: "usedTo" })),
   ...SIMPLE_PAST.map(row => ({ ...row, topic: "simplePast" })),
   ...GOING_TO.map(row => ({ ...row, topic: "goingTo" })),
   ...SOCIAL_COLLOCATIONS.map(row => ({ ...row, topic: "socialCollocations" })),

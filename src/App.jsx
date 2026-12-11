@@ -53,6 +53,12 @@ import NaturalFeaturesSection from "./features/naturalFeatures/NaturalFeaturesSe
 import ReviewOfTensesSection from "./features/reviewOfTenses/ReviewOfTensesSection";
 import NovemberExamSection from "./features/novemberExam/NovemberExamSection";
 import PastProgressiveSection from "./features/pastProgressive/PastProgressiveSection";
+import CountableNounsSection from "./features/countableNouns/CountableNounsSection";
+import QuantifiersSection from "./features/quantifiers/QuantifiersSection";
+import EnoughSection from "./features/enough/EnoughSection";
+import ComparativeAdjectivesSection from "./features/comparativeAdjectives/ComparativeAdjectivesSection";
+import IndefinitePronounsSection from "./features/indefinitePronouns/IndefinitePronounsSection";
+import UsedToSection from "./features/usedTo/UsedToSection";
 import VerbFinderSection from "./features/verbFinder/VerbFinderSection";
 import Footer              from "./components/Footer";
 import BackToTop           from "./components/BackToTop";
@@ -95,6 +101,12 @@ const SECTIONS = {
   reviewOfTenses: ReviewOfTensesSection,
   novemberExam: NovemberExamSection,
   pastProgressive: PastProgressiveSection,
+  countableNouns: CountableNounsSection,
+  quantifiers: QuantifiersSection,
+  enough: EnoughSection,
+  comparativeAdjectives: ComparativeAdjectivesSection,
+  indefinitePronouns: IndefinitePronounsSection,
+  usedTo: UsedToSection,
   verbFinder: VerbFinderSection,
   fruits:         FruitsSection,
   plural:         PluralSection,
