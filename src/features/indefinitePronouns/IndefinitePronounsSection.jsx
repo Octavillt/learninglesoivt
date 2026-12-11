@@ -6,6 +6,7 @@ import Legend from "../../components/Legend";
 import ExampleCard from "../../components/ExampleCard";
 import { C } from "../../styles/colors";
 import { COLUMNS, ROWS, EXAMPLES, RULES, VOCAB, MISTAKES, GUIDED_CHOOSE } from "./data";
+import "./indefinitePronouns.css";
 
 const COLOR = "#2DD4BF";
 const card = { background: "var(--surface, #1e293b)", borderRadius: "10px", padding: "12px 16px", marginBottom: "8px" };
@@ -56,7 +57,7 @@ export default function IndefinitePronounsSection() {
       <Legend roles={["indef", "verb", "s3", "neg", "aux", "verb_be"]} />
 
       <RuleBox icon="📋" rule="La tabla: some / no / any / every" color={COLOR}>
-        <div style={{ overflowX: "auto", maxWidth: "100%" }}>
+        <div className="indef-pronouns-table" style={{ overflowX: "auto", maxWidth: "100%" }}>
           <table lang="en" style={{ width: "100%", minWidth: "600px", borderCollapse: "collapse", fontSize: "14px" }}>
             <thead>
               <tr>
@@ -94,6 +95,37 @@ export default function IndefinitePronounsSection() {
               ))}
             </tbody>
           </table>
+        </div>
+        <div className="indef-pronouns-cards">
+          {ROWS.map(row => (
+            <div key={row.prefix} style={{ ...card, marginBottom: 0, borderLeft: `3px solid ${COLOR}` }}>
+              <div style={{ display: "flex", alignItems: "baseline", flexWrap: "wrap", gap: "4px 10px" }}>
+                <span style={{
+                  display: "inline-block", background: C.indef.bg, color: C.indef.fg,
+                  fontWeight: 800, padding: "2px 8px", borderRadius: "6px",
+                }}>
+                  {row.prefix}
+                </span>
+                <span lang="es" style={{ ...translation, marginTop: 0 }}>{row.use}</span>
+                {row.prefix === "any" && (
+                  <span lang="en" style={{ color: "#f87171", fontSize: "12px", fontWeight: 700 }}>↓ question / negative</span>
+                )}
+              </div>
+              <div style={{ marginTop: "8px" }}>
+                {COLUMNS.map(col => (
+                  <div key={col.key} style={{ padding: "8px 0", borderTop: "1px solid var(--border, #334155)" }}>
+                    <div style={{ ...translation, marginTop: 0, fontWeight: 700 }}>
+                      {col.title} ({col.meaning})
+                    </div>
+                    <div lang="en" style={{ color: "#f8fafc", fontSize: "15px", marginTop: "2px" }}>
+                      <PrefixedWord word={row[col.key][0]} prefix={row.prefix} />
+                    </div>
+                    <div lang="es" style={translation}>{row[col.key][1]}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </RuleBox>
 
