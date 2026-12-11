@@ -24,12 +24,12 @@ beforeEach(() => localStorage.clear());
 afterEach(() => vi.useRealTimers());
 
 describe("Básico VI — datos del módulo", () => {
-  it("ubica Básico VI después de Básico V y antes de Verbos y el Quiz, con Pasado progresivo como sección", () => {
+  it("ubica Básico VI después de Básico V y antes de Verbos y el Quiz, con Pasado progresivo como primera sección", () => {
     const ids = LEVELS.map(level => level.id);
     expect(ids.indexOf("basico6")).toBe(ids.indexOf("basico5") + 1);
     expect(ids.indexOf("verbos")).toBe(ids.indexOf("basico6") + 1);
     expect(ids.at(-1)).toBe("quiz");
-    expect(TOPICS_BASICO6.map(topic => topic.id)).toEqual(["pastProgressive"]);
+    expect(TOPICS_BASICO6.map(topic => topic.id)).toEqual(["pastProgressive", "countableNouns", "quantifiers", "enough", "comparativeAdjectives", "indefinitePronouns", "usedTo"]);
     expect(TOPICS_BASICO6[0].availableUntil).toBeUndefined();
     const level = LEVELS.find(item => item.id === "basico6");
     expect(level).toMatchObject({ label: "Básico VI", available: true });
@@ -90,7 +90,7 @@ describe("Básico VI — datos del módulo", () => {
     expect(MODULE_QUESTIONS.filter(question => question.topic === "pastProgressive")).toHaveLength(PRACTICE.length);
     expect(QUIZ_LEVELS.map(level => level.id)).toContain("basico6");
     expect(getByTopic("pastProgressive", "basico6")).toHaveLength(PRACTICE.length);
-    expect(getByTopic("mixed", "basico6").every(question => question.topic === "pastProgressive")).toBe(true);
+    expect(getByTopic("mixed", "basico6").every(question => TOPICS_BASICO6.some(topic => topic.id === question.topic))).toBe(true);
   });
 
   it("acepta contracciones y formas completas, y rechaza los errores del tema", () => {
@@ -105,13 +105,13 @@ describe("Básico VI — datos del módulo", () => {
 });
 
 describe("Básico VI — contenido visible", () => {
-  it("habilita Básico VI y abre Pasado progresivo como única sección del módulo", () => {
+  it("habilita Básico VI y abre Pasado progresivo como primera sección del módulo", () => {
     render(<App />);
     expect(screen.getByRole("button", { name: "Básico VI", exact: true })).toBeEnabled();
     openBasicoVI();
     expect(screen.getByRole("heading", { level: 1, name: "🎓 English — Básico VI" })).toBeInTheDocument();
     const navigation = within(screen.getByRole("navigation", { name: "Temas del módulo" }));
-    expect(navigation.getAllByRole("button").map(button => button.textContent)).toEqual([LABEL]);
+    expect(navigation.getAllByRole("button").map(button => button.textContent)).toEqual(TOPICS_BASICO6.map(topic => topic.label));
     expect(screen.getByRole("heading", { level: 2, name: HEADING })).toBeInTheDocument();
   });
 
@@ -168,6 +168,8 @@ describe("Básico VI — navegación, búsqueda y Quiz", () => {
   it("cierra Básico VI con el puente del módulo y el repaso de todos los módulos", () => {
     render(<App />);
     openBasicoVI();
+    const navigation = within(screen.getByRole("navigation", { name: "Temas del módulo" }));
+    fireEvent.click(navigation.getByRole("button", { name: TOPICS_BASICO6.at(-1).label, exact: true }));
     expect(screen.getByRole("main")).toHaveTextContent(LEVELS.find(level => level.id === "basico6").outcome);
     expect(screen.getByRole("button", { name: "Repasar todos los módulos →" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Continuar con/ })).not.toBeInTheDocument();
