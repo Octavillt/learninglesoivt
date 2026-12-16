@@ -30,7 +30,7 @@ export default function OverviewPanel({ onGo }) {
           </button>
         ))}
       </div>
-      <p>También hay una pestaña <strong>Extras</strong> con lo demás que quedó escrito en el salón: los adjetivos <strong>-ed / -ing</strong> y el <strong>orden de adjetivos</strong> de la cinta verde.</p>
+      <p>También hay una pestaña <strong>Extras</strong> con dos temas de apoyo: los adjetivos <strong>-ed / -ing</strong> y el <strong>orden de adjetivos</strong>.</p>
 
       <SectionTitle color={COLOR}>Cómo estudiar con este módulo</SectionTitle>
       <Guide title="Plan de 4 pasos" icon="🧭">

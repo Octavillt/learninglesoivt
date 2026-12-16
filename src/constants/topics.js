@@ -63,6 +63,12 @@ export const TOPICS_BASICO5 = [
 
 export const TOPICS_BASICO6 = [
   { id: "pastProgressive", label: "⏳ Pasado progresivo", english: "Past Progressive / Continuous", color: "#C084FC", stage: "Contar lo que estaba pasando" },
+  { id: "countableNouns", label: "🧂 Contables e incontables", english: "Countable & Uncountable Nouns", color: "#FB923C", stage: "Hablar de cantidades" },
+  { id: "quantifiers", label: "🥕 Cuantificadores", english: "Quantifiers", color: "#F472B6", stage: "Hablar de cantidades" },
+  { id: "enough", label: "✋ Enough y not enough", english: "Enough / Not enough", color: "#4ADE80", stage: "Hablar de cantidades" },
+  { id: "comparativeAdjectives", label: "📏 Comparativos: cortos y largos", english: "Comparatives — Short & Long Adjectives", color: "#38BDF8", stage: "Comparar dos personas, animales o cosas" },
+  { id: "indefinitePronouns", label: "👥 Pronombres indefinidos", english: "Indefinite Pronouns", color: "#2DD4BF", stage: "Hablar sin ser específico" },
+  { id: "usedTo", label: "🕰️ Used to: hábitos del pasado", english: "Used to — Past Habits", color: "#FBBF24", stage: "Contar hábitos del pasado" },
 ];
 
 // Módulo de consulta (no de estudio): reúne todos los verbos de la plataforma.

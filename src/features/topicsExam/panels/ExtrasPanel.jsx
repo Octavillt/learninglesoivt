@@ -7,7 +7,7 @@ export default function ExtrasPanel() {
   return (
     <>
       <Callout icon="🎯" title="Por qué está aquí">
-        Estos dos temas no aparecen en la lista de <em>Exam topics</em>, pero sí están escritos en el salón: los adjetivos <strong>-ed / -ing</strong> en el pizarrón y el <strong>orden de adjetivos</strong> en la cinta verde de arriba. Vale la pena repasarlos.
+        Estos dos temas no aparecen en la lista de <em>Exam topics</em>, pero ayudan a describir mejor: los adjetivos <strong>-ed / -ing</strong> y el <strong>orden de adjetivos</strong>. Vale la pena repasarlos.
       </Callout>
 
       <SectionTitle color={COLOR}>Sentimientos: cómo decir cómo te sientes</SectionTitle>
@@ -36,7 +36,7 @@ export default function ExtrasPanel() {
         Una persona puede provocar el sentimiento: <strong>He is boring</strong> = Él es aburrido (aburre a los demás) ≠ <strong>He is bored</strong> = Él está aburrido.
       </Callout>
 
-      <SectionTitle color={COLOR}>Orden de adjetivos — la cinta verde</SectionTitle>
+      <SectionTitle color={COLOR}>Orden de adjetivos</SectionTitle>
       <p>Cuando pones <strong>varios adjetivos antes de un sustantivo</strong>, el inglés suele seguir este orden. Además, en inglés el adjetivo va <strong>antes</strong> del sustantivo: en español “un carro rojo”, en inglés <strong>a red car</strong>.</p>
       <div className="exam-order">
         {ADJECTIVE_ORDER.map(([label, what]) => (
@@ -48,7 +48,7 @@ export default function ExtrasPanel() {
         <ol>
           <li>Escribe el sustantivo al final: <strong>… car</strong>.</li>
           <li>Clasifica cada adjetivo: <em>nice</em> = opinión, <em>big</em> = tamaño, <em>new</em> = edad.</li>
-          <li>Acomódalos en el orden de la cinta: <strong>a nice big new car</strong> — un carro bonito, grande y nuevo.</li>
+          <li>Acomódalos en ese orden: <strong>a nice big new car</strong> — un carro bonito, grande y nuevo.</li>
         </ol>
         <p><strong>a small old Mexican wooden box</strong> — Size → Age → Origin → Material.<br /><strong>a beautiful round black Italian table</strong> — Opinion → Shape → Color → Origin.</p>
         <p>Los adjetivos de categorías distintas suelen acumularse sin comas: <strong>a big new car</strong>. Los que describen cualidades del mismo tipo pueden unirse con and: <strong>a kind and patient teacher</strong>. Practica primero con dos o tres adjetivos.</p>

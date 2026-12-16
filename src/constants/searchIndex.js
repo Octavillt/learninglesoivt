@@ -26,6 +26,35 @@ const SEARCH_KEYWORDS = {
     "what were you doing", "qué estabas haciendo", "estaba haciendo", "when", "while", "mientras",
     "at that moment", "en ese momento", "at this time yesterday", "all day yesterday",
   ],
+  countableNouns: [
+    "countable nouns", "uncountable nouns", "contables", "incontables", "sustantivos contables", "sustantivos incontables", "we can count", "no plural",
+    "fans", "chairs", "pizzas", "helmets", "dogs", "bills", "coins", "liquids", "líquidos", "water", "milk", "rice", "sand", "salt", "arena", "sal",
+    "money", "dinero", "cheese", "queso", "honey", "miel", "seeds",
+  ],
+  quantifiers: [
+    "quantifiers", "cuantificadores", "a few", "a little", "some", "any", "too many", "too much", "a lot of", "unos cuantos", "un poco de",
+    "demasiado", "demasiados", "mucho", "muchos", "algo", "nada", "ninguno", "carrots", "zanahorias", "honey", "burgers", "sugar", "grapes", "uvas",
+    "fridge", "refrigerador", "bananas", "salt", "there is", "there are",
+  ],
+  enough: [
+    "enough", "not enough", "suficiente", "suficientes", "no suficiente", "sufficient", "not sufficient", "enough eggs", "enough chairs", "enough fans",
+    "I ate enough", "I sleep enough", "I don't sleep enough", "I didn't eat enough", "paper sheets", "sheets of paper", "hojas de papel",
+    "verb + enough", "enough + noun",
+  ],
+  comparativeAdjectives: [
+    "comparatives", "comparativos", "comparison between two", "long adjectives", "short adjectives", "adjetivos largos", "adjetivos cortos",
+    "more famous", "more intelligent", "happier", "taller", "than", "más que", "better", "mejor", "Chinese", "dolphins", "delfines", "ants",
+    "hormigas", "two syllables", "sílabas",
+  ],
+  indefinitePronouns: [
+    "indefinite pronouns", "pronombres indefinidos", "nonspecific", "somebody", "someone", "something", "somewhere", "nobody", "no one", "nothing",
+    "nowhere", "anybody", "anyone", "anything", "anywhere", "everybody", "everyone", "everything", "everywhere", "alguien", "nadie", "algo", "nada",
+    "todos", "todo", "en todas partes", "greet", "saludar", "hallway", "umbrella", "is anybody here",
+  ],
+  usedTo: [
+    "used to", "use to", "didn't use to", "did you use to", "solía", "solías", "hábitos del pasado", "past habits", "don't do anymore", "ya no",
+    "Octa used to play soccer", "Monster High", "Los cuentos de la calle B", "dolls", "muñecas", "play soccer", "why did", "because he liked it",
+  ],
   novemberExam: ["guía de examen de noviembre", "examen noviembre", "november exam", "simulador", ...NOVEMBER_STUDY_TOPICS.flatMap(topic => [topic.title, ...topic.rules, ...topic.vocab.flat(), ...topic.examples.flat()])],
   reviewOfTenses: [
     "review of tenses", "repaso de tiempos", "tiempos verbales", "tenses", "time expressions", "expresiones de tiempo",

@@ -18,7 +18,7 @@ function openSection() {
 }
 
 describe("Review of Tenses — datos", () => {
-  it("cubre los cuatro tiempos con sus time expressions del pizarrón", () => {
+  it("cubre los cuatro tiempos con sus time expressions principales", () => {
     expect(TENSES.map(tense => tense.name)).toEqual(["Simple Present", "Present Progressive", "Simple Past", "Going to"]);
     const board = Object.fromEntries(TENSES.map(tense => [tense.id, tense.boardExpressions.map(([en]) => en).join(" | ")]));
     expect(board.simplePresent).toMatch(/every day.*every week \/ every month.*today/);
@@ -114,7 +114,7 @@ describe("Review of Tenses — contenido visible", () => {
   beforeEach(() => localStorage.clear());
   afterEach(() => vi.useRealTimers());
 
-  it("muestra el método, las cuatro tarjetas con sus expresiones y los ejemplos del pizarrón", () => {
+  it("muestra el método, las cuatro tarjetas con sus expresiones y sus ejemplos", () => {
     vi.useFakeTimers();
     vi.setSystemTime(NOVEMBER_EXAM_END - 60000);
     render(<App />);

@@ -1,5 +1,5 @@
 // Pasado progresivo: una acción que empezó en el pasado y continuó por un
-// tiempo. Los ejemplos con board: true son los del pizarrón; los demás
+// tiempo. Los ejemplos con board: true son los principales; los demás
 // amplían el tema con las mismas estructuras.
 const su = t => ({ t, r: "subject" });
 const vb = t => ({ t, r: "verb_be" });

@@ -21,7 +21,7 @@ const TABS = [
   { id: "technology", icon: "3️⃣", label: "Technology", full: "Vocab. Technology equipment", Panel: TechnologyPanel },
   { id: "social", icon: "4️⃣", label: "Social media", full: "Vocab. Social media", Panel: SocialMediaPanel },
   { id: "directions", icon: "5️⃣", label: "Directions", full: "Vocab. Directions", Panel: DirectionsPanel, legend: ["verb", "prep", "subject", "verb_be"] },
-  { id: "extras", icon: "➕", label: "Extras", full: "Extras del salón: -ed / -ing y orden de adjetivos", Panel: ExtrasPanel },
+  { id: "extras", icon: "➕", label: "Extras", full: "Extras: -ed / -ing y orden de adjetivos", Panel: ExtrasPanel },
   { id: "practice", icon: "🎯", label: "Práctica", full: "Práctica — 32 preguntas", Panel: PracticePanel },
 ];
 

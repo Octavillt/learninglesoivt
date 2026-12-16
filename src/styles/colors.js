@@ -20,6 +20,10 @@ export const C = {
   gen:     { fg: "#818cf8", bg: "#1e1b4b" },
   aux:     { fg: "#a78bfa", bg: "#2e1065" },
   s3:      { fg: "#f472b6", bg: "#3b0764" },
+  quant:   { fg: "#f0abfc", bg: "#4a044e" },
+  noun:    { fg: "#e2e8f0", bg: "#334155" },
+  indef:   { fg: "#5eead4", bg: "#134e4a" },
+  used:    { fg: "#f9a8d4", bg: "#500724" },
 };
 
 export const LABELS = {
@@ -44,4 +48,8 @@ export const LABELS = {
   gen: "Posesivo ('s)",
   aux: "Auxiliar (do / does)",
   s3: "Terminación -s (he/she/it)",
+  quant: "Cuantificador (some / any / a few / enough…)",
+  noun: "Sustantivo",
+  indef: "Pronombre indefinido",
+  used: "used to / use to",
 };

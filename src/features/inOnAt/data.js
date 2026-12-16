@@ -159,7 +159,7 @@ export const EXERCISE = [
   { q: "I have a meeting ___ Friday morning.",  pts: [su("I"), " ", vb("have"), " a meeting ", pp("on"), " Friday morning."],     esp: "Tengo una junta el viernes en la mañana." },
 ];
 
-// Del mismo pizarrón: cómo preguntar y responder cada cuánto pasa algo
+// Cómo preguntar y responder cada cuánto pasa algo
 export const HOW_OFTEN = [
   { q: [wh("How often"), " ", ax("do"), " ", su("you"), " ", vb("take"), " a taxi?"],  a: "Once a year.",        esp: "¿Cada cuánto tomas un taxi?" },
   { q: [wh("How often"), " ", ax("do"), " ", su("they"), " ", vb("travel"), "?"],      a: "Twice a year.",       esp: "¿Cada cuánto viajan?" },

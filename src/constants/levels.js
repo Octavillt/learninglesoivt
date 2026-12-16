@@ -41,10 +41,10 @@ export const LEVELS = [
   },
   {
     id: "basico6", label: "Básico VI", available: true, topics: TOPICS_BASICO6,
-    purpose: "Contar lo que estaba pasando en el pasado",
-    description: "Retoma el presente progresivo de Básico I y el pasado simple de Básico V para describir acciones que estaban en curso en un momento del pasado. Usa was y were con el verbo en -ing para afirmar, negar, hacer preguntas de sí o no y preguntas con palabras WH.",
+    purpose: "Contar el pasado, hablar de cantidades y comparar",
+    description: "Retoma el presente progresivo de Básico I y el pasado simple de Básico V para describir acciones que estaban en curso en un momento del pasado con was y were + -ing. Después distingue sustantivos contables e incontables, usa cuantificadores y enough para decir cuánto hay de algo y si alcanza, y compara dos personas, animales o cosas con adjetivos cortos y largos. Cierra con los pronombres indefinidos para hablar de personas, cosas y lugares sin nombrarlos, y con used to para contar hábitos que ya no tienes.",
     bridge: "Al terminar, practica Básico VI o combina los seis módulos en el Quiz.",
-    outcome: "Puedes contar lo que estabas haciendo en un momento del pasado, negarlo y preguntar qué estaba haciendo otra persona.",
+    outcome: "Puedes contar lo que estabas haciendo en un momento del pasado, decir cuánto hay de algo y si alcanza, comparar dos personas, animales o cosas, hablar de personas, cosas y lugares sin nombrarlos y contar lo que solías hacer.",
   },
   // Nivel de referencia: herramienta de consulta, no una lección que se cursa.
   // quizTopics: secciones con que el Quiz practica este módulo de consulta.

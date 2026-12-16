@@ -53,7 +53,7 @@ describe("Topics Exam temporal", () => {
     expect(screen.getByRole("tab", { name: /Presentes/ })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByText(/Paso 1 — Decide cuál usar/)).toBeInTheDocument();
   });
-  it("explica las oraciones de There is / There are del pizarrón", () => {
+  it("explica las oraciones de There is / There are de examen", () => {
     render(<TopicsExamSection />);
     fireEvent.click(screen.getByRole("tab", { name: /There is \/ are/ }));
     fireEvent.click(screen.getAllByRole("button", { name: "There are" })[0]);

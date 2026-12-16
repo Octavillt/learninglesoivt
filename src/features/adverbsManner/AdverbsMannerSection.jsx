@@ -51,7 +51,7 @@ export default function AdverbsMannerSection() {
         <RelatedTopic levelId="basico4" topicId="can" label="Repasar el verbo base después de can" />
       </RuleBox>
 
-      <SectionTitle color={COLOR}>🎤 Ejemplos del pizarrón y de uso diario</SectionTitle>
+      <SectionTitle color={COLOR}>🎤 Ejemplos de uso diario</SectionTitle>
       {EXAMPLES.map(([en, es]) => (
         <div key={en} style={card}>
           <div lang="en" style={{ ...text, fontWeight: 700 }}>{en}</div>
@@ -73,7 +73,7 @@ export default function AdverbsMannerSection() {
           <li><strong>Fast</strong> ya funciona como adverbio: <span lang="en">He runs fast</span>. No uses «fastly».</li>
           <li><strong>Hard ≠ hardly:</strong> <span lang="en">He works hard</span> = Trabaja con esfuerzo. <span lang="en">He hardly works</span> = Apenas trabaja. Hardly no es el adverbio de modo de hard.</li>
           <li><strong>Late ≠ lately:</strong> <span lang="en">He arrives late</span> = Llega tarde. <strong>Lately</strong> significa últimamente; ambos se relacionan con el tiempo, no con el modo.</li>
-          <li><strong>Little</strong> aparece en los apuntes como forma que no cambia, pero en <span lang="en">He sleeps little</span> (Duerme poco) expresa cantidad, no cómo duerme. No es un ejemplo típico de adverbio de modo.</li>
+          <li><strong>Little</strong> a veces se lista como adverbio que no cambia, pero en <span lang="en">He sleeps little</span> (Duerme poco) expresa cantidad, no cómo duerme. No es un ejemplo típico de adverbio de modo.</li>
           <li><strong>Friendly</strong> termina en -ly, pero es un adjetivo. Para describir una acción: <span lang="en">She speaks in a friendly way</span> (Habla de manera amable).</li>
           <li><strong>Good / well:</strong> <span lang="en">He is a good singer / He sings well</span>. Well también puede ser adjetivo con el sentido de estar bien de salud: <span lang="en">I am well</span>.</li>
         </ul>

@@ -47,10 +47,10 @@ export const PRACTICE = [
   ...FOOD_GROUPS.flatMap(group => group.foods.map(([en, es]) => ({
     question: `Traduce al inglés: ${es}.`,
     answers: en === "yogurt" ? [en, "yoghurt"] : en === "soda" ? [en, "soft drink"] : [en],
-    explanation: `${en} = ${es}. Grupo del pizarrón: ${group.name} (${group.translation}).`,
+    explanation: `${en} = ${es}. Grupo: ${group.name} (${group.translation}).`,
   }))),
   { question: "¿Cómo se llama en inglés el grupo de los lácteos?", options: ["Dairy", "Fats and sugars", "Fruit and vegetables"], answers: ["Dairy"], explanation: "Dairy significa lácteos: milk, cheese y yogurt son ejemplos." },
-  { question: "Según el pizarrón, ¿a qué grupo pertenecen bread, pasta, cereal y rice?", options: ["Protein", "Carbohydrates", "Dairy"], answers: ["Carbohydrates"], explanation: "En esta clasificación se agrupan como Carbohydrates, por ser fuentes de carbohidratos." },
+  { question: "En los cinco grupos de alimentos, ¿a qué grupo pertenecen bread, pasta, cereal y rice?", options: ["Protein", "Carbohydrates", "Dairy"], answers: ["Carbohydrates"], explanation: "En esta clasificación se agrupan como Carbohydrates, por ser fuentes de carbohidratos." },
   { question: "Traduce al inglés: picante.", answers: ["spicy"], explanation: "Spicy = picante. I like spicy food = Me gusta la comida picante." },
   { question: "Traduce al inglés: dulce (adjetivo de sabor).", answers: ["sweet"], explanation: "Sweet = dulce. These bananas are sweet." },
   { question: "Elige la forma más amable de decir que no te gusta un alimento.", options: ["It's disgusting!", "It's not my favorite.", "It's delicious!"], answers: ["It's not my favorite."], explanation: "It's not my favorite significa «No es mi favorito». Disgusting es una expresión fuerte de desagrado." },

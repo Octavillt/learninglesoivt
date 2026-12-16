@@ -7,6 +7,42 @@ export const LEARNING_GUIDE = {
     task: "Di que ayer a las 8 p. m. estabas viendo la televisión, que Octa no estaba haciendo los quehaceres y pregunta qué estaban haciendo ellos.",
     answer: "I was watching TV at 8 p.m. yesterday. Octa wasn't doing the chores. What were they doing? I y he/she/it usan was; you/we/they usan were. El verbo principal siempre va en -ing.",
   },
+  countableNouns: {
+    goal: "Distinguir sustantivos contables (tienen plural) e incontables (no tienen plural) y usarlos con is / are.",
+    recall: ["plural", "countable"],
+    task: "Clasifica fans, water, coins, rice y honey como contables o incontables y escribe una oración con un contable y otra con un incontable.",
+    answer: "Contables: fans, coins (tienen plural). Incontables: water, rice, honey (no tienen plural). Ejemplos: There are three fans. There is some honey.",
+  },
+  quantifiers: {
+    goal: "Decir cuánto hay de algo con a few, a little, some, any, a lot of, too many y too much según si el sustantivo es contable o incontable.",
+    recall: ["countableNouns", "countable"],
+    task: "Di que hay unas cuantas zanahorias, un poco de miel, demasiada leche y que no hay plátanos; después pregunta si hay sal.",
+    answer: "There are a few carrots. There is a little honey. There is too much milk. There aren't any bananas. Is there any salt? A few y too many van con contables; a little y too much, con incontables; any, en negaciones y preguntas.",
+  },
+  enough: {
+    goal: "Decir si algo es suficiente o no con enough y not enough, antes de un sustantivo o después de un verbo.",
+    recall: ["quantifiers", "simplePast"],
+    task: "Di que hay suficientes sillas, que no hay suficientes huevos y que no dormiste lo suficiente ayer.",
+    answer: "There are enough chairs. There aren't enough eggs. I didn't sleep enough yesterday. Enough va antes del sustantivo (enough eggs) y después del verbo (sleep enough).",
+  },
+  comparativeAdjectives: {
+    goal: "Comparar dos personas, animales o cosas con adjetivos cortos (-er + than) y largos (more + adjetivo + than).",
+    recall: ["comparatives", "adjectives"],
+    task: "Di que los delfines son más inteligentes que las hormigas, que eres más alto que tu mamá y que los tacos son mejores que las hamburguesas.",
+    answer: "Dolphins are more intelligent than ants. I'm taller than my mom. Tacos are better than burgers. Intelligent es largo → more; tall es corto → -er; good es irregular → better.",
+  },
+  indefinitePronouns: {
+    goal: "Hablar de personas, cosas y lugares de forma no específica con some-, no-, any- y every- + body/one, thing y where.",
+    recall: ["quantifiers", "simplePresent"],
+    task: "Di que nadie sabe la respuesta, que alguien dejó su paraguas en el pasillo y pregunta si hay alguien aquí.",
+    answer: "Nobody knows the answer. Someone left their umbrella in the hallway. Is anybody here? Body/one = personas, thing = cosas, where = lugares; any va en preguntas y negaciones y el verbo va en singular (knows).",
+  },
+  usedTo: {
+    goal: "Contar hábitos del pasado que ya no tienes con used to: afirmar, negar y preguntar.",
+    recall: ["simplePast", "pastProgressive"],
+    task: "Di que Octa solía jugar fútbol, que ella no solía ver «Los cuentos de la calle B.» y pregunta por qué Octa solía jugar fútbol.",
+    answer: "Octa used to play soccer. She didn't use to watch \"Los cuentos de la calle B.\" Why did Octa use to play soccer? En la afirmación va used to (con -d); con didn't y did va use to (sin -d). El verbo siempre va en forma base.",
+  },
   novemberExam: {
     goal: "Integrar comparativos, los cuatro tiempos verbales, el vocabulario de dinero y los lugares naturales para preparar el examen de noviembre.",
     recall: ["comparatives", "reviewOfTenses", "moneyCareer", "naturalFeatures"],
@@ -50,13 +86,13 @@ export const LEARNING_GUIDE = {
     answer: "He is a good singer. He sings beautifully. Octavio can play soccer well. How does he play? Good describe al cantante; beautifully y well describen cómo se realiza la acción.",
   },
   exerciseWords: {
-    goal: "Reconocer los ocho verbos de la imagen, dar instrucciones y describir movimientos con partes del cuerpo.",
+    goal: "Reconocer ocho verbos de movimiento, dar instrucciones y describir movimientos con partes del cuerpo.",
     recall: ["progressive", "bodyParts", "can"],
     task: "Pide a alguien que flexione las rodillas y estire los brazos. Después di que ella está levantando una pesa y pregunta si puede levantarla.",
     answer: "Bend your knees. Stretch your arms. She is lifting a weight. Can she lift it? En las instrucciones usa el verbo base; para una acción en curso, is + lifting; después de can, lift.",
   },
   foodGroups: {
-    goal: "Nombrar los alimentos y grupos del pizarrón, describir sabores y expresar gustos y cantidades.",
+    goal: "Nombrar los alimentos y sus cinco grupos, describir sabores y expresar gustos y cantidades.",
     recall: ["fruits", "adjectives", "simplePresent", "countable"],
     task: "Di que la leche es un producto lácteo, que te gusta la comida picante y que necesitas dos huevos y un poco de arroz.",
     answer: "Milk is a dairy product. I like spicy food. I need two eggs and some rice. Eggs es contable plural; rice es incontable. El adjetivo spicy va antes de food.",

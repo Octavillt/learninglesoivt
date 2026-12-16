@@ -109,7 +109,7 @@ export const PRACTICE = [
   q("¿Cuál está bien escrita?", ["He is runing.", "He is running.", "He running."], 1, "Run duplica la consonante final al añadir -ing: running. También necesitas is.", "tenses"),
   q("My brother ___ his homework at night.", ["do", "does", "doing"], 1, "Los verbos terminados en -o llevan -es en tercera persona: do → does; go → goes.", "tenses"),
   q("She ___ videos on social media every weekend.", ["watch", "watches", "watching"], 1, "Watch termina en -ch, así que añade -es: watches. Every weekend indica rutina.", "tenses"),
-  q("Completa la serie del pizarrón: speak — speaking — ___ — spoken.", ["speaked", "spoke", "speaks"], 1, "Base speak, -ing speaking, pasado spoke, participio spoken. Es un verbo irregular: no lleva -ed.", "tenses"),
+  q("Completa la serie: speak — speaking — ___ — spoken.", ["speaked", "spoke", "speaks"], 1, "Base speak, -ing speaking, pasado spoke, participio spoken. Es un verbo irregular: no lleva -ed.", "tenses"),
   q("¿Cuál es el participio de go?", ["went", "gone", "going"], 1, "go — going — went — gone. Went es el pasado; gone, el participio.", "tenses"),
   q("Traduce: Sigue derecho dos cuadras y gira a la izquierda.", ["Go straight for two blocks and turn left.", "Go past two blocks and turn right.", "Turn left and cross the street."], 0, "Go straight = sigue derecho; two blocks = dos cuadras; turn left = gira a la izquierda.", "directions"),
   q("The bank is ___ the park and the pharmacy.", ["next to", "between", "across"], 1, "Between A and B = entre A y B. Nombra los dos lugares.", "directions"),
@@ -120,9 +120,9 @@ export const PRACTICE = [
   q("Me siento apenado por una situación incómoda:", ["I feel embarrassed.", "I feel embarrassing.", "I feel angry."], 0, "Embarrassed describe cómo te sientes; embarrassing describe lo que causa vergüenza; angry = enojado.", "extras"),
   q("Estoy enojado, pero ella está triste.", ["I am angry, but she is sad.", "I am sad, but she is angry.", "I angry, but she sad."], 0, "Angry = enojado; sad = triste. Con adjetivos usa am / is / are.", "extras"),
   q("The video is ___; I am ___.", ["interested / interesting", "interesting / interested", "interest / interesting"], 1, "El video causa interés (interesting); yo siento interés (interested). Is interesting lleva adjetivo, no es una acción progresiva.", "extras"),
-  q("Orden correcto de adjetivos: tengo un carro nuevo, grande y bonito.", ["I have a nice big new car.", "I have a big new nice car.", "I have a new nice big car."], 0, "El orden del pizarrón es Quality (nice) → Size (big) → Age (new) → … antes del sustantivo.", "extras"),
+  q("Orden correcto de adjetivos: tengo un carro nuevo, grande y bonito.", ["I have a nice big new car.", "I have a big new nice car.", "I have a new nice big car."], 0, "El orden es Quality (nice) → Size (big) → Age (new) → … antes del sustantivo.", "extras"),
   q("Orden correcto: una caja pequeña, vieja, mexicana y de madera.", ["a Mexican wooden small old box", "a small old Mexican wooden box", "a wooden small Mexican old box"], 1, "Size (small) → Age (old) → Origin (Mexican) → Material (wooden) → sustantivo.", "extras"),
-  q("¿Cuál va primero, el color o el origen?", ["Primero el origen: an Italian red car.", "Primero el color: a red Italian car.", "Da igual el orden."], 1, "En la cinta del pizarrón Color va antes que Origin: a red Italian car.", "extras"),
+  q("¿Cuál va primero, el color o el origen?", ["Primero el origen: an Italian red car.", "Primero el color: a red Italian car.", "Da igual el orden."], 1, "Color va antes que Origin: a red Italian car.", "extras"),
 ];
 
 // ---------------------------------------------------------------------------
@@ -151,7 +151,7 @@ export const THERE_IS_TABLE = [
   ["Incontable (?)", "Is there + any + incontable?", "Is there any water?", "¿Hay agua?"],
 ];
 
-// Los ejercicios que están pegados en el pizarrón, resueltos paso a paso.
+// Ejercicios de There is / There are, resueltos paso a paso.
 export const THERE_IS_DRILL = [
   {
     sentence: "___ a beautiful garden in front of the school where students like to sit during their free time.",
