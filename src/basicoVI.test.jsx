@@ -54,7 +54,7 @@ describe("Básico VI — datos del módulo", () => {
     for (const row of PP_NEG) expect(sentence(row.pts)).toMatch(/\b(was not|wasn't|weren't)\b/);
   });
 
-  it("conserva las oraciones del pizarrón en cada estructura", () => {
+  it("conserva las oraciones principales en cada estructura", () => {
     const board = rows => rows.filter(row => row.board).map(row => sentence(partsOf(row)));
     expect(board(PP_AFF)).toEqual(["I was watching TV.", "Octa was doing the chores.", "You were going shopping."]);
     expect(board(PP_NEG)).toEqual(["I was not watching TV.", "Octa wasn't doing the chores.", "You weren't going shopping."]);
@@ -115,7 +115,7 @@ describe("Básico VI — contenido visible", () => {
     expect(screen.getByRole("heading", { level: 2, name: HEADING })).toBeInTheDocument();
   });
 
-  it("explica was/were y las cuatro estructuras del pizarrón con sus fórmulas", () => {
+  it("explica was/were y las cuatro estructuras con sus fórmulas", () => {
     render(<App />);
     openBasicoVI();
     const main = screen.getByRole("main");
@@ -131,10 +131,10 @@ describe("Básico VI — contenido visible", () => {
     expect(screen.getByRole("region", { name: "Comprueba lo aprendido" })).toHaveTextContent(LEARNING_GUIDE.pastProgressive.task);
   });
 
-  it("separa los ejemplos del pizarrón de los adicionales y reutiliza las reglas de -ing", () => {
+  it("separa los ejemplos principales de los adicionales y reutiliza las reglas de -ing", () => {
     render(<App />);
     openBasicoVI();
-    expect(screen.getAllByText("📋 Del pizarrón")).toHaveLength(4);
+    expect(screen.getAllByText("⭐ Ejemplos principales")).toHaveLength(4);
     expect(screen.getAllByText("➕ Más ejemplos")).toHaveLength(4);
     const main = screen.getByRole("main");
     for (const rule of ["play → playing", "come → coming", "run → running", "lie → lying"]) expect(main).toHaveTextContent(rule);

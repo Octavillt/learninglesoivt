@@ -13,10 +13,9 @@ export default function ExerciseWordsSection() {
   return (
     <div>
       <TopicHeading topicId="exerciseWords" />
-      <p style={{ ...card, ...text }}>🏋️ <strong>Exercise words</strong> son palabras para hablar de ejercicio y movimiento. En la lección <strong>Exercising</strong> aparecen ocho verbos que puedes combinar con partes del cuerpo, objetos y direcciones.</p>
+      <p style={{ ...card, ...text }}>🏋️ <strong>Exercise words</strong> son palabras para hablar de ejercicio y movimiento. Aquí aprenderás ocho verbos que puedes combinar con partes del cuerpo, objetos y direcciones.</p>
 
-      <SectionTitle color={COLOR}>📖 Los ocho verbos de la imagen</SectionTitle>
-      <p style={text}>La numeración sigue las fotografías de la actividad A: 1 stretch, 2 pull, 3 lift, 4 bend, 5 push, 6 turn, 7 stand y 8 twist.</p>
+      <SectionTitle color={COLOR}>📖 Ocho verbos de movimiento</SectionTitle>
       {EXERCISE_WORDS.map((word, index) => (
         <RuleBox key={word.en} icon="🏃" rule={`${index + 1}. ${word.en} — ${word.es}`} color={COLOR}>
           <p style={text}>{word.note}</p>
@@ -69,7 +68,7 @@ export default function ExerciseWordsSection() {
       </RuleBox>
 
       <SectionTitle color={COLOR}>🎯 Practica lo aprendido</SectionTitle>
-      <p style={text}>Vuelve a la imagen y nombra los ocho movimientos sin mirar la lista. Después escribe tres instrucciones con partes del cuerpo, describe dos fotografías con is + -ing y formula una pregunta con can. Usa la autoevaluación de abajo y el Quiz para comprobar tus respuestas.</p>
+      <p style={text}>Nombra los ocho movimientos sin mirar la lista. Después escribe tres instrucciones con partes del cuerpo, describe a dos personas haciendo ejercicio con is + -ing y formula una pregunta con can. Usa la autoevaluación de abajo y el Quiz para comprobar tus respuestas.</p>
     </div>
   );
 }

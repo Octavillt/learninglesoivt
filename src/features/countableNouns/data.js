@@ -1,4 +1,4 @@
-// [inglés singular, inglés plural, español] — del pizarrón
+// [inglés singular, inglés plural, español] — ejemplos principales
 export const COUNTABLE_BOARD = [
   ["fan", "fans", "ventilador"],
   ["chair", "chairs", "silla"],
@@ -14,11 +14,11 @@ export const COUNTABLE_MORE = [
   ["apple", "apples", "manzana"],
   ["sheet of paper", "sheets of paper", "hoja de papel"],
 ];
-// Grupos de incontables. board: true = del pizarrón.
+// Grupos de incontables. board: true = grupo principal.
 export const UNCOUNTABLE_GROUPS = [
   { title: "💧 Líquidos", english: "Liquids", board: true, words: [["water", "agua"], ["milk", "leche"]], more: [["juice", "jugo"], ["coffee", "café"], ["oil", "aceite"]] },
-  { title: "🌾 Granos y partículas", english: "Grains (en clase: seeds)", board: true, words: [["rice", "arroz"], ["sand", "arena"], ["salt", "sal"]], more: [["sugar", "azúcar"], ["flour", "harina"]], note: "Son tan pequeños que no los contamos uno por uno: decimos some rice, no two rices." },
-  { title: "🧀 Otros incontables del pizarrón", english: "Other uncountable nouns", board: true, words: [["money", "dinero"], ["cheese", "queso"], ["honey", "miel"]], more: [["bread", "pan"], ["information", "información"], ["homework", "tarea"]] },
+  { title: "🌾 Granos y partículas", english: "Grains", board: true, words: [["rice", "arroz"], ["sand", "arena"], ["salt", "sal"]], more: [["sugar", "azúcar"], ["flour", "harina"]], note: "Son tan pequeños que no los contamos uno por uno: decimos some rice, no two rices." },
+  { title: "🧀 Otros incontables comunes", english: "Other uncountable nouns", board: true, words: [["money", "dinero"], ["cheese", "queso"], ["honey", "miel"]], more: [["bread", "pan"], ["information", "información"], ["homework", "tarea"]] },
 ];
 const nn = t => ({ t, r: "noun" });
 const vb = t => ({ t, r: "verb_be" });
@@ -26,7 +26,7 @@ const ar = t => ({ t, r: "art" });
 const en = t => ({ t, r: "ending" });
 const qu = t => ({ t, r: "quant" });
 export const EXAMPLES = [
-  { pts: ["There ", vb("are"), " three ", nn("fan"), en("s"), " in the classroom."], esp: "Hay tres ventiladores en el salón." },
+  { pts: ["There ", vb("are"), " three ", nn("fan"), en("s"), " in the classroom."], esp: "Hay tres ventiladores en el aula." },
   { pts: ["I have ", ar("a"), " ", nn("helmet"), "."], esp: "Tengo un casco." },
   { pts: ["We have five ", nn("dog"), en("s"), "."], esp: "Tenemos cinco perros." },
   { pts: ["There ", vb("is"), " ", nn("water"), " in the bottle."], esp: "Hay agua en la botella." },

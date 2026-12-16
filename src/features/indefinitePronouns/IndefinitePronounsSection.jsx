@@ -16,10 +16,10 @@ const groupLabel = { ...translation, fontWeight: 700, margin: "10px 0 6px" };
 const thStyle = { textAlign: "left", padding: "8px", color: "#f8fafc", borderBottom: "1px solid var(--border, #334155)", verticalAlign: "bottom" };
 const tdStyle = { padding: "8px", borderBottom: "1px solid var(--border, #334155)", verticalAlign: "top" };
 
-// Separa los ejemplos del pizarrón de los que amplían el tema.
+// Separa los ejemplos principales (board: true) de los que amplían el tema.
 function Grouped({ items, render }) {
   const groups = [
-    ["📋 Del pizarrón", items.filter(item => item.board)],
+    ["⭐ Ejemplos principales", items.filter(item => item.board)],
     ["➕ Más ejemplos", items.filter(item => !item.board)],
   ];
   return groups.filter(([, list]) => list.length > 0).map(([title, list]) => (
@@ -32,7 +32,7 @@ function Grouped({ items, render }) {
 
 const exampleCard = example => <ExampleCard key={example.esp} pts={example.pts} esp={example.esp} />;
 
-// Subraya el prefijo (some / no / any / every) como en el pizarrón.
+// Subraya el prefijo (some / no / any / every).
 function PrefixedWord({ word, prefix }) {
   return word.split(" / ").map((part, i) => (
     <span key={part}>
@@ -142,7 +142,7 @@ export default function IndefinitePronounsSection() {
       <SectionTitle color={COLOR}>💬 Ejemplos</SectionTitle>
       <Grouped items={EXAMPLES} render={exampleCard} />
 
-      <SectionTitle color={COLOR}>📖 Vocabulario de la clase</SectionTitle>
+      <SectionTitle color={COLOR}>📖 Vocabulario del tema</SectionTitle>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 160px), 1fr))", gap: "8px" }}>
         {VOCAB.map(([en, es]) => (
           <div key={en} style={{ ...card, marginBottom: 0, padding: "8px 12px" }}>

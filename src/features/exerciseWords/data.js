@@ -1,4 +1,4 @@
-// El orden corresponde a las fotografías 1–8 de la actividad A.
+// Ocho verbos de movimiento.
 export const EXERCISE_WORDS = [
   { en: "stretch", es: "estirar", ing: "stretching", instruction: "Stretch your arms.", meaning: "Estira los brazos.", note: "Extender una parte del cuerpo; la palabra se escribe stretch, con -tch." },
   { en: "pull", es: "jalar / tirar de", ing: "pulling", instruction: "Pull the handles toward you.", meaning: "Jala las agarraderas hacia ti.", note: "Acercar algo hacia ti; es lo contrario de push." },

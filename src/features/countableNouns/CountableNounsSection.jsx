@@ -57,7 +57,7 @@ export default function CountableNounsSection() {
       <Legend roles={["noun", "verb_be", "art", "ending", "quant"]} />
 
       <RuleBox icon="🔢" rule="Countable: se pueden contar · tienen plural" color={COLOR}>
-        <p style={groupLabel}>📋 Del pizarrón</p>
+        <p style={groupLabel}>⭐ Ejemplos principales</p>
         <CountableGrid items={COUNTABLE_BOARD} />
         <p style={groupLabel}>➕ Más ejemplos</p>
         <CountableGrid items={COUNTABLE_MORE} />
@@ -69,7 +69,7 @@ export default function CountableNounsSection() {
             <div key={group.title} style={{ ...card, marginBottom: 0, borderLeft: `3px solid ${COLOR}` }}>
               <div style={{ color: COLOR, fontWeight: 800, fontSize: "14px" }}>{group.title}</div>
               <div lang="en" style={translation}>{group.english}</div>
-              <p style={{ ...groupLabel, marginTop: "8px" }}>📋 Del pizarrón</p>
+              <p style={{ ...groupLabel, marginTop: "8px" }}>⭐ Ejemplos principales</p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
                 {group.words.map(([en, es]) => (
                   <span key={en} style={{ background: "var(--surface-deep, #0f172a)", borderRadius: "8px", padding: "4px 8px", fontSize: "13px" }}>

@@ -17,10 +17,10 @@ const text = { color: "#cbd5e1", fontSize: "14px", lineHeight: 1.8 };
 const translation = { color: "#94a3b8", fontSize: "13px", marginTop: "4px" };
 const groupLabel = { ...translation, fontWeight: 700, margin: "10px 0 6px" };
 
-// Separa los ejemplos del pizarrón de los que amplían el tema.
+// Separa los ejemplos principales (board: true) de los que amplían el tema.
 function Grouped({ items, render }) {
   const groups = [
-    ["📋 Del pizarrón", items.filter(item => item.board)],
+    ["⭐ Ejemplos principales", items.filter(item => item.board)],
     ["➕ Más ejemplos", items.filter(item => !item.board)],
   ];
   return groups.filter(([, list]) => list.length > 0).map(([title, list]) => (
@@ -94,7 +94,7 @@ export default function EnoughSection() {
       <SectionTitle color={COLOR}>❓ Preguntas</SectionTitle>
       {QUESTIONS.map(([q, a, esp]) => questionCard({ q: [q], a, esp }))}
 
-      <SectionTitle color={COLOR}>📖 Vocabulario de la clase</SectionTitle>
+      <SectionTitle color={COLOR}>📖 Vocabulario del tema</SectionTitle>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 180px), 1fr))", gap: "8px" }}>
         {VOCAB.map(([en, es]) => (
           <div key={en} style={{ ...card, marginBottom: 0, padding: "8px 12px" }}>

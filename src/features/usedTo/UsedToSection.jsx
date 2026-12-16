@@ -18,10 +18,10 @@ const text = { color: "#cbd5e1", fontSize: "14px", lineHeight: 1.8 };
 const translation = { color: "#94a3b8", fontSize: "13px", marginTop: "4px" };
 const groupLabel = { ...translation, fontWeight: 700, margin: "10px 0 6px" };
 
-// Separa los ejemplos del pizarrón de los que amplían el tema.
+// Separa los ejemplos principales (board: true) de los que amplían el tema.
 function Grouped({ items, render }) {
   const groups = [
-    ["📋 Del pizarrón", items.filter(item => item.board)],
+    ["⭐ Ejemplos principales", items.filter(item => item.board)],
     ["➕ Más ejemplos", items.filter(item => !item.board)],
   ];
   return groups.filter(([, list]) => list.length > 0).map(([title, list]) => (
@@ -110,7 +110,7 @@ export default function UsedToSection() {
           example={[{ t: "Did", r: "aux" }, { t: "Octa", r: "subject" }, { t: "use to", r: "used" }, { t: "play", r: "verb" }, { t: "soccer?" }]}
         />
         <p style={{ ...text, marginBottom: 0 }}>
-          💡 Respuestas cortas: <span lang="en">Yes, he used to</span> / <span lang="en">No, she didn't use to</span> (como en clase) o{" "}
+          💡 Respuestas cortas: <span lang="en">Yes, he used to</span> / <span lang="en">No, she didn't use to</span> o{" "}
           <span lang="en">Yes, he did</span> / <span lang="en">No, she didn't</span>.
         </p>
       </RuleBox>

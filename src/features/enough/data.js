@@ -4,7 +4,7 @@ const vb = t => ({ t, r: "verb_be" });
 const ax = t => ({ t, r: "aux" });
 const no = t => ({ t, r: "neg" });
 const qu = t => ({ t, r: "quant" });
-// Resumen del pizarrón: sufficient / not sufficient.
+// Resumen: sufficient / not sufficient.
 export const SUMMARY = [
   { icon: "✅", en: "Enough → sufficient", color: "#60a5fa", desc: "Hay lo que se necesita: alcanza.", examples: "There are enough eggs. / I sleep enough.", esp: "Hay suficientes huevos. / Duermo lo suficiente." },
   { icon: "❌", en: "Not enough → not sufficient", color: "#f87171", desc: "Falta: no alcanza.", examples: "There aren't enough eggs. / I didn't eat enough.", esp: "No hay suficientes huevos. / No comí suficiente." },
@@ -40,7 +40,7 @@ export const QUESTIONS = [
   ["Do you have enough money?", "Yes, I do. / No, I don't.", "¿Tienes suficiente dinero? — Sí. / No."],
   ["Do you sleep enough?", "Yes, I do. / No, I don't.", "¿Duermes lo suficiente? — Sí. / No."],
 ];
-export const VOCAB = [["sheets of paper", "hojas de papel (en clase: paper sheets)"], ["eggs", "huevos"], ["fans", "ventiladores"], ["chairs", "sillas"]];
+export const VOCAB = [["sheets of paper", "hojas de papel (también se oye paper sheets)"], ["eggs", "huevos"], ["fans", "ventiladores"], ["chairs", "sillas"]];
 export const MISTAKES = [
   ["There are eggs enough.", "There are enough eggs.", "Con sustantivos, enough va antes: enough + sustantivo."],
   ["I enough sleep.", "I sleep enough.", "Con verbos, enough va después: verbo + enough."],
@@ -75,7 +75,7 @@ export const PRACTICE = [
   { question: "Convierte en negativa: I sleep enough.", answers: ["I don't sleep enough.", "I do not sleep enough."], explanation: "I don't sleep enough: don't + verbo base + enough." },
   { question: "Corrige: There are eggs enough.", answers: ["There are enough eggs."], explanation: "Enough va antes del sustantivo." },
   { question: "Corrige: I didn't ate enough.", answers: ["I didn't eat enough."], explanation: "Después de didn't el verbo va en forma base: eat." },
-  { question: "Traduce: No hay suficientes hojas de papel.", answers: ["There aren't enough sheets of paper.", "There are not enough sheets of paper.", "There aren't enough paper sheets."], explanation: "There aren't enough sheets of paper. En clase también se dijo paper sheets." },
+  { question: "Traduce: No hay suficientes hojas de papel.", answers: ["There aren't enough sheets of paper.", "There are not enough sheets of paper.", "There aren't enough paper sheets."], explanation: "There aren't enough sheets of paper. También se acepta paper sheets, aunque sheets of paper es más común." },
   { question: "Completa con is o are: There ___ enough water.", options: ["is", "are"], answers: ["is"], explanation: "Water es incontable → There is enough water." },
   { question: "Responde con una respuesta corta afirmativa: Do you have enough money?", answers: ["Yes, I do."], explanation: "La pregunta usa do → Yes, I do." },
 ];

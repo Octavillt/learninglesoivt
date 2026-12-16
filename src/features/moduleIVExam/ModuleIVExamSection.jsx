@@ -56,7 +56,7 @@ export default function ModuleIVExamSection({ highlightTerm, highlightSeq }) {
     <div className="topics-exam">
       <TopicHeading topicId="moduleIVExam" />
       <div className="exam-header">
-        <p>Repasa los seis temas del pizarrón: Can / Can't, Countable / Uncountable nouns, Food groups, Exercise words, Frequency adverbs y Adverbs of manner.</p>
+        <p>Repasa los seis temas del examen: Can / Can't, Countable / Uncountable nouns, Food groups, Exercise words, Frequency adverbs y Adverbs of manner.</p>
         <div className="exam-header-meta"><span>⏳ Disponible hasta el domingo 27 de septiembre de 2026, 23:59 (Ciudad de México, UTC−6)</span></div>
       </div>
       <div className="exam-tabs" role="tablist" aria-label="Temas del examen de Módulo IV" ref={tabsRef} onKeyDown={onTabKeyDown}>

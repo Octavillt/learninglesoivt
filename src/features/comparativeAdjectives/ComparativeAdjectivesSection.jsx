@@ -17,10 +17,10 @@ const text = { color: "#cbd5e1", fontSize: "14px", lineHeight: 1.8 };
 const translation = { color: "#94a3b8", fontSize: "13px", marginTop: "4px" };
 const groupLabel = { ...translation, fontWeight: 700, margin: "10px 0 6px" };
 
-// Separa los ejemplos del pizarrón de los que amplían el tema.
+// Separa los ejemplos principales (board: true) de los que amplían el tema.
 function Grouped({ items, render }) {
   const groups = [
-    ["📋 Del pizarrón", items.filter(item => item.board)],
+    ["⭐ Ejemplos principales", items.filter(item => item.board)],
     ["➕ Más ejemplos", items.filter(item => !item.board)],
   ];
   return groups.filter(([, list]) => list.length > 0).map(([title, list]) => (
@@ -41,7 +41,7 @@ export default function ComparativeAdjectivesSection() {
         💡 Los <strong>comparativos</strong> comparan <strong>dos</strong> personas, animales o cosas (<span lang="en">comparison between two</span>).
         Si el adjetivo es <strong>corto</strong> agrega <strong>-er</strong> (<span lang="en">taller</span>); si es <strong>largo</strong> usa{" "}
         <strong>more</strong> antes del adjetivo (<span lang="en">more famous</span>). Después va <strong>than</strong> (que).
-        En la fórmula del pizarrón, la carita 😊 representa a la persona, animal o cosa que se compara.
+        En la fórmula, la carita 😊 representa a la persona, animal o cosa que se compara.
       </div>
       <Legend roles={["subject", "verb_be", "adj", "comp"]} />
 

@@ -20,7 +20,7 @@ const TAB_TERMS = [
     .concat(columns(DIRECTION_MOVES, [1, 2]), columns(DIRECTION_PLACES, [1, 2]))
     .concat(["directions", "indicaciones", "como llegar", "mapa", "ruta"])],
   ["extras", columns(FEELINGS, [0, 1]).concat(columns(ADJECTIVE_ORDER, [0, 1]), [
-    "sentimientos", "ed ing", "-ed", "-ing", "orden de adjetivos", "adjective order", "cinta verde",
+    "sentimientos", "ed ing", "-ed", "-ing", "orden de adjetivos", "adjective order",
   ])],
   ["there", ["there is", "there are", "there isn't", "there aren't", "is there", "are there",
     "hay", "incontable", "contable", "some", "any", "a an", "singular", "plural", "how many"]],

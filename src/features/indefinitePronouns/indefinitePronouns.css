@@ -1,5 +1,5 @@
-/* Pronombres indefinidos: en pantallas angostas (< 700 px) la tabla del
-   pizarrón se muestra como tarjetas por prefijo para que ninguna columna
+/* Pronombres indefinidos: en pantallas angostas (< 700 px) la tabla
+   se muestra como tarjetas por prefijo para que ninguna columna
    quede oculta a la derecha. La versión inactiva usa display: none para que
    los lectores de pantalla no lean el contenido dos veces. */
 

@@ -1,4 +1,4 @@
-// Tabla del pizarrón
+// Tabla de pronombres indefinidos
 export const COLUMNS = [
   { key: "person", title: "body / one", meaning: "personas" },
   { key: "thing", title: "thing", meaning: "cosas" },

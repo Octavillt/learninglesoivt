@@ -29,7 +29,7 @@ export const STUDY_TOPICS = [
   {
     id: "food", title: "Food groups", levelId: "basico4", topicId: "foodGroups",
     rules: [
-      "Memoriza los cinco grupos de la actividad: Dairy, Fats and sugars, Fruit and vegetables, Carbohydrates y Protein. Es la clasificación del pizarrón; un alimento puede aportar varios nutrientes.",
+      "Memoriza los cinco grupos: Dairy, Fats and sugars, Fruit and vegetables, Carbohydrates y Protein. Es una clasificación sencilla; un alimento puede aportar varios nutrientes.",
       "Para gustos generales usa I like + plural contable o incontable: I like apples / I like rice. Con he/she/it: likes; en negación: doesn't like.",
       "Sweet y spicy describen sabores; delicious y disgusting expresan una valoración. Para un desagrado amable puedes decir It's not my favorite.",
     ],
@@ -40,7 +40,7 @@ export const STUDY_TOPICS = [
   {
     id: "exercise", title: "Exercise words", levelId: "basico4", topicId: "exerciseWords",
     rules: [
-      "Aprende los ocho verbos de las fotografías: stretch, pull, lift, bend, push, turn, stand y twist.",
+      "Aprende los ocho verbos de movimiento: stretch, pull, lift, bend, push, turn, stand y twist.",
       "Para instrucciones usa verbo base, normalmente sin you: Bend your knees. Negación: Don't + verbo base. Your acompaña las partes del cuerpo.",
       "Push = empujar; pull = jalar. Bend = flexionar; stretch = estirar. Stand = estar de pie; stand up = ponerse de pie. Turn cambia orientación; twist destaca la rotación del torso.",
       "Para describir una acción actual usa am/is/are + -ing: She is lifting. Con can usa la base: She can lift.",
@@ -86,10 +86,10 @@ export const PRACTICE = [
   q("countable", "Completa: ___ rice does she need?", ["How much", "How many", "How often"], 0, "Rice es incontable: How much rice?"),
   q("countable", "Completa: I don't have ___ milk.", ["a", "any", "an"], 1, "Any es habitual en negaciones; milk es incontable."),
   q("countable", "Elige la expresión correcta para dos rebanadas de pan.", ["two breads", "two slice of breads", "two slices of bread"], 2, "La unidad slices lleva plural; bread conserva su forma."),
-  q("food", "Según el pizarrón, milk, cheese y yogurt pertenecen a…", ["Dairy", "Protein", "Carbohydrates"], 0, "Dairy significa lácteos."),
-  q("food", "Según el pizarrón, bread, pasta, cereal y rice pertenecen a…", ["Dairy", "Carbohydrates", "Fats and sugars"], 1, "Se agrupan como fuentes de carbohidratos en esta actividad."),
+  q("food", "Según los cinco grupos de alimentos, milk, cheese y yogurt pertenecen a…", ["Dairy", "Protein", "Carbohydrates"], 0, "Dairy significa lácteos."),
+  q("food", "Según los cinco grupos de alimentos, bread, pasta, cereal y rice pertenecen a…", ["Dairy", "Carbohydrates", "Fats and sugars"], 1, "Se agrupan como fuentes de carbohidratos en esta clasificación."),
   q("food", "¿Qué palabra significa picante?", ["sweet", "salty", "spicy"], 2, "Spicy = picante; sweet = dulce; salty = salado."),
-  q("food", "Según el pizarrón, ¿qué lista corresponde a Protein?", ["eggs, fish, chicken, beans", "oil, soda, butter, chocolate", "apples, bananas, corn, potatoes"], 0, "Eggs, fish, chicken y beans son los ejemplos del grupo Protein."),
+  q("food", "Según los cinco grupos de alimentos, ¿qué lista corresponde a Protein?", ["eggs, fish, chicken, beans", "oil, soda, butter, chocolate", "apples, bananas, corn, potatoes"], 0, "Eggs, fish, chicken y beans son los ejemplos del grupo Protein."),
   q("exercise", "¿Qué verbo significa estirar?", ["bend", "stretch", "push"], 1, "Stretch = estirar; bend = flexionar; push = empujar."),
   q("exercise", "Completa: ___ the handles toward you.", ["Push", "Stand", "Pull"], 2, "Pull = jalar hacia ti; push = empujar."),
   q("exercise", "¿Qué instrucción significa flexiona las rodillas?", ["Bend your knees.", "Lift your arms.", "Turn your head."], 0, "Bend your knees: bend = flexionar, knees = rodillas."),
