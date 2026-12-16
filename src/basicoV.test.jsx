@@ -108,7 +108,7 @@ describe("Básico V — contenido visible", () => {
     expect(screen.getByRole("heading", { level: 2, name: "⏪ Pasado simple — Simple Past" })).toBeInTheDocument();
   });
 
-  it("Pasado simple explica did + verbo base, las tres pronunciaciones de -ed y corrige el pizarrón", () => {
+  it("Pasado simple explica did + verbo base, las tres pronunciaciones de -ed y corrige errores comunes", () => {
     render(<App />);
     openBasicoV();
     const main = screen.getByRole("main");

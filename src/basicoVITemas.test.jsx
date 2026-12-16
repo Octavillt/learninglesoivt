@@ -35,7 +35,7 @@ beforeEach(() => localStorage.clear());
 afterEach(() => vi.useRealTimers());
 
 describe("Básico VI — temas nuevos: datos", () => {
-  it("agrega las seis secciones después de Pasado progresivo, en el orden de la clase", () => {
+  it("agrega las seis secciones después de Pasado progresivo, en el orden del módulo", () => {
     expect(TOPICS_BASICO6.map(topic => topic.id)).toEqual(["pastProgressive", ...NEW_TOPICS]);
     for (const topic of TOPICS_BASICO6) {
       expect(topic.label && topic.english && topic.color && topic.stage, topic.id).toBeTruthy();
@@ -96,8 +96,8 @@ describe("Básico VI — temas nuevos: datos", () => {
   });
 });
 
-describe("Básico VI — contenido de los pizarrones", () => {
-  it("contables: conserva las palabras del pizarrón y sus grupos de incontables", () => {
+describe("Básico VI — ejemplos principales", () => {
+  it("contables: conserva las palabras principales y sus grupos de incontables", () => {
     const { COUNTABLE_BOARD, UNCOUNTABLE_GROUPS } = countableNouns;
     expect(COUNTABLE_BOARD.map(([, plural]) => plural)).toEqual(["fans", "chairs", "pizzas", "helmets", "dogs", "bills", "coins"]);
     for (const [singular, plural] of COUNTABLE_BOARD) expect(plural).toBe(`${singular}s`);
@@ -105,7 +105,7 @@ describe("Básico VI — contenido de los pizarrones", () => {
     expect(boardWords).toEqual(["water", "milk", "rice", "sand", "salt", "money", "cheese", "honey"]);
   });
 
-  it("cuantificadores: conserva las oraciones del pizarrón y el uso de cada palabra", () => {
+  it("cuantificadores: conserva las oraciones principales y el uso de cada palabra", () => {
     expect(board(quantifiers.EXAMPLES)).toEqual([
       "There are a few carrots in the kitchen.", "There is a little honey.", "There are some burgers.", "I have some sugar.",
       "You have too many grapes in the fridge.", "There is too much milk.", "There are a lot of apples.", "There is a lot of money.",
@@ -115,7 +115,7 @@ describe("Básico VI — contenido de los pizarrones", () => {
     expect(use).toMatchObject({ "a few": "countable", "too many": "countable", "a little": "uncountable", "too much": "uncountable", some: "both", "a lot of": "both", any: "both" });
   });
 
-  it("enough: va antes del sustantivo y después del verbo, como en el pizarrón", () => {
+  it("enough: va antes del sustantivo y después del verbo", () => {
     const { NOUN_AFF, NOUN_NEG, VERB_AFF, VERB_NEG } = enough;
     expect(board(NOUN_AFF)).toEqual(["There are enough eggs.", "There are enough fans.", "I have enough chairs."]);
     expect(board(NOUN_NEG)).toEqual(["There aren't enough eggs.", "There aren't enough fans.", "I don't have enough chairs."]);
@@ -193,7 +193,7 @@ describe("Básico VI — temas nuevos en pantalla", () => {
     ["comparativeAdjectives", ["Brad P. is more famous than K. R.", "Dolphins are more intelligent than ants.", "My dog is happier than me.", "better"]],
     ["indefinitePronouns", ["somebody", "nowhere", "anything", "everywhere", "Nobody knows the answer to that question.", "greet"]],
     ["usedTo", ["Octa used to play soccer.", "Octa didn't use to play soccer.", "Did Octa use to play soccer?", "Because he liked it."]],
-  ])("abre %s con el contenido del pizarrón, la práctica guiada y sin citar el libro", (id, texts) => {
+  ])("abre %s con sus ejemplos principales, la práctica guiada y sin citar el libro", (id, texts) => {
     render(<App />);
     openTopic(id);
     const main = screen.getByRole("main");
