@@ -28,9 +28,9 @@ export default function TensesPanel() {
         ))}
       </div>
 
-      <SectionTitle color={COLOR}>Paso 2 — Las fórmulas del pizarrón</SectionTitle>
-      <Callout icon="📖" title="Cómo leer la notación de la maestra">
-        <strong>S</strong> = sujeto (el 🙂 del pizarrón) · <strong>C</strong> = complemento · <strong>t.e.</strong> = <em>time expression</em>, la expresión de tiempo · <strong>Freq. Adv.</strong> = adverbio de frecuencia.
+      <SectionTitle color={COLOR}>Paso 2 — Las fórmulas</SectionTitle>
+      <Callout icon="📖" title="Cómo leer la notación">
+        <strong>S</strong> = sujeto (el 🙂 de la fórmula) · <strong>C</strong> = complemento · <strong>t.e.</strong> = <em>time expression</em>, la expresión de tiempo · <strong>Freq. Adv.</strong> = adverbio de frecuencia.
       </Callout>
       <Pattern
         label="Simple present — rutinas"
@@ -104,7 +104,7 @@ export default function TensesPanel() {
       <p>✅ I <strong>want</strong> a smartphone. — Quiero un teléfono. ❌ I am wanting a smartphone.</p>
 
       <SectionTitle color={COLOR}>Formas del verbo: base — -ing — pasado — participio</SectionTitle>
-      <p>En el pizarrón viene <strong>speak — speaking — spoke — spoken</strong>. Para este examen usas sobre todo las dos primeras, pero conviene reconocer las cuatro.</p>
+      <p>Un ejemplo es <strong>speak — speaking — spoke — spoken</strong>. Para este examen usas sobre todo las dos primeras, pero conviene reconocer las cuatro.</p>
       <Table headings={["Base", "-ing", "Pasado", "Participio", "Español"]} rows={VERB_FORMS} />
       <p>Los verbos regulares hacen el pasado y el participio con <strong>-ed</strong> (watch → watched → watched); los irregulares cambian por completo (speak → spoke → spoken). ❌ speaked → ✅ spoke.</p>
 

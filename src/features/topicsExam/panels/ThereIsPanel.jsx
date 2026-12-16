@@ -69,7 +69,7 @@ export default function ThereIsPanel() {
       <Pattern
         label="Plural — dos o más"
         parts={[{ t: "There are", r: "verb_be" }, { t: "número / some / Ø", r: "art" }, { t: "sustantivo plural", r: "subject" }, { t: "lugar", r: "prep" }]}
-        example="There are two monitors in the classroom." esp="Hay dos monitores en el salón."
+        example="There are two monitors in the classroom." esp="Hay dos monitores en el aula."
       />
       <Pattern
         label="Incontable — no se puede contar (water, money, equipment)"
@@ -99,7 +99,7 @@ export default function ThereIsPanel() {
         <p><strong>a</strong> antes de sonido consonante (a keyboard, a mouse) y <strong>an</strong> antes de sonido vocal (an apple, an hour). Solo con singulares contables.</p>
         <p><strong>some</strong> = algunos/as, algo de. Se usa sobre todo en afirmativas: There are some speakers. / There is some water.</p>
         <p><strong>any</strong> aparece en negativas y preguntas: There aren't any speakers. / Are there any speakers? En español muchas veces ni se traduce.</p>
-        <p>También puedes no poner nada: <strong>There are monitors in the room</strong> — Hay monitores en el salón.</p>
+        <p>También puedes no poner nada: <strong>There are monitors in the room</strong> — Hay monitores en la habitación.</p>
       </Guide>
 
       <Guide title="Oraciones largas: no te pierdas" icon="🔍">
@@ -107,8 +107,8 @@ export default function ThereIsPanel() {
         <p>Truco: tapa con el dedo todo lo que va después del sustantivo y quédate con lo mínimo: <em>___ a beautiful garden</em> → garden es uno → <strong>There is</strong>.</p>
       </Guide>
 
-      <SectionTitle color={COLOR}>Practica con las oraciones del pizarrón</SectionTitle>
-      <p>Son las mismas del salón. Elige y te explico por qué.</p>
+      <SectionTitle color={COLOR}>Practica con oraciones de examen</SectionTitle>
+      <p>Elige y te explico por qué.</p>
       <Drill />
 
       <SectionTitle color={COLOR}>Errores típicos</SectionTitle>

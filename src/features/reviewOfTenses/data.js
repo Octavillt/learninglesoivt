@@ -1,7 +1,7 @@
 // Review of Tenses de Básico V: identifica el tiempo verbal por su expresión
 // de tiempo (time expression) y por su auxiliar. Sección temporal del examen.
 
-// forms = [tipo, fórmula, ejemplo, traducción]; board = ejemplos del pizarrón [inglés, español].
+// forms = [tipo, fórmula, ejemplo, traducción]; board = ejemplos principales [inglés, español].
 export const TENSES = [
   {
     id: "simplePresent", name: "Simple Present", esp: "Presente simple", icon: "🔁", color: "#38BDF8",
@@ -69,13 +69,13 @@ export const TENSES = [
       ["Pregunta WH", "WH + am / is / are + sujeto + going to + verbo base + ?", "What are you going to do next weekend? — I'm going to clean the house.", "¿Qué vas a hacer el próximo fin de semana? — Voy a limpiar la casa."],
     ],
     board: [],
-    note: "No venía en el pizarrón del repaso, pero es el futuro de Básico V y sus expresiones se confunden fácil con las del pasado: last week (pasado) ↔ next week (futuro).",
+    note: "Es el futuro de Básico V y sus expresiones se confunden fácil con las del pasado: last week (pasado) ↔ next week (futuro).",
     tip: "Después de going to el verbo va en forma base: ✗ going to went → ✓ going to go.",
   },
 ];
 
 export const STEPS = [
-  { title: "1. Busca la expresión de tiempo", text: "Subráyala como en el pizarrón: every day, now, yesterday, tomorrow… Casi siempre va al final de la oración." },
+  { title: "1. Busca la expresión de tiempo", text: "Subráyala: every day, now, yesterday, tomorrow… Casi siempre va al final de la oración." },
   { title: "2. Decide el tiempo", text: "¿Siempre o en general? → Simple Present. ¿Ahora mismo? → Present Progressive. ¿Ya pasó? → Simple Past. ¿Es un plan para después? → Going to." },
   { title: "3. Revisa el auxiliar y el verbo", text: "do / does + verbo base · am / is / are + verbo-ing · did / didn't + verbo base · am / is / are + going to + verbo base." },
   { title: "Sin expresión de tiempo", text: "Mira el auxiliar o la forma del verbo: does → presente simple; is + -ing → progresivo; did o un verbo en pasado (went) → pasado simple; going to → futuro." },
@@ -102,8 +102,8 @@ export const DETECTOR = [
 ];
 
 export const TRAPS = [
-  { expression: "today", title: "Today puede ir con varios tiempos", text: "En el pizarrón today aparece con el presente simple, pero también se usa con los otros tiempos. Decide por el verbo y su auxiliar.", examples: [["I work today.", "Presente simple: hoy trabajo."], ["I'm working today.", "Presente progresivo: hoy estoy trabajando."], ["I worked a lot today.", "Pasado simple: hoy trabajé mucho."], ["I'm going to work today.", "Going to: hoy voy a trabajar."]] },
-  { expression: "every day / everyday", title: "Every day se escribe separado", text: "Como expresión de tiempo son dos palabras: every day (todos los días). Everyday junto es un adjetivo: everyday clothes (ropa de diario). En el pizarrón aparece junto; en el examen escríbelo separado.", examples: [["She works every day.", "Ella trabaja todos los días."], ["These are my everyday shoes.", "Estos son mis zapatos de diario."]] },
+  { expression: "today", title: "Today puede ir con varios tiempos", text: "Today suele aparecer con el presente simple, pero también se usa con los otros tiempos. Decide por el verbo y su auxiliar.", examples: [["I work today.", "Presente simple: hoy trabajo."], ["I'm working today.", "Presente progresivo: hoy estoy trabajando."], ["I worked a lot today.", "Pasado simple: hoy trabajé mucho."], ["I'm going to work today.", "Going to: hoy voy a trabajar."]] },
+  { expression: "every day / everyday", title: "Every day se escribe separado", text: "Como expresión de tiempo son dos palabras: every day (todos los días). Everyday junto es un adjetivo: everyday clothes (ropa de diario). Es un error común escribirlo junto; en el examen escríbelo separado.", examples: [["She works every day.", "Ella trabaja todos los días."], ["These are my everyday shoes.", "Estos son mis zapatos de diario."]] },
   { expression: "last / next", title: "Last mira atrás, next mira adelante", text: "Last week, last night y last Monday ya pasaron → pasado simple. Next week y next Monday todavía no llegan → going to.", examples: [["I visited my family last week.", "Visité a mi familia la semana pasada."], ["I'm going to visit my family next week.", "Voy a visitar a mi familia la próxima semana."]] },
   { expression: "ago", title: "Ago va después de la cantidad", text: "Ago significa «hace» y va al final de la cantidad de tiempo: two weeks ago, three days ago. ✗ ago two weeks.", examples: [["He went to Six Flags two weeks ago.", "Él fue a Six Flags hace dos semanas."]] },
   { expression: "yesterday / last night", title: "Para «ayer» usa yesterday", text: "Last va con night, week, weekend, month, year o un día de la semana (last Monday). Para el día anterior di yesterday: last day significa «el último día».", examples: [["I ate pizza yesterday.", "Comí pizza ayer."], ["You fell asleep last night.", "Te quedaste dormido anoche."]] },

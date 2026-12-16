@@ -39,7 +39,7 @@ function TenseCard({ tense }) {
       <p style={{ ...text, margin: "0 0 8px" }}>Auxiliar: <span lang="en" style={{ color: tense.color, fontWeight: 700 }}>{tense.aux}</span></p>
       {tense.boardExpressions.length > 0 && (
         <>
-          <p style={{ ...translation, fontWeight: 700 }}>Del pizarrón</p>
+          <p style={{ ...translation, fontWeight: 700 }}>Expresiones principales</p>
           <ExpressionChips expressions={tense.boardExpressions} />
         </>
       )}
@@ -48,7 +48,7 @@ function TenseCard({ tense }) {
       <Table headings={["Tipo", "Fórmula", "Ejemplo", "Traducción"]} rows={tense.forms} />
       {tense.board.length > 0 && (
         <>
-          <p style={{ ...translation, fontWeight: 700, marginTop: "10px" }}>Ejemplos del pizarrón</p>
+          <p style={{ ...translation, fontWeight: 700, marginTop: "10px" }}>Ejemplos</p>
           {tense.board.map(([en, esp]) => (
             <div key={en} style={{ marginBottom: "8px" }}>
               <div lang="en" style={{ ...text, color: "#f8fafc" }}>{en}</div>

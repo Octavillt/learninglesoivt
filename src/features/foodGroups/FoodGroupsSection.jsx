@@ -13,10 +13,10 @@ export default function FoodGroupsSection() {
   return (
     <div>
       <TopicHeading topicId="foodGroups" />
-      <p style={{ ...card, ...text }}>🍽️ <strong>Food groups</strong> significa «grupos de alimentos». Aprende los cinco grupos del pizarrón y usa el vocabulario para hablar de lo que comes, lo que te gusta y cómo sabe la comida.</p>
+      <p style={{ ...card, ...text }}>🍽️ <strong>Food groups</strong> significa «grupos de alimentos». Aprende los cinco grupos y usa el vocabulario para hablar de lo que comes, lo que te gusta y cómo sabe la comida.</p>
 
-      <SectionTitle color={COLOR}>🛒 Los cinco grupos del pizarrón</SectionTitle>
-      <p style={text}>Esta es la clasificación de la actividad de clase. Los alimentos pueden aportar varios nutrientes y aparecer en otras categorías según el sistema: la mantequilla es de origen lácteo, pero aquí se agrupa con las grasas; las papas y el maíz también aportan carbohidratos, y los frijoles son legumbres que aportan proteína.</p>
+      <SectionTitle color={COLOR}>🛒 Los cinco grupos de alimentos</SectionTitle>
+      <p style={text}>Esta guía usa una clasificación sencilla de cinco grupos. Los alimentos pueden aportar varios nutrientes y aparecer en otras categorías según el sistema: la mantequilla es de origen lácteo, pero aquí se agrupa con las grasas; las papas y el maíz también aportan carbohidratos, y los frijoles son legumbres que aportan proteína.</p>
       {FOOD_GROUPS.map(group => (
         <RuleBox key={group.name} icon={group.icon} rule={`${group.name} — ${group.translation}`} color={COLOR}>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "8px", margin: "12px 0" }}>

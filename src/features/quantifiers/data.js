@@ -1,4 +1,4 @@
-// Tabla del pizarrón. use: "countable" | "uncountable" | "both"
+// Tabla de cuantificadores. use: "countable" | "uncountable" | "both"
 export const QUANTIFIERS = [
   { word: "a few", use: "countable", meaning: "unos cuantos / unas cuantas", en: "There are a few carrots in the kitchen.", esp: "Hay unas cuantas zanahorias en la cocina." },
   { word: "a little", use: "uncountable", meaning: "un poco de", en: "There is a little honey.", esp: "Hay un poco de miel." },

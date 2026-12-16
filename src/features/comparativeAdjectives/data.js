@@ -18,7 +18,7 @@ export const SHORT_EXAMPLES = [
   { pts: [su("An elephant"), " ", vb("is"), " ", adj("bigg"), cmp("er"), " ", cmp("than"), " a horse."], esp: "Un elefante es más grande que un caballo." },
   { pts: [su("English"), " ", vb("is"), " ", adj("easi"), cmp("er"), " ", cmp("than"), " Chinese."], esp: "El inglés es más fácil que el chino." },
 ];
-// [base, comparativo, español] — better se anotó en clase
+// [base, comparativo, español] — better es irregular
 export const IRREGULARS = [
   ["good", "better", "bueno → mejor"],
   ["bad", "worse", "malo → peor"],

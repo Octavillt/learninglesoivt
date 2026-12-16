@@ -86,13 +86,13 @@ export const LEARNING_GUIDE = {
     answer: "He is a good singer. He sings beautifully. Octavio can play soccer well. How does he play? Good describe al cantante; beautifully y well describen cómo se realiza la acción.",
   },
   exerciseWords: {
-    goal: "Reconocer los ocho verbos de la imagen, dar instrucciones y describir movimientos con partes del cuerpo.",
+    goal: "Reconocer ocho verbos de movimiento, dar instrucciones y describir movimientos con partes del cuerpo.",
     recall: ["progressive", "bodyParts", "can"],
     task: "Pide a alguien que flexione las rodillas y estire los brazos. Después di que ella está levantando una pesa y pregunta si puede levantarla.",
     answer: "Bend your knees. Stretch your arms. She is lifting a weight. Can she lift it? En las instrucciones usa el verbo base; para una acción en curso, is + lifting; después de can, lift.",
   },
   foodGroups: {
-    goal: "Nombrar los alimentos y grupos del pizarrón, describir sabores y expresar gustos y cantidades.",
+    goal: "Nombrar los alimentos y sus cinco grupos, describir sabores y expresar gustos y cantidades.",
     recall: ["fruits", "adjectives", "simplePresent", "countable"],
     task: "Di que la leche es un producto lácteo, que te gusta la comida picante y que necesitas dos huevos y un poco de arroz.",
     answer: "Milk is a dairy product. I like spicy food. I need two eggs and some rice. Eggs es contable plural; rice es incontable. El adjetivo spicy va antes de food.",
