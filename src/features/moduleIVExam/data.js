@@ -87,7 +87,7 @@ export const PRACTICE = [
   q("countable", "Completa: I don't have ___ milk.", ["a", "any", "an"], 1, "Any es habitual en negaciones; milk es incontable."),
   q("countable", "Elige la expresión correcta para dos rebanadas de pan.", ["two breads", "two slice of breads", "two slices of bread"], 2, "La unidad slices lleva plural; bread conserva su forma."),
   q("food", "Según los cinco grupos de alimentos, milk, cheese y yogurt pertenecen a…", ["Dairy", "Protein", "Carbohydrates"], 0, "Dairy significa lácteos."),
-  q("food", "Según los cinco grupos de alimentos, bread, pasta, cereal y rice pertenecen a…", ["Dairy", "Carbohydrates", "Fats and sugars"], 1, "Se agrupan como fuentes de carbohidratos en esta actividad."),
+  q("food", "Según los cinco grupos de alimentos, bread, pasta, cereal y rice pertenecen a…", ["Dairy", "Carbohydrates", "Fats and sugars"], 1, "Se agrupan como fuentes de carbohidratos en esta clasificación."),
   q("food", "¿Qué palabra significa picante?", ["sweet", "salty", "spicy"], 2, "Spicy = picante; sweet = dulce; salty = salado."),
   q("food", "Según los cinco grupos de alimentos, ¿qué lista corresponde a Protein?", ["eggs, fish, chicken, beans", "oil, soda, butter, chocolate", "apples, bananas, corn, potatoes"], 0, "Eggs, fish, chicken y beans son los ejemplos del grupo Protein."),
   q("exercise", "¿Qué verbo significa estirar?", ["bend", "stretch", "push"], 1, "Stretch = estirar; bend = flexionar; push = empujar."),
