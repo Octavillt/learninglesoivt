@@ -28,6 +28,14 @@ describe("Quiz — módulo Verbos", () => {
     for (const id of VERB_TOPICS) expect(TOPIC_BY_ID[id]).toBeUndefined();
   });
 
+  it("califica shear con las formas que se usan hoy", () => {
+    const past = verbQuestion("verbPast", "shear");
+    expect(checkAnswer("sheared", past.answers)).toBe(true);
+    expect(checkAnswer("shore", past.answers)).toBe(false);
+    const participle = verbQuestion("verbParticiple", "shear");
+    for (const form of ["shorn", "sheared"]) expect(checkAnswer(form, participle.answers), form).toBe(true);
+  });
+
   it("genera una pregunta de cada tipo por verbo del banco, sin repetir dentro de la mezcla", () => {
     for (const topic of VERB_TOPICS) {
       const pool = getByTopic(topic, "verbos", 0);
