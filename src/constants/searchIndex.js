@@ -1,4 +1,4 @@
-import { TOPICS, TOPICS_BASICO2, TOPICS_BASICO3, TOPICS_BASICO4, TOPICS_BASICO5, TOPICS_BASICO6, TOPICS_VERBOS, TOPICS_QUIZ } from "./topics";
+import { TOPICS, TOPICS_BASICO2, TOPICS_BASICO3, TOPICS_BASICO4, TOPICS_BASICO5, TOPICS_BASICO6, TOPICS_VERBOS, TOPICS_JUEGOS, TOPICS_QUIZ } from "./topics";
 import { BODY_WORDS } from "../features/bodyParts/data";
 import { FOOD_GROUPS, FOOD_ADJECTIVES, EXTRA_WORDS } from "../features/foodGroups/data";
 import { EXERCISE_WORDS } from "../features/exerciseWords/data";
@@ -17,7 +17,7 @@ import { isTopicAvailable } from "./topicAvailability";
 // palabras más relevantes (no hace falta ser exhaustivo).
 
 const topicMeta = {};
-[...TOPICS, ...TOPICS_BASICO2, ...TOPICS_BASICO3, ...TOPICS_BASICO4, ...TOPICS_BASICO5, ...TOPICS_BASICO6, ...TOPICS_VERBOS, ...TOPICS_QUIZ].forEach(t => { topicMeta[t.id] = t; });
+[...TOPICS, ...TOPICS_BASICO2, ...TOPICS_BASICO3, ...TOPICS_BASICO4, ...TOPICS_BASICO5, ...TOPICS_BASICO6, ...TOPICS_VERBOS, ...TOPICS_JUEGOS, ...TOPICS_QUIZ].forEach(t => { topicMeta[t.id] = t; });
 
 const SEARCH_KEYWORDS = {
   pastProgressive: [
@@ -245,6 +245,11 @@ const SEARCH_KEYWORDS = {
     "irregular verbs", "regular verbs", "mis verbos", "conjugar",
   ],
 
+  verbAdventure: [
+    "juego", "juegos", "jugar", "game", "games", "aventura", "niveles",
+    "estrellas", "aprender jugando", "practicar verbos",
+  ],
+
   irregularVerbs: [
     "irregular verbs","past","participle","simple past","was","were","been","became",
     "began","broke","brought","built","bought","caught","chose","came","cost","cut","did",
@@ -375,6 +380,7 @@ function buildIndex() {
     { levelId: "basico5", topics: TOPICS_BASICO5 },
     { levelId: "basico6", topics: TOPICS_BASICO6 },
     { levelId: "verbos", topics: TOPICS_VERBOS },
+    { levelId: "juegos", topics: TOPICS_JUEGOS },
     { levelId: "quiz", topics: TOPICS_QUIZ },
   ].forEach(({ levelId, topics }) => {
     topics.forEach(t => {
