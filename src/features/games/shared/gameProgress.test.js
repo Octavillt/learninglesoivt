@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { WORLDS } from "../verbAdventure/levels";
 import {
   STORAGE_KEY, clearProgress, emptyProgress, isLevelUnlocked, loadProgress,
-  recordAnswer, recordLevel, reviewBases, saveProgress,
+  recordAnswer, recordGame, recordLevel, reviewBases, saveProgress,
 } from "./gameProgress";
 
 beforeEach(() => localStorage.clear());
@@ -82,6 +82,33 @@ describe("Avance de los juegos", () => {
     expect(loadProgress()).toEqual({
       version: 1, mode: "calm", levels: { [first.id]: { stars: 2, challenge: true } }, review: { go: 2 }, records: {},
     });
+  });
+
+  it("guarda el mejor resultado de cada juego por grupo de verbos", () => {
+    const start = emptyProgress();
+    let progress = recordGame(start, "verbSort", "essential", { stars: 2, mode: "challenge" });
+    expect(start.records).toEqual({});
+    progress = recordGame(progress, "verbSort", "essential", { stars: 1, mode: "calm" });
+    progress = recordGame(progress, "verbSort", "AAA", { stars: 3, mode: "calm" });
+    progress = recordGame(progress, "verbMemory", "essential", { stars: 1, mode: "calm" });
+    expect(progress.records).toEqual({
+      verbSort: { essential: { stars: 2, challenge: true }, AAA: { stars: 3, challenge: false } },
+      verbMemory: { essential: { stars: 1, challenge: false } },
+    });
+    saveProgress(progress);
+    expect(loadProgress()).toEqual(progress);
+  });
+
+  it("descarta récords de juegos, grupos o estrellas que no existen", () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      ...emptyProgress(),
+      records: {
+        verbSort: { essential: { stars: 3 }, inventado: { stars: 3 }, AAA: { stars: 9 }, ABB: null },
+        verbMemory: "x",
+        otro: { all: { stars: 3 } },
+      },
+    }));
+    expect(loadProgress().records).toEqual({ verbSort: { essential: { stars: 3, challenge: false } } });
   });
 
   it("sigue funcionando si localStorage falla", () => {

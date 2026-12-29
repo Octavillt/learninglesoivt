@@ -1,11 +1,16 @@
 import { VERB_BANK } from "../../verbFinder/data";
 import { WORLDS } from "../verbAdventure/levels";
+import { VERB_GROUPS } from "./verbGroups";
 
 export const STORAGE_KEY = "learningles.verbGames";
 
 const LEVEL_IDS = new Set(WORLDS.flatMap(world => world.levels.map(level => level.id)));
 const VERB_BASES = new Set(VERB_BANK.map(verb => verb.base));
 const MODES = new Set(["calm", "challenge"]);
+// Juegos que guardan un resultado por grupo de verbos.
+const GAME_IDS = new Set(["verbSort", "verbMemory"]);
+const GROUP_IDS = new Set(VERB_GROUPS.map(group => group.id));
+const isStars = value => Number.isInteger(value) && value >= 1 && value <= 3;
 const isObject = value => value !== null && typeof value === "object" && !Array.isArray(value);
 
 export function emptyProgress() {
@@ -23,7 +28,7 @@ export function loadProgress() {
     if (isObject(saved.levels)) {
       for (const [levelId, result] of Object.entries(saved.levels)) {
         if (!LEVEL_IDS.has(levelId) || !isObject(result)) continue;
-        if (!Number.isInteger(result.stars) || result.stars < 1 || result.stars > 3) continue;
+        if (!isStars(result.stars)) continue;
         clean.levels[levelId] = { stars: result.stars, challenge: Boolean(result.challenge) };
       }
     }
@@ -32,7 +37,17 @@ export function loadProgress() {
         if (VERB_BASES.has(base) && (remaining === 1 || remaining === 2)) clean.review[base] = remaining;
       }
     }
-    if (isObject(saved.records)) clean.records = saved.records;
+    if (isObject(saved.records)) {
+      // Solo juegos y grupos que existen; un juego sin récords válidos no aparece.
+      for (const [gameId, groups] of Object.entries(saved.records)) {
+        if (!GAME_IDS.has(gameId) || !isObject(groups)) continue;
+        for (const [groupId, result] of Object.entries(groups)) {
+          if (!GROUP_IDS.has(groupId) || !isObject(result) || !isStars(result.stars)) continue;
+          clean.records[gameId] ??= {};
+          clean.records[gameId][groupId] = { stars: result.stars, challenge: Boolean(result.challenge) };
+        }
+      }
+    }
     return clean;
   } catch {
     // Sin almacenamiento o con JSON dañado, el juego empieza con avance vacío.
@@ -65,6 +80,24 @@ export function recordLevel(progress, levelId, { stars, mode }) {
       [levelId]: {
         stars: Math.max(previous?.stars ?? 0, stars),
         challenge: Boolean(previous?.challenge || mode === "challenge"),
+      },
+    },
+  };
+}
+
+// Mismo criterio que recordLevel, pero para los juegos que se eligen por grupo.
+export function recordGame(progress, gameId, groupId, { stars, mode }) {
+  const previous = progress.records[gameId]?.[groupId];
+  return {
+    ...progress,
+    records: {
+      ...progress.records,
+      [gameId]: {
+        ...progress.records[gameId],
+        [groupId]: {
+          stars: Math.max(previous?.stars ?? 0, stars),
+          challenge: Boolean(previous?.challenge || mode === "challenge"),
+        },
       },
     },
   };

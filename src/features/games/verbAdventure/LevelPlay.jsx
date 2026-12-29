@@ -1,37 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import Legend from "../../../components/Legend";
-import RelatedTopic from "../../../components/RelatedTopic";
 import GameHud from "../shared/GameHud";
+import ReviewList from "../shared/ReviewList";
 import Stars from "../shared/Stars";
 import VerbTrio from "../shared/VerbTrio";
+import { resolveExercise, starsFor } from "../shared/gameRun";
 import { VERB_BY_BASE } from "../shared/verbRounds";
 import Exercise from "./Exercise";
-import { resolveExercise, starsFor, startRun } from "./adventureRun";
+import { startRun } from "./adventureRun";
 
 const STEPS = ["Conoce", "Elige", "Úsalo", "Escribe"];
 const STEP_INDEX = { choose: 1, sentence: 2, write: 3 };
-
-function ReviewList({ bases }) {
-  if (bases.length === 0) return null;
-  return (
-    <ul className="vg-review" aria-label="Verbos por repasar">
-      {bases.map(base => {
-        const verb = VERB_BY_BASE.get(base);
-        return (
-          <li key={base}>
-            <VerbTrio verb={verb} />
-            <RelatedTopic
-              levelId="verbos"
-              topicId="verbFinder"
-              highlightTerm={base}
-              label={`Ver «${base}» en Verbos a la mano`}
-            />
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
 
 export default function LevelPlay({ world, levelIndex, mode, answer, finishLevel, onBack, onOpen }) {
   const level = world.levels[levelIndex];

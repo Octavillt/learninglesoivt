@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import {
-  emptyProgress, loadProgress, recordAnswer, recordLevel, saveProgress,
+  emptyProgress, loadProgress, recordAnswer, recordGame, recordLevel, saveProgress,
 } from "./gameProgress";
 
 export default function useGameProgress() {
@@ -19,6 +19,10 @@ export default function useGameProgress() {
     setProgress(current => recordLevel(current, levelId, result));
   }, []);
 
+  const finishGame = useCallback((gameId, groupId, result) => {
+    setProgress(current => recordGame(current, gameId, groupId, result));
+  }, []);
+
   const answer = useCallback((base, correct) => {
     setProgress(current => recordAnswer(current, base, correct));
   }, []);
@@ -28,5 +32,5 @@ export default function useGameProgress() {
     setProgress(current => ({ ...emptyProgress(), mode: current.mode }));
   }, []);
 
-  return { progress, setMode, finishLevel, answer, reset };
+  return { progress, setMode, finishLevel, finishGame, answer, reset };
 }
