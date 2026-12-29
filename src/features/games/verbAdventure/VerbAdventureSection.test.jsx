@@ -42,8 +42,8 @@ function write(past, participle) {
   fireEvent.click(button("Comprobar"));
 }
 
-// Responde el ejercicio que está en pantalla y avanza al siguiente.
-function solve(correct = true) {
+// Responde el ejercicio que está en pantalla, sin avanzar.
+function reply(correct = true) {
   const { verb, step, option } = rightAnswer();
   if (step === "write") {
     if (correct) write(verb.past[0], verb.participle[0]);
@@ -53,6 +53,10 @@ function solve(correct = true) {
     fireEvent.click(options.find(item => (item.textContent === option) === correct));
   }
   expect(status()).toHaveTextContent(correct ? "¡Correcto!" : "Casi");
+}
+
+function solve(correct = true) {
+  reply(correct);
   fireEvent.click(button("Continuar"));
 }
 
@@ -254,6 +258,47 @@ describe("Aventura — un nivel", () => {
     finishLevel();
     fireEvent.click(button("Volver al mapa"));
     expect(levelButton(FIRST)).toHaveAccessibleName(`${FIRST}. 3 de 3 estrellas`);
+  });
+
+  it("vacía los campos cuando el último ejercicio se repite", () => {
+    openGames();
+    startLevel(FIRST);
+    for (let i = 0; i < 14; i += 1) solve(true);
+    const { base } = exercise().dataset;
+    solve(false);
+    expect(exercise().dataset.base).toBe(base);
+    expect(screen.getByLabelText("Pasado simple")).toHaveValue("");
+    expect(screen.getByLabelText("Participio pasado")).toHaveValue("");
+    expect(screen.getByLabelText("Pasado simple")).toBeEnabled();
+  });
+
+  it("guarda el nivel al acertar el último ejercicio, aunque se salga sin continuar", () => {
+    openGames();
+    startLevel(FIRST);
+    for (let i = 0; i < 14; i += 1) solve(true);
+    reply(true);
+    fireEvent.click(button("← Volver al mapa"));
+    expect(loadProgress().levels["same-1"]).toEqual({ stars: 3, challenge: false });
+    expect(levelButton(FIRST)).toHaveAccessibleName(`${FIRST}. 3 de 3 estrellas`);
+  });
+
+  it("al continuar lleva el foco al siguiente ejercicio", () => {
+    openGames();
+    startLevel(FIRST);
+    solve(true);
+    expect(within(exercise()).getByRole("heading", { level: 4 })).toHaveFocus();
+    while (exercise().dataset.step !== "write") solve(true);
+    expect(screen.getByLabelText("Pasado simple")).toHaveFocus();
+  });
+
+  it("no repite el significado en los verbos que no cambian y nombra cada enlace por su verbo", () => {
+    openGames();
+    startLevel(FIRST);
+    const { base } = exercise().dataset;
+    expect(exercise().textContent.split(VERB_BY_BASE.get(base).es)).toHaveLength(2);
+    solve(false);
+    finishLevel();
+    expect(within(screen.getByRole("list", { name: "Verbos por repasar" })).getByRole("button", { name: new RegExp(`Ver «${base}» en Verbos a la mano`) })).toBeInTheDocument();
   });
 
   it("lleva el foco al botón Continuar y al título de cada pantalla", () => {

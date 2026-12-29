@@ -20,7 +20,12 @@ function ReviewList({ bases }) {
         return (
           <li key={base}>
             <VerbTrio verb={verb} />
-            <RelatedTopic levelId="verbos" topicId="verbFinder" highlightTerm={base} />
+            <RelatedTopic
+              levelId="verbos"
+              topicId="verbFinder"
+              highlightTerm={base}
+              label={`Ver «${base}» en Verbos a la mano`}
+            />
           </li>
         );
       })}
@@ -34,11 +39,20 @@ export default function LevelPlay({ world, levelIndex, mode, answer, finishLevel
   const [run, setRun] = useState(null);
   const [active, setActive] = useState(null);
   const [response, setResponse] = useState(null);
+  // Sube en cada ejercicio nuevo para que Exercise se monte de cero (campos vacíos).
+  const [turn, setTurn] = useState(0);
   const titleRef = useRef(null);
   const savedRef = useRef(false);
 
+  // Cada pantalla y cada ejercicio nuevo empiezan con el título arriba.
   useEffect(() => {
-    titleRef.current?.focus();
+    titleRef.current?.scrollIntoView?.({ block: "start" });
+  }, [phase, turn]);
+
+  // El foco va al título solo al cambiar de pantalla; en los demás ejercicios
+  // lo pone Exercise al montarse.
+  useEffect(() => {
+    titleRef.current?.focus({ preventScroll: true });
   }, [phase]);
 
   function begin() {
@@ -47,28 +61,32 @@ export default function LevelPlay({ world, levelIndex, mode, answer, finishLevel
     setRun(fresh);
     setActive(fresh.pending[0]);
     setResponse(null);
+    setTurn(value => value + 1);
     setPhase("practice");
   }
 
   function respond(nextResponse) {
     if (response || !active) return;
+    const next = resolveExercise(run, nextResponse.correct);
     setResponse(nextResponse);
-    setRun(current => resolveExercise(current, nextResponse.correct));
+    setRun(next);
     answer(active.base, nextResponse.correct);
+    // Se guarda al ganar, no al continuar: si se sale antes, el nivel ya cuenta.
+    if (next.status === "won" && !savedRef.current) {
+      savedRef.current = true;
+      finishLevel(level.id, { stars: starsFor(next.firstTryOk, next.total), mode });
+    }
   }
 
   function continueRun() {
     if (!run) return;
     if (run.status !== "playing") {
-      if (run.status === "won" && !savedRef.current) {
-        savedRef.current = true;
-        finishLevel(level.id, { stars: starsFor(run.firstTryOk, run.total), mode });
-      }
       setPhase("finished");
       return;
     }
     setActive(run.pending[0]);
     setResponse(null);
+    setTurn(value => value + 1);
   }
 
   function repeat() {
@@ -98,11 +116,13 @@ export default function LevelPlay({ world, levelIndex, mode, answer, finishLevel
           ? run.status === "won" ? "¡Nivel completado!" : "Se acabaron las vidas"
           : `Nivel ${levelIndex + 1}: ${level.title}`}
       </h3>
-      <ol className="vg-steps">
-        {STEPS.map((step, index) => (
-          <li key={step} aria-current={currentStep === index ? "step" : undefined}>{step}</li>
-        ))}
-      </ol>
+      {phase !== "finished" && (
+        <ol className="vg-steps">
+          {STEPS.map((step, index) => (
+            <li key={step} aria-current={currentStep === index ? "step" : undefined}>{step}</li>
+          ))}
+        </ol>
+      )}
 
       {phase === "meet" && (
         <div className="vg-meet">
@@ -131,7 +151,7 @@ export default function LevelPlay({ world, levelIndex, mode, answer, finishLevel
         <>
           <GameHud solved={run.total - run.pending.length} total={run.total} lives={run.lives} />
           <Exercise
-            key={active.id}
+            key={`${active.id}:${turn}`}
             exercise={active}
             world={world}
             response={response}

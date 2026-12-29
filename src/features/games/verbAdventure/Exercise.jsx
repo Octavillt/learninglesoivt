@@ -9,10 +9,16 @@ export default function Exercise({ exercise, world, response, onAnswer, onContin
   const [past, setPast] = useState("");
   const [participle, setParticiple] = useState("");
   const continueRef = useRef(null);
+  // Al montarse recibe el foco el campo que se escribe o el enunciado.
+  const focusRef = useRef(null);
   const inputId = useId();
   const verb = VERB_BY_BASE.get(exercise.base);
   const isSame = world.id === "same";
   const subject = isSame ? `«${verb.es}»` : verb.base;
+
+  useEffect(() => {
+    focusRef.current?.focus({ preventScroll: true });
+  }, []);
 
   useEffect(() => {
     if (response) continueRef.current?.focus();
@@ -58,18 +64,26 @@ export default function Exercise({ exercise, world, response, onAnswer, onContin
     >
       {exercise.step === "choose" && (
         <>
-          <h4>{`¿Cuál es el ${FIELD_NAMES[exercise.field]} de ${subject}?`}</h4>
-          <p className="vg-meaning">{verb.es}</p>
+          <h4 ref={focusRef} tabIndex={-1}>{`¿Cuál es el ${FIELD_NAMES[exercise.field]} de ${subject}?`}</h4>
+          {/* En los verbos que no cambian el enunciado ya dice el significado. */}
+          {!isSame && <p className="vg-meaning">{verb.es}</p>}
         </>
       )}
 
       {exercise.step === "sentence" && (
         <>
-          <h4>Completa la oración</h4>
+          <h4 ref={focusRef} tabIndex={-1}>Completa la oración</h4>
           <p className="vg-sentence" lang="en">
             {sentenceBefore}
             <span className={response ? "vg-blank vg-blank--filled" : "vg-blank"}>
-              {response ? exercise.correct : "_____"}
+              {response
+                ? exercise.correct
+                : (
+                  <>
+                    <span aria-hidden="true">&nbsp;</span>
+                    <span className="vg-sr-only">espacio en blanco</span>
+                  </>
+                )}
             </span>
             {sentenceAfter}
           </p>
@@ -86,6 +100,7 @@ export default function Exercise({ exercise, world, response, onAnswer, onContin
             <div className="vg-write-field">
               <label htmlFor={`${inputId}-past`}>Pasado simple</label>
               <input
+                ref={focusRef}
                 id={`${inputId}-past`}
                 type="text"
                 value={past}
