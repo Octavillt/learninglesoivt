@@ -7,7 +7,7 @@ import Stars from "./Stars";
 import { VERB_GROUPS, verbsInGroup } from "./verbGroups";
 
 // Mensaje cuando el grupo elegido no se puede jugar; `problem` es el motivo
-// propio de cada juego (solo lo usa Memorama).
+// propio de cada juego (Memorama y Contrarreloj).
 function blockedMessage(groupId, verbs, problem) {
   const own = problem?.(verbs);
   if (verbs.length > 0) return own ? { text: own } : null;
@@ -21,9 +21,9 @@ function blockedMessage(groupId, verbs, problem) {
   return own ? { text: own } : null;
 }
 
-// Pantalla previa de Clasifica y Memorama: modo, grupo de verbos y mejor resultado.
+// Pantalla previa de Clasifica, Memorama y Contrarreloj: modo, grupo y mejor resultado.
 export default function GameSetup({
-  gameId, progress, onMode, explanations, groupId, onGroup, problem, onStart, focusStart,
+  gameId, progress, onMode, explanations, groupId, onGroup, problem, onStart, focusStart, renderResult,
 }) {
   // Los favoritos se leen al montar la pantalla; «Por repasar» sí sigue al avance.
   const [favorites] = useState(loadFavorites);
@@ -67,9 +67,13 @@ export default function GameSetup({
         </div>
       ) : result ? (
         <div className="vg-setup-result">
-          <p>Tu mejor resultado con estos verbos:</p>
-          <Stars count={result.stars} />
-          {result.challenge && <p>🔥 Reto superado</p>}
+          {renderResult ? renderResult(result) : (
+            <>
+              <p>Tu mejor resultado con estos verbos:</p>
+              <Stars count={result.stars} />
+              {result.challenge && <p>🔥 Reto superado</p>}
+            </>
+          )}
         </div>
       ) : null}
 

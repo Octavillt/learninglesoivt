@@ -260,6 +260,11 @@ const SEARCH_KEYWORDS = {
     "cartas", "tríos", "trios", "parejas",
   ],
 
+  verbRush: [
+    "juego", "juegos", "jugar", "game", "games", "contrarreloj", "cronómetro", "cronometro",
+    "récord", "record", "racha", "rápido", "rapido",
+  ],
+
   irregularVerbs: [
     "irregular verbs","past","participle","simple past","was","were","been","became",
     "began","broke","brought","built","bought","caught","chose","came","cost","cut","did",
