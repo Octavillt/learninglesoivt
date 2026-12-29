@@ -183,7 +183,7 @@ export const VERB_BANK = [
   irr("set", "set", "set", "poner, colocar, fijar", "puso, colocó, fijó"),
   irr("sew", "sewed", "sewn / sewed", "coser", "cosió"),
   irr("shake", "shook", "shaken", "sacudir, agitar", "sacudió, agitó"),
-  irr("shear", "shore", "shorn", "esquilar, podar", "esquiló, podó"),
+  irr("shear", "sheared", "shorn / sheared", "esquilar, podar", "esquiló, podó"),
   irr("shine", "shone", "shone", "brillar", "brilló"),
   irr("shoot", "shot", "shot", "disparar", "disparó"),
   irr("show", "showed", "shown", "mostrar", "mostró"),

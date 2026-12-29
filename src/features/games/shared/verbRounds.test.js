@@ -32,6 +32,11 @@ describe("Rondas de verbos — respuestas", () => {
     expect(checkForm("knitted", verb("knit"), "past")).toEqual({ correct: true, variant: true, expected: "knit" });
     expect(checkForm("showed", verb("show"), "participle")).toMatchObject({ correct: true, variant: true });
     expect(checkForm("showed", verb("show"), "past")).toMatchObject({ correct: true, variant: false });
+    // Shore es el pasado antiguo de shear: se acepta con aviso, pero ya no se enseña.
+    expect(checkForm("shore", verb("shear"), "past")).toEqual({ correct: true, variant: true, expected: "sheared" });
+    for (const form of ["shorn", "sheared"]) {
+      expect(checkForm(form, verb("shear"), "participle")).toMatchObject({ correct: true, variant: false });
+    }
     expect(acceptedForms(verb("wake"), "past")).toEqual(["woke", "waked"]);
     expect(acceptedForms(verb("go"), "participle")).toEqual(["gone"]);
   });
