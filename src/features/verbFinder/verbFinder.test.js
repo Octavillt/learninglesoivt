@@ -31,7 +31,7 @@ const IRREGULAR_ROWS = [
   "mean|meant|meant", "meet|met|met", "mistake|mistook|mistaken", "overcome|overcame|overcome", "pay|paid|paid",
   "put|put|put", "read|read|read", "ride|rode|ridden", "ring|rang|rung", "rise|rose|risen", "run|ran|run",
   "say|said|said", "see|saw|seen", "seek|sought|sought", "sell|sold|sold", "send|sent|sent", "set|set|set",
-  "sew|sewed|sewn / sewed", "shake|shook|shaken", "shear|shore|shorn", "shine|shone|shone", "shoot|shot|shot",
+  "sew|sewed|sewn / sewed", "shake|shook|shaken", "shear|sheared|shorn / sheared", "shine|shone|shone", "shoot|shot|shot",
   "show|showed|shown", "shrink|shrank|shrunk", "shut|shut|shut", "sing|sang|sung", "sink|sank|sunk", "sit|sat|sat",
   "sleep|slept|slept", "slide|slid|slid", "smell|smelled / smelt|smelled / smelt", "sow|sowed|sown / sowed",
   "speak|spoke|spoken", "speed|sped|sped", "spell|spelled / spelt|spelled / spelt", "spend|spent|spent",

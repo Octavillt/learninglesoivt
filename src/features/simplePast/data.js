@@ -116,9 +116,9 @@ export const BOOK_CONVERSATION = {
 };
 
 export const PRACTICE = [
-  { question: "Escribe el pasado simple de work.", answers: ["worked"], explanation: "work → worked. Verbo regular: solo agrega -ed." },
-  { question: "Escribe el pasado simple de study.", answers: ["studied"], explanation: "study → studied. Consonante + y: cambia la y por -ied." },
-  { question: "Escribe el pasado simple de stop.", answers: ["stopped"], explanation: "stop → stopped. Consonante-vocal-consonante: dobla la consonante final." },
+  { question: "Escribe el pasado simple (Simple Past) de work.", answers: ["worked"], explanation: "work → worked. Verbo regular: solo agrega -ed." },
+  { question: "Escribe el pasado simple (Simple Past) de study.", answers: ["studied"], explanation: "study → studied. Consonante + y: cambia la y por -ied." },
+  { question: "Escribe el pasado simple (Simple Past) de stop.", answers: ["stopped"], explanation: "stop → stopped. Consonante-vocal-consonante: dobla la consonante final." },
   { question: "Completa: She ___ (drink) mezcal yesterday.", answers: ["drank"], explanation: "She drank mezcal yesterday. Drink es irregular: drink → drank." },
   { question: "Convierte en negativa: He went to Puebla.", answers: ["He didn't go to Puebla.", "He did not go to Puebla."], explanation: "He didn't go to Puebla. Didn't ya marca el pasado, así que el verbo vuelve a su forma base." },
   { question: "Convierte en pregunta: Leslie did yoga yesterday.", answers: ["Did Leslie do yoga yesterday?"], explanation: "Did Leslie do yoga yesterday? Usa did + sujeto + verbo base." },

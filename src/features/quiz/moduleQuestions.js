@@ -1,3 +1,4 @@
+import { verbFormText } from "../../constants/verbForms";
 import { ARTICLE_EXERCISE } from "../articles/data";
 import { POSSESSIVE_EXERCISE } from "../possessiveAdjectives/data";
 import { JOIN_EXERCISE } from "../possessiveNouns/data";
@@ -62,6 +63,10 @@ function missingToken(topic, rows) {
   }));
 }
 
+function writeFormQuestion(field, base) {
+  return `Escribe el ${verbFormText(field)} de ${base}.`;
+}
+
 // Una pregunta de cada tipo por verbo del banco de consulta.
 function verbBankQuestions(v) {
   const { base, past, participle, es, esPast, kind, note } = v;
@@ -71,7 +76,7 @@ function verbBankQuestions(v) {
     {
       topic: "verbPast",
       verb: base,
-      question: `Escribe el pasado simple de ${base}.`,
+      question: writeFormQuestion("past", base),
       answers: [...new Set([past.join(" / "), ...past])],
       hint: `Significa «${es}».`,
       explanation: noted(`${base} → ${past.join(" / ")} = ${esPast}.`),
@@ -79,7 +84,7 @@ function verbBankQuestions(v) {
     {
       topic: "verbParticiple",
       verb: base,
-      question: `Escribe el participio pasado de ${base}.`,
+      question: writeFormQuestion("participle", base),
       answers: [...new Set([participle.join(" / "), ...participle])],
       hint: `Significa «${es}».`,
       explanation: noted(`${base} → ${past.join(" / ")} → ${participle.join(" / ")}.${kind === "regular" ? " En los regulares, el participio es igual al pasado." : ""}`),
@@ -141,8 +146,8 @@ export const MODULE_QUESTIONS = [
   ...completeSentences("simplePresentAdvanced", SP_ADV_EXERCISE),
   ...completeSentences("adjectives", [...BEFORE_NOUN_SENTENCES, ...AFTER_VERB_SENTENCES]),
   ...IRREGULAR_VERBS.flatMap(([verb, past, participle]) => [
-    { topic: "irregularVerbs", question: `Escribe el pasado simple de ${verb}.`, answers: [past, ...past.split("/")], explanation: `${verb} → ${past}` },
-    { topic: "irregularVerbs", question: `Escribe el participio pasado de ${verb}.`, answers: [participle, ...participle.split("/")], explanation: `${verb} → ${participle}` },
+    { topic: "irregularVerbs", question: writeFormQuestion("past", verb), answers: [past, ...past.split("/")], explanation: `${verb} → ${past}` },
+    { topic: "irregularVerbs", question: writeFormQuestion("participle", verb), answers: [participle, ...participle.split("/")], explanation: `${verb} → ${participle}` },
   ]),
   ...WH_WORDS.map(([word, translation, usage]) => ({ topic: "whQuestions", question: `¿Qué expresión WH significa «${translation}»?`, answers: [word], hint: usage, explanation: `${word} = ${translation}` })),
   ...[...GREETINGS, ...GOODBYES].map(([phrase, translation]) => ({ topic: "vocabulary", question: `Traduce al español: ${phrase}`, answers: [translation, ...translation.split(" / ")], explanation: `${phrase} = ${translation}` })),

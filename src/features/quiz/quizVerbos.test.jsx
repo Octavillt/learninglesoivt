@@ -28,6 +28,14 @@ describe("Quiz — módulo Verbos", () => {
     for (const id of VERB_TOPICS) expect(TOPIC_BY_ID[id]).toBeUndefined();
   });
 
+  it("califica shear con las formas que se usan hoy", () => {
+    const past = verbQuestion("verbPast", "shear");
+    expect(checkAnswer("sheared", past.answers)).toBe(true);
+    expect(checkAnswer("shore", past.answers)).toBe(false);
+    const participle = verbQuestion("verbParticiple", "shear");
+    for (const form of ["shorn", "sheared"]) expect(checkAnswer(form, participle.answers), form).toBe(true);
+  });
+
   it("genera una pregunta de cada tipo por verbo del banco, sin repetir dentro de la mezcla", () => {
     for (const topic of VERB_TOPICS) {
       const pool = getByTopic(topic, "verbos", 0);
@@ -52,13 +60,13 @@ describe("Quiz — módulo Verbos", () => {
 
   it("acepta cualquiera de las formas del pasado y del participio", () => {
     const be = verbQuestion("verbPast", "be");
-    expect(be.question).toBe("Escribe el pasado simple de be.");
+    expect(be.question).toBe("Escribe el pasado simple (Simple Past) de be.");
     for (const answer of ["was", "were", "was / were", "WAS/WERE"]) expect(checkAnswer(answer, be.answers)).toBe(true);
     expect(checkAnswer("been", be.answers)).toBe(false);
     const burn = verbQuestion("verbPast", "burn");
     expect(checkAnswer("burned", burn.answers) && checkAnswer("burnt", burn.answers)).toBe(true);
     const get = verbQuestion("verbParticiple", "get");
-    expect(get.question).toBe("Escribe el participio pasado de get.");
+    expect(get.question).toBe("Escribe el participio pasado (Past Participle) de get.");
     expect(checkAnswer("gotten", get.answers) && checkAnswer("got", get.answers)).toBe(true);
     expect(checkAnswer("got up", verbQuestion("verbPast", "get up").answers)).toBe(true);
     expect(checkAnswer("seen", verbQuestion("verbParticiple", "see").answers)).toBe(true);
@@ -101,7 +109,7 @@ describe("Quiz — módulo Verbos", () => {
     expect(screen.getByText(/Básico I a VI y los verbos de Verbos a la mano/)).toBeInTheDocument();
     fireEvent.change(levelSelect, { target: { value: "verbos" } });
     const sections = within(screen.getByLabelText("Sección", { exact: true })).getAllByRole("option").map(option => option.textContent);
-    expect(sections).toEqual(["🎲 Todos los temas de este módulo", "2️⃣ Pasado simple", "3️⃣ Participio pasado", "💬 Significado"]);
+    expect(sections).toEqual(["🎲 Todos los temas de este módulo", "2️⃣ Pasado simple (Simple Past)", "3️⃣ Participio pasado (Past Participle)", "💬 Significado"]);
     expect(screen.getByText(new RegExp(`^${TOTAL * 3} preguntas disponibles`))).toBeInTheDocument();
   });
 
@@ -114,8 +122,8 @@ describe("Quiz — módulo Verbos", () => {
     fireEvent.change(screen.getByLabelText("Sección", { exact: true }), { target: { value: "verbPast" } });
     expect(screen.getByText(new RegExp(`^${TOTAL} preguntas disponibles`))).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Empezar Quiz/ }));
-    expect(screen.getByText(`Escribe el pasado simple de ${first.base}.`)).toBeInTheDocument();
-    expect(screen.getByText("📒 Verbos · 2️⃣ Pasado simple")).toBeInTheDocument();
+    expect(screen.getByText(`Escribe el pasado simple (Simple Past) de ${first.base}.`)).toBeInTheDocument();
+    expect(screen.getByText("📒 Verbos · 2️⃣ Pasado simple (Simple Past)")).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText("Tu respuesta"), { target: { value: first.past[0] } });
     fireEvent.click(screen.getByRole("button", { name: /Verificar respuesta/ }));
     expect(screen.getByText(/Muy bien/)).toBeInTheDocument();

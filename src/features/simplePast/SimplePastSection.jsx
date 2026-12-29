@@ -47,8 +47,11 @@ export default function SimplePastSection() {
             </li>
           ))}
         </ul>
-        <RelatedTopic levelId="basico2" topicId="irregularVerbs" label="Repasar la lista de verbos irregulares" />
-        <RelatedTopic levelId="verbos" topicId="verbFinder" label={`📒 ¿Buscas otro verbo? Consulta los ${VERB_BANK.length} verbos`} />
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center" }}>
+          <RelatedTopic levelId="basico2" topicId="irregularVerbs" label="Repasar la lista de verbos irregulares" />
+          <RelatedTopic levelId="verbos" topicId="verbFinder" label={`📒 ¿Buscas otro verbo? Consulta los ${VERB_BANK.length} verbos`} />
+          <RelatedTopic levelId="juegos" topicId="verbAdventure" label="Practica jugando" />
+        </div>
       </RuleBox>
 
       <SectionTitle color={COLOR}>🗣️ Pronunciación de -ed</SectionTitle>

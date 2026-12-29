@@ -1,0 +1,1060 @@
+/* Juegos: superficies del tema, objetivos táctiles amplios y estados que
+   siempre combinan texto o símbolo con el color. */
+.vg,
+.vg-map,
+.vg-level,
+.vg-world,
+.vg-exercise,
+.vg-end,
+.vg-setup,
+.vg-board,
+.vg-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.vg {
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+/* Solo lectores de pantalla. */
+.vg-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Base mínima para cualquier botón o campo de los juegos. Con :where() no
+   aporta especificidad: las clases (.vg-option, .vg-card…) mandan sobre ella. */
+:where(.vg) button,
+:where(.vg) input {
+  font: inherit;
+}
+
+:where(.vg) button {
+  min-height: 44px;
+}
+
+.vg-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--border, #334155);
+  border-radius: 12px;
+  background: var(--surface-alt, #334155);
+  color: #f8fafc;
+  font-weight: 750;
+  line-height: 1.35;
+  text-align: center;
+  cursor: pointer;
+}
+
+.vg-button:hover:not(:disabled) {
+  border-color: var(--highlight, #93c5fd);
+  filter: brightness(1.08);
+}
+
+.vg-button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.vg-button--primary {
+  border-color: color-mix(in srgb, var(--highlight, #93c5fd) 70%, transparent);
+  background: linear-gradient(135deg, #155e75, #3730a3);
+  box-shadow: 0 8px 20px -12px var(--highlight, #93c5fd);
+}
+
+.vg-button--danger {
+  border-color: #fda4af;
+  background: #9f1239;
+}
+
+.vg-back {
+  margin-bottom: 14px;
+  background: var(--surface, #1e293b);
+}
+
+.vg-mode {
+  margin-bottom: 16px;
+  padding: 14px;
+  border: 1px solid var(--border, #334155);
+  border-radius: 16px;
+  background: var(--surface, #1e293b);
+}
+
+.vg-mode-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.vg-mode-buttons button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border, #334155);
+  border-radius: 12px;
+  background: var(--surface-alt, #334155);
+  color: #f8fafc;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.vg-mode-buttons button[aria-pressed="true"] {
+  border-color: #fbbf24;
+  background: color-mix(in srgb, #f59e0b 25%, var(--surface-alt, #334155));
+  box-shadow: inset 0 0 0 1px #fbbf24;
+}
+
+.vg-mode p,
+.vg-summary p,
+.vg-world-tip,
+.vg-world-progress p,
+.vg-meaning,
+.vg-translation,
+.vg-hint,
+.vg-past-es,
+.vg-note {
+  color: var(--text-muted, #94a3b8);
+  line-height: 1.5;
+}
+
+.vg-mode p {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+/* Pantalla previa: grupos de verbos como botones de alternar. El elegido no
+   se distingue solo por el color: también lleva subrayado. */
+.vg-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vg-group {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--border, #334155);
+  border-radius: 999px;
+  background: var(--surface-alt, #334155);
+  color: #f8fafc;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vg-group:hover {
+  border-color: var(--highlight, #93c5fd);
+}
+
+.vg-group[aria-pressed="true"] {
+  border-color: #fbbf24;
+  background: color-mix(in srgb, #f59e0b 25%, var(--surface-alt, #334155));
+  box-shadow: inset 0 0 0 1px #fbbf24;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.vg-setup-result {
+  margin: 14px 0 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--border, #334155);
+  border-radius: 14px;
+  background: var(--surface, #1e293b);
+  line-height: 1.5;
+}
+
+.vg-setup-result > .vg-stars {
+  margin-top: 4px;
+  font-size: 22px;
+}
+
+.vg-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-bottom: 16px;
+  font-weight: 800;
+}
+
+.vg-world {
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 1px solid var(--border, #334155);
+  border-radius: 18px;
+  background:
+    radial-gradient(100% 100% at 100% 0%, color-mix(in srgb, #f59e0b 10%, transparent), transparent 65%),
+    var(--surface, #1e293b);
+  box-shadow: var(--card-shadow, none);
+}
+
+.vg-world h3 {
+  color: #f8fafc;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.vg-world-tip {
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.vg-world-progress {
+  display: grid;
+  grid-template-columns: auto minmax(60px, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+  font-size: 13px;
+}
+
+.vg-world-track,
+.vg-hud-track {
+  display: block;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-deep, #0f172a);
+  overflow: hidden;
+}
+
+.vg-world-track > span,
+.vg-hud-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #f59e0b, #fcd34d);
+}
+
+.vg-level-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+  gap: 10px;
+}
+
+.vg-level-button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 116px;
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, #f59e0b 35%, var(--border, #334155));
+  border-radius: 16px;
+  background: var(--surface-deep, #0f172a);
+  color: #f8fafc;
+  text-align: left;
+  cursor: pointer;
+}
+
+.vg-level-button:hover:not(:disabled) {
+  border-color: #fbbf24;
+  transform: translateY(-1px);
+}
+
+.vg-level-button:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.vg-level-number {
+  color: #fcd34d;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.vg-level-title {
+  margin: 5px 0 10px;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+.vg-level-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.vg-stars {
+  display: inline-flex;
+  gap: 3px;
+  color: var(--text-muted, #94a3b8);
+  line-height: 1;
+}
+
+.vg-star--earned {
+  color: #fcd34d;
+}
+
+.vg-reset {
+  margin-top: 22px;
+  padding: 14px;
+  border: 1px dashed var(--border, #334155);
+  border-radius: 14px;
+}
+
+.vg-reset p {
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.vg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.vg-level-heading {
+  margin-bottom: 14px;
+  scroll-margin-top: calc(var(--nav-h, 52px) + 12px);
+  color: #f8fafc;
+  font-size: 22px;
+  line-height: 1.35;
+}
+
+.vg-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+  list-style: none;
+  counter-reset: vg-step;
+}
+
+.vg-steps li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 5px 10px;
+  border: 1px solid var(--border, #334155);
+  border-radius: 999px;
+  background: var(--surface, #1e293b);
+  color: var(--text-muted, #94a3b8);
+  font-size: 12px;
+  font-weight: 750;
+  counter-increment: vg-step;
+}
+
+.vg-steps li::before {
+  content: counter(vg-step) ".";
+}
+
+.vg-steps li[aria-current="step"] {
+  border-color: #fbbf24;
+  background: color-mix(in srgb, #f59e0b 22%, var(--surface, #1e293b));
+  color: #fef3c7;
+}
+
+.vg-verb-cards {
+  display: grid;
+  gap: 10px;
+}
+
+.vg-verb-card {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--border, #334155);
+  border-radius: 14px;
+  background: var(--surface, #1e293b);
+}
+
+.vg-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+
+.vg-trio-form {
+  min-width: 0;
+}
+
+.vg-form-label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--text-muted, #94a3b8);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.4px;
+}
+
+.vg .verb-form-en {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: normal;
+  text-transform: none;
+  overflow-wrap: normal;
+}
+
+.vg-trio .vg-form-label {
+  min-height: 26px;
+}
+
+.vg-trio .verb-form-en {
+  white-space: nowrap;
+}
+
+.vg-token {
+  display: inline-block;
+  max-width: 100%;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.vg-meaning {
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.vg-past-es,
+.vg-note {
+  margin-top: 5px;
+  font-size: 13px;
+}
+
+.vg-ready {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.vg-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border, #334155);
+  border-radius: 14px;
+  background: var(--surface, #1e293b);
+}
+
+.vg-hud-progress {
+  display: grid;
+  grid-template-columns: auto minmax(80px, 180px);
+  align-items: center;
+  flex: 1 1 220px;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.vg-lives {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 750;
+}
+
+/* Contrarreloj: tiempo, aciertos y racha en un renglón; las vidas pueden bajar. */
+.vg-rush-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.vg-rush-bar .vg-level-heading {
+  flex: 1 1 180px;
+  margin-bottom: 0;
+}
+
+.vg-hud--rush {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+}
+
+.vg-hud--rush .vg-lives {
+  grid-column: 1 / -1;
+}
+
+.vg-rush-pause {
+  flex: 0 0 auto;
+}
+
+.vg-hud-time {
+  display: grid;
+  grid-template-columns: auto minmax(16px, 110px);
+  align-items: center;
+  justify-self: start;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.vg-hud-time [role="timer"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 1.25em;
+  line-height: 1.25;
+}
+
+.vg-hud-time--urgent {
+  border-color: #fb7185;
+  color: #fecdd3;
+  font-weight: 800;
+}
+
+.vg-hud-score,
+.vg-hud-streak {
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.vg-rush-title {
+  min-height: calc(1.4em * 2);
+}
+
+.vg-rush-meaning {
+  min-height: 1.5em;
+}
+
+.vg-rush-options .vg-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 56px;
+  padding-block: 5px;
+}
+
+/* El aviso de acierto ocupa siempre el mismo hueco para que las opciones no salten. */
+.vg-feedback.vg-rush-hit {
+  min-height: 52px;
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.vg-rush-hit .vg-feedback-title {
+  margin-bottom: 0;
+}
+
+.vg-pause {
+  padding: 18px;
+  border: 1px solid color-mix(in srgb, #38bdf8 45%, var(--border, #334155));
+  border-radius: 18px;
+  background: var(--surface, #1e293b);
+  line-height: 1.6;
+}
+
+.vg-pause h4 {
+  margin-bottom: 8px;
+  color: #f8fafc;
+  font-size: 19px;
+}
+
+.vg-pause .vg-button {
+  margin-top: 14px;
+}
+
+.vg-exercise {
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, #f59e0b 38%, var(--border, #334155));
+  border-radius: 18px;
+  background: var(--surface, #1e293b);
+  box-shadow: var(--card-shadow, none);
+}
+
+.vg-exercise h4 {
+  color: #f8fafc;
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.vg-sentence {
+  margin-top: 14px;
+  color: #f8fafc;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.vg-blank {
+  display: inline-block;
+  min-width: 76px;
+  padding: 0 5px;
+  border-bottom: 3px solid #fbbf24;
+  color: #fcd34d;
+  font-weight: 800;
+  text-align: center;
+}
+
+.vg-blank--filled {
+  border-bottom-style: double;
+}
+
+.vg-translation,
+.vg-hint {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.vg-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.vg-option {
+  position: relative;
+  min-width: 0;
+  min-height: 48px;
+  padding: 11px 12px;
+  border: 1px solid var(--border, #334155);
+  border-radius: 12px;
+  background: var(--surface-alt, #334155);
+  color: #f8fafc;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .vg-option:hover:not(:disabled) {
+    border-color: var(--highlight, #93c5fd);
+  }
+}
+
+.vg-option:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+/* Botón de alternar (columnas de Clasifica): el mismo ámbar que los grupos y
+   un punto delante, para que no se note solo por el color. */
+.vg-option[aria-pressed="true"]:not(:disabled) {
+  border-color: #fbbf24;
+  background: color-mix(in srgb, #f59e0b 25%, var(--surface-alt, #334155));
+  box-shadow: inset 0 0 0 1px #fbbf24;
+}
+
+.vg-option[aria-pressed="true"]:not(:disabled)::before {
+  content: "● ";
+}
+
+/* Las columnas son tres y siempre van en una sola fila, del mismo ancho. */
+.vg-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.vg-columns .vg-option {
+  overflow-wrap: normal;
+}
+
+.vg-columns .vg-option::before,
+.vg-columns .vg-option::after {
+  position: absolute;
+  top: 2px;
+  right: 5px;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.vg-option--correct {
+  border-color: #4ade80;
+  background: #14532d;
+}
+
+.vg-option--correct::after {
+  content: " ✓";
+  color: #bbf7d0;
+}
+
+.vg-option--wrong {
+  border-color: #fda4af;
+  background: #881337;
+}
+
+.vg-option--wrong::after {
+  content: " ✗";
+  color: #fecdd3;
+}
+
+.vg-write-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.vg-write-field {
+  display: grid;
+  gap: 6px;
+}
+
+.vg-write-field label {
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.vg-write-field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--border, #334155);
+  border-radius: 10px;
+  background: var(--surface-deep, #0f172a);
+  color: #f8fafc;
+  font-size: 16px;
+}
+
+.vg-write-field input[aria-invalid="true"] {
+  border-color: #fda4af;
+}
+
+.vg-feedback {
+  min-height: 20px;
+  margin-top: 14px;
+  line-height: 1.55;
+}
+
+.vg-feedback:not(:empty) {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--surface-deep, #0f172a);
+}
+
+.vg-feedback-title {
+  margin-bottom: 10px;
+  font-weight: 800;
+}
+
+.vg-feedback--correct .vg-feedback-title {
+  color: #86efac;
+}
+
+.vg-feedback--wrong .vg-feedback-title {
+  color: #fda4af;
+}
+
+.vg-feedback .vg-trio {
+  margin: 10px 0;
+}
+
+.vg-feedback--correct:not(:empty) {
+  animation: vg-correct 220ms ease-out;
+}
+
+/* Clasifica: la forma preguntada va grande y sin el color de ninguna columna. */
+.vg-sort-word {
+  color: #f8fafc;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.vg-check {
+  width: 100%;
+  margin-top: 12px;
+}
+
+/* Memorama: 3 columnas en el teléfono y 4 desde 640 px. */
+.vg-memory-status {
+  min-height: 84px;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--surface-deep, #0f172a);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.vg-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.vg-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 92px;
+  padding: 6px 4px;
+  border: 1px solid var(--border, #334155);
+  border-radius: 12px;
+  background: var(--surface-alt, #334155);
+  color: #f8fafc;
+  text-align: center;
+  cursor: pointer;
+}
+
+.vg-card--back {
+  border-style: dashed;
+  background:
+    repeating-linear-gradient(135deg, color-mix(in srgb, var(--highlight, #93c5fd) 14%, transparent) 0 6px, transparent 6px 12px),
+    var(--surface-deep, #0f172a);
+}
+
+.vg-card--back::before {
+  content: "?";
+  color: #cbd5e1;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.vg-card--front {
+  background: var(--surface, #1e293b);
+  animation: vg-card-in 160ms ease-out;
+}
+
+.vg-card--front[aria-disabled="true"] {
+  cursor: default;
+}
+
+.vg-card--found {
+  border-color: #4ade80;
+  box-shadow: inset 0 0 0 1px #4ade80;
+}
+
+.vg-card .vg-form-label {
+  margin-bottom: 4px;
+}
+
+.vg-card .vg-token {
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+/* Token fija su tamaño con estilos en línea; en 3 columnas (360 px) hace
+   falta más chico para que «dreamed / dreamt» y «understood» quepan. */
+.vg-card .vg-token > span {
+  padding: 1px 4px !important;
+  font-size: 14px !important;
+}
+
+.vg-card-check {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  color: #86efac;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+@keyframes vg-card-in {
+  from { transform: scale(0.96); }
+  to { transform: scale(1); }
+}
+
+@media (min-width: 640px) {
+  .vg-board {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .vg-card .vg-token > span {
+    font-size: 15px !important;
+  }
+}
+
+.vg-continue {
+  position: sticky;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  z-index: 2;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.vg-end {
+  padding: 18px;
+  border: 1px solid color-mix(in srgb, #f59e0b 45%, var(--border, #334155));
+  border-radius: 18px;
+  background: var(--surface, #1e293b);
+  line-height: 1.6;
+}
+
+.vg-end > .vg-stars {
+  margin-bottom: 12px;
+  font-size: 34px;
+}
+
+.vg-end > .vg-stars .vg-star--earned {
+  animation: vg-star-in 360ms ease-out both;
+}
+
+.vg-end > .vg-stars .vg-star:nth-child(2) {
+  animation-delay: 90ms;
+}
+
+.vg-end > .vg-stars .vg-star:nth-child(3) {
+  animation-delay: 180ms;
+}
+
+.vg-end-score,
+.vg-world-complete {
+  margin-bottom: 12px;
+  font-weight: 750;
+}
+
+.vg-review {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+  list-style: none;
+}
+
+.vg-review > li {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border, #334155);
+  border-radius: 12px;
+  background: var(--surface-deep, #0f172a);
+}
+
+.vg-review button {
+  min-height: 44px;
+}
+
+@keyframes vg-correct {
+  from { transform: scale(0.98); }
+  to { transform: scale(1); }
+}
+
+@keyframes vg-star-in {
+  from { opacity: 0; transform: translateY(5px) scale(0.7); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* En pantallas angostas las flechas de scroll ocupan las esquinas de abajo:
+   el botón Continuar las deja libres y el nivel reserva espacio al final. */
+@media (max-width: 1000px) {
+  .vg-continue {
+    width: calc(100% - 88px);
+    margin-inline: 44px;
+  }
+
+  .vg-level {
+    padding-bottom: 72px;
+  }
+}
+
+@media (max-width: 480px) {
+  .vg-rush-title {
+    min-height: calc(1.4em * 3);
+  }
+
+  .vg-rush-meaning {
+    min-height: 3em;
+  }
+}
+
+@media (max-width: 420px) {
+  .vg-world,
+  .vg-exercise,
+  .vg-end {
+    padding: 12px;
+  }
+
+  .vg-world {
+    border-radius: 14px;
+  }
+
+  .vg-level-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
+    gap: 8px;
+  }
+
+  .vg-level-button {
+    padding: 10px;
+  }
+
+  .vg-trio {
+    gap: 4px;
+  }
+
+  .vg-options {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr));
+    gap: 8px;
+  }
+
+  .vg-actions {
+    flex-direction: column;
+  }
+
+  .vg-actions .vg-button {
+    width: 100%;
+  }
+
+  .vg-hud-progress {
+    grid-template-columns: auto minmax(60px, 1fr);
+  }
+
+  .vg-hud-time {
+    grid-template-columns: auto minmax(16px, 72px);
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  .vg-hud-score,
+  .vg-hud-streak {
+    font-size: 13px;
+  }
+
+  .vg-group {
+    padding: 8px 12px;
+  }
+
+  .vg-sort-word {
+    font-size: 24px;
+  }
+
+  .vg-columns .vg-option {
+    padding-left: 4px;
+    padding-right: 4px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vg *,
+  .vg *::before,
+  .vg *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .vg-level-button:hover:not(:disabled) {
+    transform: none;
+  }
+}
