@@ -76,6 +76,9 @@ export const TOPICS_VERBOS = [
   { id: "verbFinder", label: "📒 Verbos a la mano", english: "Verb Finder", color: "#8B5CF6", stage: "Consulta rápida" },
 ];
 
+// Módulo de práctica lúdica, independiente del recorrido de lecciones.
+export const TOPICS_JUEGOS = [{ id: "verbAdventure", label: "🗺️ Aventura de verbos", english: "Verb Adventure", color: "#F59E0B", stage: "Aprende jugando" }];
+
 // Secciones con las que el Quiz practica ese módulo. No son lecciones: no
 // entran al buscador ni a la barra de temas.
 export const QUIZ_TOPICS_VERBOS = [
@@ -89,5 +92,5 @@ export const TOPICS_QUIZ = [
 ];
 
 export const TOPIC_BY_ID = Object.fromEntries(
-  [...TOPICS, ...TOPICS_BASICO2, ...TOPICS_BASICO3, ...TOPICS_BASICO4, ...TOPICS_BASICO5, ...TOPICS_BASICO6, ...TOPICS_VERBOS, ...TOPICS_QUIZ].map(topic => [topic.id, topic]),
+  [...TOPICS, ...TOPICS_BASICO2, ...TOPICS_BASICO3, ...TOPICS_BASICO4, ...TOPICS_BASICO5, ...TOPICS_BASICO6, ...TOPICS_VERBOS, ...TOPICS_JUEGOS, ...TOPICS_QUIZ].map(topic => [topic.id, topic]),
 );

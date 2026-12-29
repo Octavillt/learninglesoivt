@@ -1,4 +1,4 @@
-import { TOPICS, TOPICS_BASICO2, TOPICS_BASICO3, TOPICS_BASICO4, TOPICS_BASICO5, TOPICS_BASICO6, TOPICS_VERBOS, QUIZ_TOPICS_VERBOS, TOPICS_QUIZ } from "./topics";
+import { TOPICS, TOPICS_BASICO2, TOPICS_BASICO3, TOPICS_BASICO4, TOPICS_BASICO5, TOPICS_BASICO6, TOPICS_VERBOS, TOPICS_JUEGOS, QUIZ_TOPICS_VERBOS, TOPICS_QUIZ } from "./topics";
 
 // Cuando exista contenido de un nuevo nivel: crear su lista de topics,
 // asignarla aquí y marcar available: true. Un nivel disponible sin topics
@@ -52,5 +52,8 @@ export const LEVELS = [
     id: "verbos", label: "📒 Verbos", available: true, topics: TOPICS_VERBOS, quizTopics: QUIZ_TOPICS_VERBOS, reference: true,
     purpose: "Consulta rápida de verbos: formas, significado y pronunciación",
   },
+  // Módulo de referencia: sin quizTopics queda fuera del Quiz; reference lo
+  // excluye también de la guía de módulo y del pie de lección.
+  { id: "juegos", label: "🎮 Juegos", available: true, topics: TOPICS_JUEGOS, reference: true, purpose: "Aprende jugando: verbos en pasado simple y participio pasado" },
   { id: "quiz", label: "🎯 Quiz", available: true, topics: TOPICS_QUIZ },
 ];
