@@ -135,7 +135,6 @@ function VerbCard({
           >
             <p className="vf-es" lang="es">{verb.es}</p>
           </PracticeCell>
-          <MatchHint verb={verb} matchedForm={matchedForm} matchedField={matchedField} />
         </div>
 
         <div className="vf-forms">
@@ -193,6 +192,7 @@ function VerbCard({
             Más <span aria-hidden="true">{open ? "▴" : "▾"}</span>
           </button>
         </div>
+        <MatchHint verb={verb} matchedForm={matchedForm} matchedField={matchedField} />
       </div>
 
       {open && (

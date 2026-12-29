@@ -67,11 +67,6 @@ function writeFormQuestion(field, base) {
   return `Escribe el ${verbFormText(field)} de ${base}.`;
 }
 
-function pastPracticeQuestion(row, topic) {
-  const match = row.question.match(/^Escribe el pasado(?: simple)? de (.+)\.$/);
-  return { ...row, topic, question: match ? writeFormQuestion("past", match[1]) : row.question };
-}
-
 // Una pregunta de cada tipo por verbo del banco de consulta.
 function verbBankQuestions(v) {
   const { base, past, participle, es, esPast, kind, note } = v;
@@ -113,10 +108,10 @@ export const MODULE_QUESTIONS = [
   ...COMPARATIVE_ADJECTIVES.map(row => ({ ...row, topic: "comparativeAdjectives" })),
   ...INDEFINITE_PRONOUNS.map(row => ({ ...row, topic: "indefinitePronouns" })),
   ...USED_TO.map(row => ({ ...row, topic: "usedTo" })),
-  ...SIMPLE_PAST.map(row => pastPracticeQuestion(row, "simplePast")),
+  ...SIMPLE_PAST.map(row => ({ ...row, topic: "simplePast" })),
   ...GOING_TO.map(row => ({ ...row, topic: "goingTo" })),
   ...SOCIAL_COLLOCATIONS.map(row => ({ ...row, topic: "socialCollocations" })),
-  ...MONEY_CAREER.map(row => pastPracticeQuestion(row, "moneyCareer")),
+  ...MONEY_CAREER.map(row => ({ ...row, topic: "moneyCareer" })),
   ...COMPARATIVES.map(row => ({ ...row, topic: "comparatives" })),
   ...OCTOBER_EXAM.map(row => ({ topic: "octoberExam", question: row.question, options: row.options, answers: [row.options[row.correct]], explanation: row.explanation })),
   ...MODULE_V_EXAM.map(row => ({ topic: "moduleVExam", question: row.question, options: row.options, answers: [row.options[row.correct]], explanation: row.explanation })),
