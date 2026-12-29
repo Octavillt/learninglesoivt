@@ -11,6 +11,7 @@ const MODES = new Set(["calm", "challenge"]);
 const GAME_IDS = new Set(["verbSort", "verbMemory"]);
 const GROUP_IDS = new Set(VERB_GROUPS.map(group => group.id));
 const isStars = value => Number.isInteger(value) && value >= 1 && value <= 3;
+const isPositiveInt = value => Number.isInteger(value) && value >= 1;
 const isObject = value => value !== null && typeof value === "object" && !Array.isArray(value);
 
 export function emptyProgress() {
@@ -40,7 +41,22 @@ export function loadProgress() {
     if (isObject(saved.records)) {
       // Solo juegos y grupos que existen; un juego sin récords válidos no aparece.
       for (const [gameId, groups] of Object.entries(saved.records)) {
-        if (!GAME_IDS.has(gameId) || !isObject(groups)) continue;
+        if (!isObject(groups)) continue;
+        if (gameId === "verbRush") {
+          // Contrarreloj no usa estrellas: aciertos y racha se validan aparte.
+          for (const [groupId, result] of Object.entries(groups)) {
+            if (!GROUP_IDS.has(groupId) || !isObject(result)) continue;
+            if (!isPositiveInt(result.score) || !isPositiveInt(result.streak)) continue;
+            clean.records.verbRush ??= {};
+            clean.records.verbRush[groupId] = {
+              score: result.score,
+              streak: result.streak,
+              challenge: Boolean(result.challenge),
+            };
+          }
+          continue;
+        }
+        if (!GAME_IDS.has(gameId)) continue;
         for (const [groupId, result] of Object.entries(groups)) {
           if (!GROUP_IDS.has(groupId) || !isObject(result) || !isStars(result.stars)) continue;
           clean.records[gameId] ??= {};
@@ -97,6 +113,25 @@ export function recordGame(progress, gameId, groupId, { stars, mode }) {
         [groupId]: {
           stars: Math.max(previous?.stars ?? 0, stars),
           challenge: Boolean(previous?.challenge || mode === "challenge"),
+        },
+      },
+    },
+  };
+}
+
+export function recordRush(progress, groupId, { score, streak, mode, finished }) {
+  if (score === 0) return progress;
+  const previous = progress.records.verbRush?.[groupId];
+  return {
+    ...progress,
+    records: {
+      ...progress.records,
+      verbRush: {
+        ...progress.records.verbRush,
+        [groupId]: {
+          score: Math.max(previous?.score ?? 0, score),
+          streak: Math.max(previous?.streak ?? 0, streak),
+          challenge: Boolean(previous?.challenge || (mode === "challenge" && finished)),
         },
       },
     },

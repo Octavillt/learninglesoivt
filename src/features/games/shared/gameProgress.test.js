@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { WORLDS } from "../verbAdventure/levels";
 import {
   STORAGE_KEY, clearProgress, emptyProgress, isLevelUnlocked, loadProgress,
-  recordAnswer, recordGame, recordLevel, reviewBases, saveProgress,
+  recordAnswer, recordGame, recordLevel, recordRush, reviewBases, saveProgress,
 } from "./gameProgress";
 
 beforeEach(() => localStorage.clear());
@@ -109,6 +109,36 @@ describe("Avance de los juegos", () => {
       },
     }));
     expect(loadProgress().records).toEqual({ verbSort: { essential: { stars: 3, challenge: false } } });
+  });
+
+  it("guarda el récord de Contrarreloj por grupo: más aciertos, mejor racha e insignia", () => {
+    const start = emptyProgress();
+    let progress = recordRush(start, "all", { score: 12, streak: 5, mode: "calm", finished: true });
+    expect(start.records).toEqual({});
+    expect(progress.records.verbRush).toEqual({ all: { score: 12, streak: 5, challenge: false } });
+    progress = recordRush(progress, "all", { score: 9, streak: 8, mode: "challenge", finished: true });
+    expect(progress.records.verbRush.all).toEqual({ score: 12, streak: 8, challenge: true });
+    // Perder las vidas guarda los aciertos, pero no da la insignia.
+    progress = recordRush(progress, "AAA", { score: 4, streak: 2, mode: "challenge", finished: false });
+    expect(progress.records.verbRush.AAA).toEqual({ score: 4, streak: 2, challenge: false });
+    expect(recordRush(progress, "ABB", { score: 0, streak: 0, mode: "challenge", finished: true })).toBe(progress);
+    progress = recordGame(progress, "verbSort", "all", { stars: 2, mode: "calm" });
+    saveProgress(progress);
+    expect(loadProgress()).toEqual(progress);
+  });
+
+  it("descarta récords de Contrarreloj dañados", () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      ...emptyProgress(),
+      records: {
+        verbRush: {
+          all: { score: 10, streak: 4 }, AAA: { score: -1, streak: 1 }, ABB: { score: 2.5, streak: 1 },
+          ABA: { score: 3, streak: "x" }, ABC: { stars: 3 }, inventado: { score: 5, streak: 5 },
+        },
+        verbSort: { all: { score: 10, streak: 4 } },
+      },
+    }));
+    expect(loadProgress().records).toEqual({ verbRush: { all: { score: 10, streak: 4, challenge: false } } });
   });
 
   it("sigue funcionando si localStorage falla", () => {

@@ -445,6 +445,87 @@
   font-weight: 750;
 }
 
+/* Contrarreloj: tiempo, aciertos y racha en un renglón; las vidas pueden bajar. */
+.vg-rush-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.vg-rush-bar .vg-level-heading {
+  flex: 1 1 180px;
+  margin-bottom: 10px;
+}
+
+.vg-rush-pause {
+  flex: 0 0 auto;
+}
+
+.vg-hud-time {
+  display: grid;
+  grid-template-columns: auto minmax(56px, 110px);
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.vg-hud-time--urgent {
+  padding: 4px 8px;
+  border: 2px solid #fb7185;
+  border-radius: 10px;
+  color: #fecdd3;
+  font-weight: 800;
+}
+
+.vg-hud-score,
+.vg-hud-streak {
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.vg-rush-title {
+  min-height: calc(1.4em * 2);
+}
+
+.vg-rush-meaning {
+  min-height: 1.5em;
+}
+
+/* El aviso de acierto ocupa siempre el mismo hueco para que las opciones no salten. */
+.vg-rush-hit {
+  min-height: 52px;
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.vg-rush-hit .vg-feedback-title {
+  margin-bottom: 0;
+}
+
+.vg-pause {
+  padding: 18px;
+  border: 1px solid color-mix(in srgb, #38bdf8 45%, var(--border, #334155));
+  border-radius: 18px;
+  background: var(--surface, #1e293b);
+  line-height: 1.6;
+}
+
+.vg-pause h4 {
+  margin-bottom: 8px;
+  color: #f8fafc;
+  font-size: 19px;
+}
+
+.vg-pause .vg-button {
+  margin-top: 14px;
+}
+
 .vg-exercise {
   padding: 16px;
   border: 1px solid color-mix(in srgb, #f59e0b 38%, var(--border, #334155));
@@ -862,6 +943,17 @@
 
   .vg-hud-progress {
     grid-template-columns: auto minmax(60px, 1fr);
+  }
+
+  .vg-hud-time {
+    grid-template-columns: auto minmax(40px, 72px);
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  .vg-hud-score,
+  .vg-hud-streak {
+    font-size: 13px;
   }
 
   .vg-group {
