@@ -1,15 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import VerbFormName, { VerbFormList } from "../../../components/VerbFormName";
+import { VERB_FIELDS } from "../../../constants/verbForms";
 import VerbTrio from "../shared/VerbTrio";
 import { VERB_BY_BASE } from "../shared/verbRounds";
-
-const COLUMNS = [["base", "Base"], ["past", "Pasado"], ["participle", "Participio"]];
-const COLUMN_NAMES = { base: "base", past: "pasado", participle: "participio" };
-
-// «pasado y participio», «base, pasado y participio».
-function columnsText(columns) {
-  const names = columns.map(id => COLUMN_NAMES[id]);
-  return names.length < 3 ? names.join(" y ") : `${names.slice(0, -1).join(", ")} y ${names.at(-1)}`;
-}
 
 // Una carta: la forma, su significado y las columnas que se marcan.
 export default function SortExercise({ card, response, onAnswer, onContinue }) {
@@ -49,7 +42,7 @@ export default function SortExercise({ card, response, onAnswer, onContinue }) {
       <p className="vg-hint">Marca todas las que le tocan: una, dos o las tres.</p>
 
       <div className="vg-columns" role="group" aria-label="Columnas">
-        {COLUMNS.map(([id, label]) => {
+        {VERB_FIELDS.map(id => {
           const isCorrect = answered && card.columns.includes(id);
           const isExtra = answered && !isCorrect && response.marked.includes(id);
           const state = isCorrect ? " vg-option--correct" : isExtra ? " vg-option--wrong" : "";
@@ -62,7 +55,7 @@ export default function SortExercise({ card, response, onAnswer, onContinue }) {
               disabled={answered}
               onClick={() => toggle(id)}
             >
-              {label}
+              <VerbFormName field={id} short capitalize />
             </button>
           );
         })}
@@ -83,7 +76,7 @@ export default function SortExercise({ card, response, onAnswer, onContinue }) {
         {response && (
           <>
             <p className="vg-feedback-title">{response.correct ? "✅ ¡Correcto!" : "❌ Casi."}</p>
-            <p><span lang="en">{card.form}</span> es {columnsText(card.columns)}.</p>
+            <p><span lang="en">{card.form}</span> es <VerbFormList fields={card.columns} />.</p>
             <VerbTrio verb={verb} />
             {!response.correct && verb.note && <p className="vg-note"><strong>Nota:</strong> {verb.note}</p>}
           </>

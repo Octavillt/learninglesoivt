@@ -1,4 +1,6 @@
+import { LABELS } from "../styles/colors";
 import { EXAM_REVIEW_END, TOPICS_EXAM_END, MODULE_IV_EXAM_END, OCTOBER_EXAM_END, MODULE_V_EXAM_END, NOVEMBER_EXAM_END } from "./topicAvailability";
+import { verbFormText } from "./verbForms";
 
 // El orden define la ruta sugerida dentro de cada módulo. Los ids conservan
 // su módulo original y se comparten con navegación, búsqueda, enlaces y Quiz.
@@ -87,8 +89,8 @@ export const TOPICS_JUEGOS = [
 // Secciones con las que el Quiz practica ese módulo. No son lecciones: no
 // entran al buscador ni a la barra de temas.
 export const QUIZ_TOPICS_VERBOS = [
-  { id: "verbPast", label: "2️⃣ Pasado simple", english: "Simple Past", color: "#8B5CF6", lesson: "verbFinder" },
-  { id: "verbParticiple", label: "3️⃣ Participio pasado", english: "Past Participle", color: "#8B5CF6", lesson: "verbFinder" },
+  { id: "verbPast", label: `2️⃣ ${verbFormText("past", { capitalize: true })}`, english: LABELS.past, color: "#8B5CF6", lesson: "verbFinder" },
+  { id: "verbParticiple", label: `3️⃣ ${verbFormText("participle", { capitalize: true })}`, english: LABELS.participle, color: "#8B5CF6", lesson: "verbFinder" },
   { id: "verbMeaning", label: "💬 Significado", english: "Meaning", color: "#8B5CF6", lesson: "verbFinder" },
 ];
 

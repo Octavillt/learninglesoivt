@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
+import VerbFormName from "../../../components/VerbFormName";
 import VerbTrio from "../shared/VerbTrio";
 import { VERB_BY_BASE } from "../shared/verbRounds";
 
-const FIELD_NAMES = { past: "pasado simple", participle: "participio pasado" };
 const GUARD_MS = 250;
 
 export default function RushQuestion({ question, turn, response, hit, onChoose, onContinue }) {
@@ -38,7 +38,7 @@ export default function RushQuestion({ question, turn, response, hit, onChoose, 
       data-field={question.field}
     >
       <h4 ref={headingRef} tabIndex={-1} className="vg-rush-title">
-        {`¿Cuál es el ${FIELD_NAMES[question.field]} de ${subject}?`}
+        ¿Cuál es el <VerbFormName field={question.field} /> de {subject}?
       </h4>
       {/* El renglón se reserva aunque el significado ya vaya en el título. */}
       <p className="vg-meaning vg-rush-meaning">{question.byMeaning ? "\u00a0" : verb.es}</p>

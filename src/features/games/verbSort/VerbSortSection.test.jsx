@@ -121,7 +121,7 @@ describe("Clasifica — ronda", () => {
     fireEvent.click(button("¡Empezar!"));
     fireEvent.click(column("past"));
     fireEvent.click(button("Comprobar"));
-    expect(status()).toHaveTextContent("cut es base, pasado y participio");
+    expect(status()).toHaveTextContent("cut es base, pasado simple (Simple Past) y participio pasado (Past Participle)");
     fireEvent.click(button("Continuar"));
     // Misma carta, sin las marcas de antes.
     expect(exercise().dataset.form).toBe("cut");

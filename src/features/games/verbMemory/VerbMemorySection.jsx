@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { VerbFormList } from "../../../components/VerbFormName";
 import { TOPIC_BY_ID } from "../../../constants/topics";
 import GameSetup from "../shared/GameSetup";
 import useGameProgress from "../shared/useGameProgress";
@@ -42,7 +43,7 @@ export default function VerbMemorySection() {
         <h2>{TOPIC.label} — <span lang="en">{TOPIC.english}</span></h2>
         {!game && (
           <p className="lesson-goal">
-            Junta las tres formas de cada verbo: base, pasado y participio.
+            Junta las tres formas de cada verbo: <VerbFormList />.
           </p>
         )}
       </header>

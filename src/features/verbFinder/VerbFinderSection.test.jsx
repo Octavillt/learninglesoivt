@@ -99,7 +99,7 @@ describe("Verbos a la mano — consulta", () => {
     await user.type(moduleSearch(), "went");
     expect(cardBases()[0]).toBe("go");
     expect(cardBases()).toContain("undergo");
-    expect(card("go")).toHaveTextContent("went es el pasado de go");
+    expect(card("go")).toHaveTextContent("went es el pasado simple (Simple Past) de go");
     expect(screen.queryByRole("navigation", { name: "Índice alfabético" })).not.toBeInTheDocument();
     expect(screen.getByText(new RegExp(`${cardBases().length} verbos? para`))).toBeInTheDocument();
   });
@@ -189,8 +189,8 @@ describe("Verbos a la mano — filas de tres columnas con encabezado fijo", () =
     openVerbFinder();
     const cols = document.querySelector(".filter-sticky .vf-cols");
     expect(cols).not.toBeNull();
-    const labels = [...cols.querySelectorAll("span")].map(span => span.textContent).filter(Boolean);
-    expect(labels).toEqual(["BASE", "PASADO", "PARTICIPIO"]);
+    const labels = [...cols.children].map(span => span.textContent).filter(Boolean);
+    expect(labels).toEqual(["BASE", "PASADO (Simple Past)", "PARTICIPIO (Past Participle)"]);
   });
 
   it("mantiene el encabezado con resultados de búsqueda", async () => {

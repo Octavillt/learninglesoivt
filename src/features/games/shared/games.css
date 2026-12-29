@@ -386,9 +386,27 @@
   display: block;
   margin-bottom: 5px;
   color: var(--text-muted, #94a3b8);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
+  line-height: 1.2;
   letter-spacing: 0.4px;
+}
+
+.vg .verb-form-en {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: normal;
+  text-transform: none;
+  overflow-wrap: normal;
+}
+
+.vg-trio .vg-form-label {
+  min-height: 26px;
+}
+
+.vg-trio .verb-form-en {
+  white-space: nowrap;
 }
 
 .vg-token {
@@ -525,6 +543,8 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
+  min-height: 56px;
+  padding-block: 5px;
 }
 
 /* El aviso de acierto ocupa siempre el mismo hueco para que las opciones no salten. */
@@ -648,12 +668,22 @@
 .vg-columns {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
   gap: 8px;
   margin-top: 16px;
 }
 
 .vg-columns .vg-option {
   overflow-wrap: normal;
+}
+
+.vg-columns .vg-option::before,
+.vg-columns .vg-option::after {
+  position: absolute;
+  top: 2px;
+  right: 5px;
+  font-size: 12px;
+  line-height: 1;
 }
 
 .vg-option--correct {
@@ -778,7 +808,7 @@
   align-items: center;
   justify-content: center;
   min-width: 0;
-  height: 84px;
+  height: 92px;
   padding: 6px 4px;
   border: 1px solid var(--border, #334155);
   border-radius: 12px;
@@ -821,7 +851,8 @@
 }
 
 .vg-card .vg-token {
-  line-height: 1.35;
+  font-size: 14px;
+  line-height: 1.3;
 }
 
 /* Token fija su tamaño con estilos en línea; en 3 columnas (360 px) hace
@@ -834,7 +865,7 @@
 .vg-card-check {
   position: absolute;
   top: 4px;
-  right: 6px;
+  right: 4px;
   color: #86efac;
   font-size: 14px;
   font-weight: 800;
@@ -937,6 +968,16 @@
   }
 }
 
+@media (max-width: 480px) {
+  .vg-rush-title {
+    min-height: calc(1.4em * 3);
+  }
+
+  .vg-rush-meaning {
+    min-height: 3em;
+  }
+}
+
 @media (max-width: 420px) {
   .vg-world,
   .vg-exercise,
@@ -982,17 +1023,6 @@
     grid-template-columns: auto minmax(16px, 72px);
     gap: 6px;
     font-size: 13px;
-  }
-
-  .vg-rush-meaning {
-    min-height: 3em;
-  }
-
-  .vg-rush-options .vg-option {
-    height: 56px;
-    min-height: 56px;
-    padding-top: 6px;
-    padding-bottom: 6px;
   }
 
   .vg-hud-score,

@@ -1,16 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import Token from "../../../components/Token";
+import VerbFormName from "../../../components/VerbFormName";
+import { SHORT_FORMS, VERB_FIELDS, verbFormText } from "../../../constants/verbForms";
 import GameHud from "../shared/GameHud";
 import Stars from "../shared/Stars";
 import VerbTrio from "../shared/VerbTrio";
 import { VERB_BY_BASE } from "../shared/verbRounds";
 import { flipCard, memoryStars, startBoard } from "./memoryGame";
 
-const KINDS = { base: "base", past: "pasado", participle: "participio" };
-const LABELS = { base: "BASE", past: "PASADO", participle: "PARTICIPIO" };
 // El color de la columna de cada forma; la base usa el del verbo.
 const ROLES = { base: "verb", past: "past", participle: "participle" };
-const MISSING = { base: "la base", past: "el pasado", participle: "el participio" };
 
 function cardById(board, id) {
   return board.cards.find(card => card.id === id);
@@ -27,8 +26,8 @@ function statusText(board) {
       : "Toca otra carta para seguir.";
     return (
       <>
-        ❌ <span lang="en">{wrong.text}</span> ({KINDS[wrong.field]}) no es del mismo verbo que{" "}
-        <span lang="en">{first.text}</span> ({KINDS[first.field]}). {next}
+        ❌ <span lang="en">{wrong.text}</span> ({SHORT_FORMS[wrong.field]}) no es del mismo verbo que{" "}
+        <span lang="en">{first.text}</span> ({SHORT_FORMS[first.field]}). {next}
       </>
     );
   }
@@ -38,8 +37,8 @@ function statusText(board) {
     return <>✅ ¡Trío! <span lang="en">{trio}</span> — {verb.es}</>;
   }
   if (flipped.length === 2) {
-    const missing = Object.keys(KINDS).find(field => !flipped.some(id => cardById(board, id).field === field));
-    return `¡Van dos! Falta ${MISSING[missing]}.`;
+    const missing = VERB_FIELDS.find(field => !flipped.some(id => cardById(board, id).field === field));
+    return <>¡Van dos! Falta {missing === "base" ? "la" : "el"} <VerbFormName field={missing} />.</>;
   }
   if (flipped.length === 1) return "Busca las otras dos formas de este verbo.";
   return "Toca una carta para empezar.";
@@ -57,7 +56,7 @@ function MemoryCard({ card, index, faceUp, found, locked, onFlip }) {
       />
     );
   }
-  const name = `Carta ${index + 1}: ${card.text}, ${KINDS[card.field]}${found ? ", trío encontrado" : ""}`;
+  const name = `Carta ${index + 1}: ${card.text}, ${verbFormText(card.field, { short: true })}${found ? ", trío encontrado" : ""}`;
   return (
     // aria-disabled en lugar de disabled: al voltearla no se pierde el foco.
     // Solo cuando tocarla no hace nada: trío encontrado, o volteada en el turno
@@ -69,7 +68,7 @@ function MemoryCard({ card, index, faceUp, found, locked, onFlip }) {
       aria-disabled={locked ? "true" : undefined}
       onClick={() => onFlip(card.id)}
     >
-      <span className="vg-form-label">{LABELS[card.field]}</span>
+      <span className="vg-form-label"><VerbFormName field={card.field} short uppercase /></span>
       <span className="vg-token" lang="en"><Token t={card.text} r={ROLES[card.field]} /></span>
       {found && <span className="vg-card-check" aria-hidden="true">✓</span>}
     </button>
