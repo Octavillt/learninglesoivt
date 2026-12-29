@@ -510,9 +510,12 @@
   white-space: nowrap;
 }
 
-/* Título y significado comparten el alto: dos renglones, el margen y el significado. */
-.vg-rush-prompt {
-  min-height: calc(19px * 1.4 * 2 + 10px + 15px * 1.5);
+.vg-rush-title {
+  min-height: calc(1.4em * 2);
+}
+
+.vg-rush-meaning {
+  min-height: 1.5em;
 }
 
 .vg-rush-options .vg-option {
@@ -979,8 +982,8 @@
     font-size: 13px;
   }
 
-  .vg-rush-prompt {
-    min-height: calc(19px * 1.4 * 2 + 10px + 15px * 1.5 * 2);
+  .vg-rush-meaning {
+    min-height: 3em;
   }
 
   .vg-rush-options .vg-option {

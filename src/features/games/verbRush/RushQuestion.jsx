@@ -37,13 +37,11 @@ export default function RushQuestion({ question, turn, response, hit, onChoose, 
       data-base={question.base}
       data-field={question.field}
     >
-      <div className="vg-rush-prompt">
-        <h4 ref={headingRef} tabIndex={-1} className="vg-rush-title">
-          {`¿Cuál es el ${FIELD_NAMES[question.field]} de ${subject}?`}
-        </h4>
-        {/* Con byMeaning el título ya lleva el significado y puede usar el tercer renglón. */}
-        {!question.byMeaning && <p className="vg-meaning vg-rush-meaning">{verb.es}</p>}
-      </div>
+      <h4 ref={headingRef} tabIndex={-1} className="vg-rush-title">
+        {`¿Cuál es el ${FIELD_NAMES[question.field]} de ${subject}?`}
+      </h4>
+      {/* El renglón se reserva aunque el significado ya vaya en el título. */}
+      <p className="vg-meaning vg-rush-meaning">{question.byMeaning ? "\u00a0" : verb.es}</p>
 
       <div className="vg-options vg-rush-options" role="group" aria-label="Opciones">
         {question.options.map(option => {
