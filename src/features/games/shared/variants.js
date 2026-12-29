@@ -11,7 +11,7 @@ export const VARIANTS = {
   kneel: both("kneeled"),
   knit: both("knitted"),
   light: both("lighted"),
-  shear: { past: ["sheared"], participle: ["sheared"] },
+  shear: { past: ["shore"] },
   shine: both("shined"),
   show: { participle: ["showed"] },
   speed: both("speeded"),
