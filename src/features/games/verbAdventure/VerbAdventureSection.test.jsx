@@ -37,8 +37,8 @@ function rightAnswer() {
 }
 
 function write(past, participle) {
-  fireEvent.change(screen.getByLabelText("Pasado simple"), { target: { value: past } });
-  fireEvent.change(screen.getByLabelText("Participio pasado"), { target: { value: participle } });
+  fireEvent.change(screen.getByLabelText("Pasado simple (Simple Past)"), { target: { value: past } });
+  fireEvent.change(screen.getByLabelText("Participio pasado (Past Participle)"), { target: { value: participle } });
   fireEvent.click(button("Comprobar"));
 }
 
@@ -198,7 +198,7 @@ describe("Aventura — un nivel", () => {
     while (exercise().dataset.step !== "write") solve(true);
     const { verb } = rightAnswer();
     expect(button("Comprobar")).toBeDisabled();
-    fireEvent.change(screen.getByLabelText("Pasado simple"), { target: { value: verb.past[0] } });
+    fireEvent.change(screen.getByLabelText("Pasado simple (Simple Past)"), { target: { value: verb.past[0] } });
     expect(button("Comprobar")).toBeDisabled();
     write(` ${verb.past[0].toUpperCase()} `, "nope");
     expect(status()).toHaveTextContent("Casi");
@@ -267,9 +267,9 @@ describe("Aventura — un nivel", () => {
     const { base } = exercise().dataset;
     solve(false);
     expect(exercise().dataset.base).toBe(base);
-    expect(screen.getByLabelText("Pasado simple")).toHaveValue("");
-    expect(screen.getByLabelText("Participio pasado")).toHaveValue("");
-    expect(screen.getByLabelText("Pasado simple")).toBeEnabled();
+    expect(screen.getByLabelText("Pasado simple (Simple Past)")).toHaveValue("");
+    expect(screen.getByLabelText("Participio pasado (Past Participle)")).toHaveValue("");
+    expect(screen.getByLabelText("Pasado simple (Simple Past)")).toBeEnabled();
   });
 
   it("guarda el nivel al acertar el último ejercicio, aunque se salga sin continuar", () => {
@@ -288,7 +288,7 @@ describe("Aventura — un nivel", () => {
     solve(true);
     expect(within(exercise()).getByRole("heading", { level: 4 })).toHaveFocus();
     while (exercise().dataset.step !== "write") solve(true);
-    expect(screen.getByLabelText("Pasado simple")).toHaveFocus();
+    expect(screen.getByLabelText("Pasado simple (Simple Past)")).toHaveFocus();
   });
 
   it("no repite el significado en los verbos que no cambian y nombra cada enlace por su verbo", () => {

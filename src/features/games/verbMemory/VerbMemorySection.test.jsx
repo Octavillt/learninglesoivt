@@ -6,7 +6,7 @@ import { emptyProgress, loadProgress, STORAGE_KEY } from "../shared/gameProgress
 import { verbsInGroup } from "../shared/verbGroups";
 import { startBoard } from "./memoryGame";
 
-const KINDS = { base: "base", past: "pasado", participle: "participio" };
+const KINDS = { base: "base", past: "pasado (Simple Past)", participle: "participio (Past Participle)" };
 const button = name => screen.getByRole("button", { name });
 const status = () => screen.getByRole("status");
 const cards = () => within(screen.getByRole("group", { name: "Cartas" })).getAllByRole("button");
@@ -93,7 +93,7 @@ describe("Memorama de tríos", () => {
     expect(first).not.toHaveAttribute("aria-disabled", "true");
     expect(second).not.toHaveAttribute("aria-disabled", "true");
     fireEvent.click(second);
-    expect(second).toHaveAccessibleName(/, pasado$/);
+    expect(second).toHaveAccessibleName(/, pasado \(Simple Past\)$/);
     expect(first).toHaveAccessibleName(/boca abajo$/);
     flip(two, "base");
     flip(two, "participle");

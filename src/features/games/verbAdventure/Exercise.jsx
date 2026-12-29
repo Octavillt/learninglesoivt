@@ -1,9 +1,8 @@
 import { useEffect, useId, useRef, useState } from "react";
+import VerbFormName, { VerbFormList } from "../../../components/VerbFormName";
 import { VERB_BY_BASE, checkForm } from "../shared/verbRounds";
 import VerbTrio from "../shared/VerbTrio";
 import { SENTENCES } from "./sentences";
-
-const FIELD_NAMES = { past: "pasado simple", participle: "participio pasado" };
 
 export default function Exercise({ exercise, world, response, onAnswer, onContinue }) {
   const [past, setPast] = useState("");
@@ -48,10 +47,7 @@ export default function Exercise({ exercise, world, response, onAnswer, onContin
   const sentence = exercise.step === "sentence" ? SENTENCES[exercise.base][exercise.field] : null;
   const [sentenceBefore, sentenceAfter] = sentence?.en.split("___") ?? [];
   const wrongFields = response?.fields
-    ? [
-      !response.fields.past.correct ? "pasado simple" : null,
-      !response.fields.participle.correct ? "participio pasado" : null,
-    ].filter(Boolean)
+    ? ["past", "participle"].filter(field => !response.fields[field].correct)
     : [];
 
   return (
@@ -64,7 +60,7 @@ export default function Exercise({ exercise, world, response, onAnswer, onContin
     >
       {exercise.step === "choose" && (
         <>
-          <h4 ref={focusRef} tabIndex={-1}>{`¿Cuál es el ${FIELD_NAMES[exercise.field]} de ${subject}?`}</h4>
+          <h4 ref={focusRef} tabIndex={-1}>¿Cuál es el <VerbFormName field={exercise.field} /> de {subject}?</h4>
           {/* En los verbos que no cambian el enunciado ya dice el significado. */}
           {!isSame && <p className="vg-meaning">{verb.es}</p>}
         </>
@@ -88,7 +84,7 @@ export default function Exercise({ exercise, world, response, onAnswer, onContin
             {sentenceAfter}
           </p>
           <p className="vg-translation">{sentence.es}</p>
-          <p className="vg-hint">Verbo: {isSame ? verb.es : verb.base} · {FIELD_NAMES[exercise.field]}</p>
+          <p className="vg-hint">Verbo: {isSame ? verb.es : verb.base} · <VerbFormName field={exercise.field} /></p>
         </>
       )}
 
@@ -98,7 +94,7 @@ export default function Exercise({ exercise, world, response, onAnswer, onContin
           <p className="vg-meaning">{verb.es}</p>
           <form className="vg-write-form" onSubmit={submitWrite}>
             <div className="vg-write-field">
-              <label htmlFor={`${inputId}-past`}>Pasado simple</label>
+              <label htmlFor={`${inputId}-past`}><VerbFormName field="past" capitalize /></label>
               <input
                 ref={focusRef}
                 id={`${inputId}-past`}
@@ -115,7 +111,7 @@ export default function Exercise({ exercise, world, response, onAnswer, onContin
               />
             </div>
             <div className="vg-write-field">
-              <label htmlFor={`${inputId}-participle`}>Participio pasado</label>
+              <label htmlFor={`${inputId}-participle`}><VerbFormName field="participle" capitalize /></label>
               <input
                 id={`${inputId}-participle`}
                 type="text"
@@ -171,7 +167,7 @@ export default function Exercise({ exercise, world, response, onAnswer, onContin
                   ? `❌ Casi. Las respuestas son ${verb.past.join(" / ")} y ${verb.participle.join(" / ")}.`
                   : `❌ Casi. La respuesta es ${exercise.correct}.`}
             </p>
-            {wrongFields.length > 0 && <p>Revisa: {wrongFields.join(" y ")}.</p>}
+            {wrongFields.length > 0 && <p>Revisa: <VerbFormList fields={wrongFields} />.</p>}
             {response.correct && response.variants.map(item => (
               <p key={`${item.input}-${item.preferred}`}>
                 «{item.input}» también es correcto; la forma más usada es {item.preferred}.

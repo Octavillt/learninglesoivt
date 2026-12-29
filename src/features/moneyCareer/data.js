@@ -61,7 +61,7 @@ export const PRACTICE = [
   { question: "¿Cuál es el opuesto de buy?", options: ["sell", "spend", "save"], answers: ["sell"], explanation: "Buy (comprar) ↔ sell (vender)." },
   { question: "¿Cuál es el opuesto de spend?", options: ["save", "buy", "sell"], answers: ["save"], explanation: "Spend (gastar) ↔ save (ahorrar)." },
   { question: "Escribe el opuesto de rich.", answers: ["poor"], explanation: "Rich (rico) ↔ poor (pobre)." },
-  { question: "Escribe el pasado de spend.", answers: ["spent"], explanation: "Spend es irregular: spend → spent." },
+  { question: "Escribe el pasado simple (Simple Past) de spend.", answers: ["spent"], explanation: "Spend es irregular: spend → spent." },
   { question: "Traduce: trabajar desde casa.", answers: ["work from home"], explanation: "Work from home. Se usa from, no in: ✗ work in home." },
   { question: "Traduce: trabajar en el extranjero.", answers: ["work overseas", "work abroad"], explanation: "Work overseas (o work abroad), sin preposición antes de overseas." },
   { question: "¿Cuál es correcta?", options: ["work outdoors", "work in outdoors", "work at outdoors"], answers: ["work outdoors"], explanation: "Outdoors no lleva preposición: work outdoors = trabajar al aire libre." },

@@ -1,17 +1,16 @@
 import Token from "../../../components/Token";
+import VerbFormName from "../../../components/VerbFormName";
+import { VERB_FIELDS } from "../../../constants/verbForms";
 
 export default function VerbTrio({ verb }) {
-  const forms = [
-    ["BASE", verb.base, "verb"],
-    ["PASADO", verb.past.join(" / "), "past"],
-    ["PARTICIPIO", verb.participle.join(" / "), "participle"],
-  ];
   return (
     <div className="vg-trio">
-      {forms.map(([label, text, role]) => (
-        <div className="vg-trio-form" key={label}>
-          <span className="vg-form-label">{label}</span>
-          <span className="vg-token" lang="en"><Token t={text} r={role} /></span>
+      {VERB_FIELDS.map(field => (
+        <div className="vg-trio-form" key={field}>
+          <span className="vg-form-label"><VerbFormName field={field} short uppercase /></span>
+          <span className="vg-token" lang="en">
+            <Token t={field === "base" ? verb.base : verb[field].join(" / ")} r={field === "base" ? "verb" : field} />
+          </span>
         </div>
       ))}
     </div>

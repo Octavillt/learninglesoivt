@@ -4,6 +4,7 @@ import IpaGroups from "../../components/IpaGroups";
 import Legend from "../../components/Legend";
 import RelatedTopic from "../../components/RelatedTopic";
 import Token from "../../components/Token";
+import VerbFormName from "../../components/VerbFormName";
 import { TOPIC_BY_ID } from "../../constants/topics";
 import { C } from "../../styles/colors";
 import { ED_PRONUNCIATION, REGULAR_RULES } from "../simplePast/data";
@@ -55,17 +56,10 @@ function groupByLetter(items) {
 }
 
 function MatchHint({ verb, matchedForm, matchedField }) {
-  if (matchedField === "past") {
+  if (matchedField === "past" || matchedField === "participle") {
     return (
       <p className="vf-hint">
-        <span lang="en">{matchedForm}</span> es el pasado de <span lang="en">{verb.base}</span>
-      </p>
-    );
-  }
-  if (matchedField === "participle") {
-    return (
-      <p className="vf-hint">
-        <span lang="en">{matchedForm}</span> es el participio de <span lang="en">{verb.base}</span>
+        <span lang="en">{matchedForm}</span> es el <VerbFormName field={matchedField} /> de <span lang="en">{verb.base}</span>
       </p>
     );
   }
@@ -141,12 +135,11 @@ function VerbCard({
           >
             <p className="vf-es" lang="es">{verb.es}</p>
           </PracticeCell>
-          <MatchHint verb={verb} matchedForm={matchedForm} matchedField={matchedField} />
         </div>
 
         <div className="vf-forms">
           <div className="vf-form vf-form--past">
-            <span className="vf-mini">PASADO</span>
+            <span className="vf-mini"><VerbFormName field="past" short uppercase /></span>
             <PracticeCell
               hidden={pastHidden}
               label="pasado"
@@ -167,7 +160,7 @@ function VerbCard({
             </PracticeCell>
           </div>
           <div className="vf-form vf-form--part">
-            <span className="vf-mini">PARTICIPIO</span>
+            <span className="vf-mini"><VerbFormName field="participle" short uppercase /></span>
             <PracticeCell
               hidden={partHidden}
               label="participio"
@@ -199,6 +192,7 @@ function VerbCard({
             Más <span aria-hidden="true">{open ? "▴" : "▾"}</span>
           </button>
         </div>
+        <MatchHint verb={verb} matchedForm={matchedForm} matchedField={matchedField} />
       </div>
 
       {open && (
@@ -365,8 +359,8 @@ function VerbFinderSection({ highlightTerm, highlightSeq }) {
         stickyExtra={listShown ? (
           <div className="vf-cols" data-search-skip aria-hidden="true">
             <span style={{ color: C.verb.fg }}>BASE</span>
-            <span style={{ color: C.past.fg }}>PASADO</span>
-            <span style={{ color: C.participle.fg }}>PARTICIPIO</span>
+            <span style={{ color: C.past.fg }}><VerbFormName field="past" short uppercase /></span>
+            <span style={{ color: C.participle.fg }}><VerbFormName field="participle" short uppercase /></span>
             <span className="vf-cols-actions" />
           </div>
         ) : null}
