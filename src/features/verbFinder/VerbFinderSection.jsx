@@ -8,10 +8,10 @@ import { TOPIC_BY_ID } from "../../constants/topics";
 import { C } from "../../styles/colors";
 import { ED_PRONUNCIATION, REGULAR_RULES } from "../simplePast/data";
 import { VERB_BANK } from "./data";
+import { loadFavorites, saveFavorites } from "./favorites";
 import { PATTERNS, PATTERN_BY_ID, lessonsFor, searchVerbs, verbPattern } from "./verbSearch";
 import "./verbFinder.css";
 
-const FAVORITES_KEY = "learningles.favoriteVerbs";
 const BASES = new Set(VERB_BANK.map(verb => verb.base));
 const LETTERS = Array.from({ length: 26 }, (_, index) => String.fromCharCode(65 + index));
 const TOPIC = TOPIC_BY_ID.verbFinder;
@@ -29,25 +29,6 @@ const KIND_OPTIONS = [
   { id: "regular", label: "Regulares" },
   { id: "favorites", label: "★ Mis verbos" },
 ];
-
-function loadFavorites() {
-  try {
-    const saved = localStorage.getItem(FAVORITES_KEY);
-    const parsed = saved ? JSON.parse(saved) : [];
-    return Array.isArray(parsed) ? parsed.filter(base => BASES.has(base)) : [];
-  } catch {
-    // localStorage no disponible: la sesión sigue, solo que no recuerda favoritos
-    return [];
-  }
-}
-
-function saveFavorites(bases) {
-  try {
-    localStorage.setItem(FAVORITES_KEY, JSON.stringify(bases));
-  } catch {
-    // Si no se puede persistir, los favoritos viven igual en memoria
-  }
-}
 
 function exactBase(term) {
   if (!term) return null;

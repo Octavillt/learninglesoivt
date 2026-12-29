@@ -1,9 +1,10 @@
-const EXPLANATIONS = {
+const DEFAULT_EXPLANATIONS = {
   calm: "Sin vidas: si fallas, el verbo vuelve a salir hasta que lo aciertes.",
   challenge: "Tienes 3 vidas por nivel. Si las pierdes, empiezas de nuevo.",
 };
 
-export default function ModePicker({ mode, onChange }) {
+// `explanations` permite que cada juego cuente sus propias reglas de modo.
+export default function ModePicker({ mode, onChange, explanations = DEFAULT_EXPLANATIONS }) {
   return (
     <div className="vg-mode">
       <div className="vg-mode-buttons" role="group" aria-label="Modo de juego">
@@ -14,7 +15,7 @@ export default function ModePicker({ mode, onChange }) {
           🔥 Reto
         </button>
       </div>
-      <p>{EXPLANATIONS[mode]}</p>
+      <p>{explanations[mode]}</p>
     </div>
   );
 }
