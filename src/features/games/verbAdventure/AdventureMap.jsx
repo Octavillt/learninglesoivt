@@ -17,7 +17,8 @@ export default function AdventureMap({ progress, onMode, onOpen, onReset }) {
   const [confirming, setConfirming] = useState(false);
   const completed = LEVELS.filter(level => progress.levels[level.id]?.stars).length;
   const earned = LEVELS.reduce((sum, level) => sum + (progress.levels[level.id]?.stars ?? 0), 0);
-  const hasProgress = completed > 0 || Object.keys(progress.review).length > 0;
+  // También hay avance si solo se jugó Clasifica o Memorama: ahí se guardan récords.
+  const hasProgress = completed > 0 || Object.keys(progress.review).length > 0 || Object.keys(progress.records).length > 0;
 
   return (
     <div className="vg-map">
@@ -71,7 +72,7 @@ export default function AdventureMap({ progress, onMode, onOpen, onReset }) {
         <div className="vg-reset">
           {confirming ? (
             <>
-              <p>¿Borrar todas tus estrellas y verbos por repasar?</p>
+              <p>¿Borrar todas tus estrellas, resultados y verbos por repasar?</p>
               <div className="vg-actions">
                 <button type="button" className="vg-button vg-button--danger" onClick={() => { onReset(); setConfirming(false); }}>
                   Sí, borrar todo

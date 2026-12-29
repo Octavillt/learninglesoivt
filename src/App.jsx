@@ -61,6 +61,8 @@ import IndefinitePronounsSection from "./features/indefinitePronouns/IndefiniteP
 import UsedToSection from "./features/usedTo/UsedToSection";
 import VerbFinderSection from "./features/verbFinder/VerbFinderSection";
 import VerbAdventureSection from "./features/games/verbAdventure/VerbAdventureSection";
+import VerbSortSection from "./features/games/verbSort/VerbSortSection";
+import VerbMemorySection from "./features/games/verbMemory/VerbMemorySection";
 import Footer              from "./components/Footer";
 import BackToTop           from "./components/BackToTop";
 import BackToBottom        from "./components/BackToBottom";
@@ -110,6 +112,8 @@ const SECTIONS = {
   usedTo: UsedToSection,
   verbFinder: VerbFinderSection,
   verbAdventure: VerbAdventureSection,
+  verbSort:        VerbSortSection,
+  verbMemory:      VerbMemorySection,
   fruits:         FruitsSection,
   plural:         PluralSection,
   numbers:        NumbersSection,

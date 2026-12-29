@@ -77,7 +77,11 @@ export const TOPICS_VERBOS = [
 ];
 
 // Módulo de práctica lúdica, independiente del recorrido de lecciones.
-export const TOPICS_JUEGOS = [{ id: "verbAdventure", label: "🗺️ Aventura de verbos", english: "Verb Adventure", color: "#F59E0B", stage: "Aprende jugando" }];
+export const TOPICS_JUEGOS = [
+  { id: "verbAdventure", label: "🗺️ Aventura de verbos", english: "Verb Adventure", color: "#F59E0B", stage: "Aprende jugando" },
+  { id: "verbSort", label: "🧺 Clasifica las formas", english: "Sort the Forms", color: "#14B8A6", stage: "Aprende jugando" },
+  { id: "verbMemory", label: "🃏 Memorama de tríos", english: "Memory Trios", color: "#EC4899", stage: "Aprende jugando" },
+];
 
 // Secciones con las que el Quiz practica ese módulo. No son lecciones: no
 // entran al buscador ni a la barra de temas.

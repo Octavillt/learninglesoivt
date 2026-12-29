@@ -250,6 +250,16 @@ const SEARCH_KEYWORDS = {
     "estrellas", "aprender jugando", "practicar verbos",
   ],
 
+  verbSort: [
+    "juego", "juegos", "jugar", "game", "games", "clasificar", "clasifica",
+    "ordenar", "columnas", "sort",
+  ],
+
+  verbMemory: [
+    "juego", "juegos", "jugar", "game", "games", "memorama", "memoria", "memory",
+    "cartas", "tríos", "trios", "parejas",
+  ],
+
   irregularVerbs: [
     "irregular verbs","past","participle","simple past","was","were","been","became",
     "began","broke","brought","built","bought","caught","chose","came","cost","cut","did",

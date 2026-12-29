@@ -1,10 +1,10 @@
-export default function GameHud({ solved, total, lives = null }) {
+export default function GameHud({ solved, total, lives = null, label = "Avance del nivel" }) {
   return (
     <div className="vg-hud">
       <div
         className="vg-hud-progress"
         role="progressbar"
-        aria-label="Avance del nivel"
+        aria-label={label}
         aria-valuemin={0}
         aria-valuenow={solved}
         aria-valuemax={total}
