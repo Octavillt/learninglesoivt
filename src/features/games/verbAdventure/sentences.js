@@ -7,7 +7,7 @@ export const SENTENCES = {
     participle: { en: "He has ___ the vegetables for the soup.", es: "Él ha cortado las verduras para la sopa." },
   },
   hit: {
-    past: { en: "He ___ the ball over the fence yesterday.", es: "Él bateó la pelota por encima de la barda ayer." },
+    past: { en: "He ___ the ball over the fence yesterday.", es: "Él golpeó la pelota por encima de la barda ayer." },
     participle: { en: "She has ___ the piñata with a stick.", es: "Ella ha golpeado la piñata con un palo." },
   },
   put: {
@@ -152,11 +152,11 @@ export const SENTENCES = {
   },
   like: {
     past: { en: "I ___ the new restaurant yesterday.", es: "Me gustó el restaurante nuevo ayer." },
-    participle: { en: "We have ___ this park since childhood.", es: "Nos ha gustado este parque desde la infancia." },
+    participle: { en: "We have always ___ this park.", es: "Siempre nos ha gustado este parque." },
   },
   hope: {
-    past: { en: "We ___ for a sunny day yesterday.", es: "Ayer esperamos que el día fuera soleado." },
-    participle: { en: "They have ___ for a call all week.", es: "Han tenido la esperanza de recibir una llamada toda la semana." },
+    past: { en: "We ___ for a sunny day yesterday.", es: "Ayer esperábamos un día soleado." },
+    participle: { en: "They have ___ for good news all week.", es: "Han esperado buenas noticias toda la semana." },
   },
   dance: {
     past: { en: "My sister ___ at the party last night.", es: "Mi hermana bailó en la fiesta anoche." },
@@ -164,7 +164,7 @@ export const SENTENCES = {
   },
   practice: {
     past: { en: "He ___ soccer after lunch yesterday.", es: "Él practicó fútbol después de comer ayer." },
-    participle: { en: "She has ___ the guitar every morning.", es: "Ella ha practicado con la guitarra cada mañana." },
+    participle: { en: "She has ___ the guitar all morning.", es: "Ella ha practicado guitarra toda la mañana." },
   },
   stop: {
     past: { en: "The bus ___ near my house yesterday.", es: "El autobús se detuvo cerca de mi casa ayer." },
@@ -195,7 +195,7 @@ export const SENTENCES = {
     participle: { en: "The cat has ___ in the sun.", es: "El gato se ha estirado al sol." },
   },
   want: {
-    past: { en: "I ___ some ice cream yesterday afternoon.", es: "Quise un poco de helado ayer por la tarde." },
+    past: { en: "I ___ some ice cream yesterday afternoon.", es: "Quería un poco de helado ayer por la tarde." },
     participle: { en: "She has ___ a dog for years.", es: "Ella ha querido tener un perro durante años." },
   },
   need: {
@@ -288,7 +288,7 @@ export const SENTENCES = {
   },
   close: {
     past: { en: "They ___ the shop early yesterday.", es: "Cerraron la tienda temprano ayer." },
-    participle: { en: "The bank was ___ at noon today.", es: "El banco fue cerrado al mediodía de hoy." },
+    participle: { en: "They have ___ the street for the parade.", es: "Han cerrado la calle por el desfile." },
   },
   move: {
     past: { en: "We ___ to Puebla two years ago.", es: "Nos mudamos a Puebla hace dos años." },
@@ -308,7 +308,7 @@ export const SENTENCES = {
   },
   cry: {
     past: { en: "The baby ___ a lot last night.", es: "El bebé lloró mucho anoche." },
-    participle: { en: "She has ___ since she heard the news.", es: "Ella ha llorado desde que escuchó la noticia." },
+    participle: { en: "She has ___ twice during this movie.", es: "Ella ha llorado dos veces durante esta película." },
   },
   plan: {
     past: { en: "They ___ the trip last month.", es: "Planearon el viaje el mes pasado." },
@@ -316,11 +316,11 @@ export const SENTENCES = {
   },
   hug: {
     past: { en: "Dad ___ me before my trip yesterday.", es: "Papá me abrazó antes de mi viaje de ayer." },
-    participle: { en: "She has ___ her dog every morning.", es: "Ella ha abrazado a su perro cada mañana." },
+    participle: { en: "She has ___ everyone at the party.", es: "Ella ha abrazado a todos en la fiesta." },
   },
   prefer: {
     past: { en: "I ___ tea with my breakfast yesterday.", es: "Ayer preferí té con mi desayuno." },
-    participle: { en: "She has ___ window seats since childhood.", es: "Ella ha preferido los asientos junto a la ventana desde la infancia." },
+    participle: { en: "She has always ___ window seats.", es: "Ella siempre ha preferido los asientos junto a la ventana." },
   },
   answer: {
     past: { en: "He ___ my message an hour ago.", es: "Él contestó mi mensaje hace una hora." },
@@ -356,7 +356,7 @@ export const SENTENCES = {
   },
   purr: {
     past: { en: "My cat ___ on my lap last night.", es: "Mi gato ronroneó en mi regazo anoche." },
-    participle: { en: "The kitten has ___ since we arrived.", es: "El gatito ha ronroneado desde que llegamos." },
+    participle: { en: "The kitten has ___ all morning.", es: "El gatito ha ronroneado toda la mañana." },
   },
   meow: {
     past: { en: "The cat ___ at the door this morning.", es: "El gato maulló en la puerta esta mañana." },
@@ -397,7 +397,7 @@ export const SENTENCES = {
     participle: { en: "The two brothers have ___ over a toy.", es: "Los dos hermanos se han peleado por un juguete." },
   },
   have: {
-    past: { en: "I ___ a great time yesterday.", es: "La pasé muy bien ayer." },
+    past: { en: "I ___ a headache yesterday morning.", es: "Tuve dolor de cabeza ayer por la mañana." },
     participle: { en: "She has ___ a dog since March.", es: "Ella ha tenido un perro desde marzo." },
   },
   make: {
@@ -417,7 +417,7 @@ export const SENTENCES = {
     participle: { en: "I have ___ that song on the radio.", es: "He oído esa canción en la radio." },
   },
   lay: {
-    past: { en: "She ___ the baby on the bed yesterday.", es: "Ella acostó al bebé en la cama ayer." },
+    past: { en: "She ___ her dress on the bed yesterday.", es: "Ella extendió su vestido sobre la cama ayer." },
     participle: { en: "He has ___ his coat on the chair.", es: "Él ha puesto su abrigo en la silla." },
   },
   tell: {
@@ -489,8 +489,8 @@ export const SENTENCES = {
     participle: { en: "He has ___ a table for the patio.", es: "Él ha construido una mesa para el patio." },
   },
   mean: {
-    past: { en: "I ___ to call you last night.", es: "Tenía la intención de llamarte anoche." },
-    participle: { en: "She has ___ to visit you for months.", es: "Ella ha tenido la intención de visitarte durante meses." },
+    past: { en: "That word ___ something different years ago.", es: "Esa palabra significaba algo distinto hace años." },
+    participle: { en: "Your help has ___ a lot to me.", es: "Tu ayuda ha significado mucho para mí." },
   },
   meet: {
     past: { en: "I ___ my best friend in 2018.", es: "Conocí a mi mejor amigo en 2018." },
@@ -534,7 +534,7 @@ export const SENTENCES = {
   },
   shoot: {
     past: { en: "He ___ an arrow at the target yesterday.", es: "Él disparó una flecha hacia el blanco ayer." },
-    participle: { en: "She has ___ arrows since she was young.", es: "Ella ha disparado flechas desde que era joven." },
+    participle: { en: "She has ___ arrows since she was a child.", es: "Ella ha disparado flechas desde niña." },
   },
   light: {
     past: { en: "He ___ the candles before dinner yesterday.", es: "Él encendió las velas antes de la cena de ayer." },
@@ -577,8 +577,8 @@ export const SENTENCES = {
     participle: { en: "The dog has ___ under the fence again.", es: "El perro ha cavado debajo de la barda otra vez." },
   },
   strike: {
-    past: { en: "The clock ___ twelve last night.", es: "El reloj dio las doce anoche." },
-    participle: { en: "Lightning has ___ that old tree twice.", es: "Un rayo ha caído sobre ese árbol viejo dos veces." },
+    past: { en: "Lightning ___ a tree near here last night.", es: "Un rayo golpeó un árbol cerca de aquí anoche." },
+    participle: { en: "The ball has ___ the window again.", es: "La pelota ha golpeado la ventana otra vez." },
   },
   spin: {
     past: { en: "The dancer ___ around twice last night.", es: "La bailarina giró dos veces anoche." },
@@ -642,19 +642,19 @@ export const SENTENCES = {
   },
   lean: {
     past: { en: "He ___ against the wall yesterday afternoon.", es: "Él se apoyó contra la pared ayer por la tarde." },
-    participle: { en: "She has ___ to the left in every photo.", es: "Ella se ha inclinado hacia la izquierda en todas las fotos." },
+    participle: { en: "He has ___ the ladder against the wall.", es: "Él ha apoyado la escalera contra la pared." },
   },
   leap: {
     past: { en: "The dog ___ over the puddle yesterday.", es: "El perro brincó por encima del charco ayer." },
     participle: { en: "The cat has ___ onto the high shelf.", es: "El gato ha saltado al estante alto." },
   },
   deal: {
-    past: { en: "She ___ with a difficult customer yesterday.", es: "Ella lidió con un cliente difícil ayer." },
-    participle: { en: "He has ___ with this problem before.", es: "Él ha lidiado con este problema antes." },
+    past: { en: "She ___ with a difficult customer yesterday.", es: "Ella trató con un cliente difícil ayer." },
+    participle: { en: "He has ___ with this problem before.", es: "Él ya ha tratado con este problema antes." },
   },
   kneel: {
     past: { en: "She ___ to pet the small dog yesterday.", es: "Ella se arrodilló para acariciar al perrito ayer." },
-    participle: { en: "He has ___ on this hard floor before.", es: "Él se ha arrodillado en este piso duro antes." },
+    participle: { en: "He has ___ to tie his shoes.", es: "Él se ha arrodillado para amarrarse los zapatos." },
   },
   flee: {
     past: { en: "The birds ___ from the loud noise yesterday.", es: "Los pájaros huyeron del ruido fuerte ayer." },
@@ -784,7 +784,7 @@ export const SENTENCES = {
   },
   wear: {
     past: { en: "She ___ a red dress last Saturday.", es: "Ella llevó un vestido rojo el sábado pasado." },
-    participle: { en: "He has ___ those shoes every day.", es: "Él ha usado esos zapatos todos los días." },
+    participle: { en: "He has ___ those shoes every day this week.", es: "Él ha usado esos zapatos todos los días de esta semana." },
   },
   tear: {
     past: { en: "I ___ my shirt on a nail yesterday.", es: "Me rasgué la camisa con un clavo ayer." },
@@ -800,7 +800,7 @@ export const SENTENCES = {
   },
   get: {
     past: { en: "I ___ a new job last month.", es: "Conseguí un trabajo nuevo el mes pasado." },
-    participle: { en: "She has ___ three emails from him today.", es: "Ella ha recibido tres correos de él hoy." },
+    participle: { en: "She has ___ good results this year.", es: "Ella ha obtenido buenos resultados este año." },
   },
   forget: {
     past: { en: "I ___ my umbrella at home yesterday.", es: "Olvidé mi paraguas en casa ayer." },
@@ -907,7 +907,7 @@ export const SENTENCES = {
     participle: { en: "Water has ___ from this rock for years.", es: "Ha brotado agua de esta roca durante años." },
   },
   stink: {
-    past: { en: "The trash ___ really bad in the sun yesterday.", es: "La basura apestó muy feo al sol ayer." },
+    past: { en: "The trash ___ in the hot sun yesterday.", es: "La basura apestó con el sol de ayer." },
     participle: { en: "The fridge has ___ since the food spoiled.", es: "El refrigerador ha apestado desde que la comida se echó a perder." },
   },
   undergo: {
@@ -916,7 +916,7 @@ export const SENTENCES = {
   },
   undertake: {
     past: { en: "They ___ a big project last month.", es: "Emprendieron un proyecto grande el mes pasado." },
-    participle: { en: "She has ___ a new challenge at work.", es: "Ella ha asumido un nuevo reto en el trabajo." },
+    participle: { en: "She has ___ a new challenge at work.", es: "Ella ha emprendido un nuevo reto en el trabajo." },
   },
   withdraw: {
     past: { en: "He ___ some cash from the ATM yesterday.", es: "Él retiró algo de efectivo del cajero automático ayer." },
