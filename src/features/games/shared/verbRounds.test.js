@@ -3,7 +3,7 @@ import { VERB_BANK } from "../../verbFinder/data";
 import { WORLDS } from "../verbAdventure/levels";
 import { SENTENCES } from "../verbAdventure/sentences";
 import { VARIANTS } from "./variants";
-import { VERB_BY_BASE, acceptedForms, buildOptions, checkForm, shuffle } from "./verbRounds";
+import { VERB_BY_BASE, acceptedForms, buildOptions, checkForm, shareMeaning, shuffle } from "./verbRounds";
 
 const verb = base => VERB_BY_BASE.get(base);
 // Azar repetible: la misma semilla da siempre la misma secuencia.
@@ -57,6 +57,36 @@ describe("Rondas de verbos — azar y opciones", () => {
     expect([...mixed].sort()).toEqual(list);
     expect(mixed).not.toEqual(list);
     expect(shuffle(list, seeded(7))).toEqual(mixed);
+  });
+
+  it("reconoce los verbos que comparten un significado", () => {
+    expect(shareMeaning(verb("put"), verb("set"))).toBe(true);
+    expect(shareMeaning(verb("set"), verb("put"))).toBe(true);
+    expect(shareMeaning(verb("hit"), verb("strike"))).toBe(true);
+    expect(shareMeaning(verb("cut"), verb("hit"))).toBe(false);
+    // Lo que va entre paréntesis aclara el significado, no es otro.
+    expect(shareMeaning({ es: "usar (ropa)" }, { es: "lavar (ropa)" })).toBe(false);
+    expect(shareMeaning({ es: "usar (ropa)" }, { es: "llevar, usar" })).toBe(true);
+  });
+
+  it("no ofrece como incorrecto un verbo que significa lo mismo", () => {
+    // «¿Cuál es el pasado simple de «poner»?» admite put y set: no pueden salir juntos.
+    for (const { verbs } of WORLDS.flatMap(world => world.levels)) {
+      const pool = verbs.map(verb);
+      for (const target of pool) {
+        const twins = pool.filter(item => item !== target && shareMeaning(item, target));
+        for (const field of ["past", "participle"]) {
+          for (let seed = 1; seed <= 10; seed += 1) {
+            const { options } = buildOptions(target, field, pool, { rng: seeded(seed * 71) });
+            expect(options, target.base).toHaveLength(4);
+            for (const twin of twins) {
+              expect(options, `${target.base} y ${twin.base}`).not.toContain(twin[field].join(" / "));
+              expect(options, `${target.base} y ${twin.base}`).not.toContain(twin.base);
+            }
+          }
+        }
+      }
+    }
   });
 
   it("da 4 opciones distintas, con una sola respuesta válida, en los 40 niveles", () => {

@@ -29,15 +29,31 @@ export function checkForm(input, verb, field, answers) {
   return { correct, variant, expected };
 }
 
+function meanings(verb) {
+  return verb.es
+    .replace(/\([^)]*\)/g, " ")
+    .toLowerCase()
+    .split(",")
+    .map(meaning => meaning.trim().replace(/\s+/g, " "))
+    .filter(Boolean);
+}
+
+export function shareMeaning(a, b) {
+  const meaningsA = meanings(a);
+  return meanings(b).some(meaning => meaningsA.includes(meaning));
+}
+
 export function buildOptions(verb, field, pool, { answers, rng = Math.random } = {}) {
   const correct = (answers ?? verb[field]).join(" / ");
   const otherField = field === "past" ? "participle" : "past";
   const valid = new Set(acceptedForms(verb, field));
+  // Otro verbo con el mismo significado también podría ser una respuesta válida.
+  const others = pool.filter(item => item.base !== verb.base && !shareMeaning(verb, item));
   const candidates = [
     verb.base,
     verb[otherField].join(" / "),
-    ...pool.filter(item => item.base !== verb.base).map(item => item[field].join(" / ")),
-    ...pool.filter(item => item.base !== verb.base).map(item => item.base),
+    ...others.map(item => item[field].join(" / ")),
+    ...others.map(item => item.base),
   ];
   const options = [correct];
   const seen = new Set(options);
