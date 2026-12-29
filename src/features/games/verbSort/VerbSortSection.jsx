@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { VerbFormList } from "../../../components/VerbFormName";
 import { TOPIC_BY_ID } from "../../../constants/topics";
 import GameSetup from "../shared/GameSetup";
 import useGameProgress from "../shared/useGameProgress";
@@ -41,7 +42,7 @@ export default function VerbSortSection() {
         <h2>{TOPIC.label} — <span lang="en">{TOPIC.english}</span></h2>
         {!game && (
           <p className="lesson-goal">
-            Mira una forma y marca todas las columnas que le tocan: base, pasado o participio.
+            Mira una forma y marca todas las columnas que le tocan: <VerbFormList conjunction="o" />.
           </p>
         )}
       </header>
