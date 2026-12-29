@@ -478,8 +478,10 @@
   display: grid;
   grid-template-columns: auto minmax(16px, 110px);
   align-items: center;
+  justify-self: start;
   gap: 8px;
   min-width: 0;
+  max-width: 100%;
   min-height: 32px;
   padding: 4px 8px;
   border: 2px solid transparent;
