@@ -30,12 +30,14 @@
   border: 0;
 }
 
-.vg button,
-.vg input {
+/* Base mínima para cualquier botón o campo de los juegos. Con :where() no
+   aporta especificidad: las clases (.vg-option, .vg-card…) mandan sobre ella. */
+:where(.vg) button,
+:where(.vg) input {
   font: inherit;
 }
 
-.vg button {
+:where(.vg) button {
   min-height: 44px;
 }
 
@@ -516,6 +518,30 @@
   opacity: 1;
 }
 
+/* Botón de alternar (columnas de Clasifica): el mismo ámbar que los grupos y
+   un punto delante, para que no se note solo por el color. */
+.vg-option[aria-pressed="true"]:not(:disabled) {
+  border-color: #fbbf24;
+  background: color-mix(in srgb, #f59e0b 25%, var(--surface-alt, #334155));
+  box-shadow: inset 0 0 0 1px #fbbf24;
+}
+
+.vg-option[aria-pressed="true"]:not(:disabled)::before {
+  content: "● ";
+}
+
+/* Las columnas son tres y siempre van en una sola fila, del mismo ancho. */
+.vg-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.vg-columns .vg-option {
+  overflow-wrap: normal;
+}
+
 .vg-option--correct {
   border-color: #4ade80;
   background: #14532d;
@@ -632,12 +658,13 @@
 }
 
 .vg-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   min-width: 0;
-  min-height: 76px;
+  height: 84px;
   padding: 6px 4px;
   border: 1px solid var(--border, #334155);
   border-radius: 12px;
@@ -663,8 +690,11 @@
 
 .vg-card--front {
   background: var(--surface, #1e293b);
-  cursor: default;
   animation: vg-card-in 160ms ease-out;
+}
+
+.vg-card--front[aria-disabled="true"] {
+  cursor: default;
 }
 
 .vg-card--found {
@@ -688,7 +718,9 @@
 }
 
 .vg-card-check {
-  margin-top: 2px;
+  position: absolute;
+  top: 4px;
+  right: 6px;
   color: #86efac;
   font-size: 14px;
   font-weight: 800;
@@ -803,6 +835,7 @@
   }
 
   .vg-level-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
     gap: 8px;
   }
 
@@ -837,6 +870,12 @@
 
   .vg-sort-word {
     font-size: 24px;
+  }
+
+  .vg-columns .vg-option {
+    padding-left: 4px;
+    padding-right: 4px;
+    font-size: 14px;
   }
 }
 

@@ -12,7 +12,7 @@ export function columnsFor(verb, form) {
 }
 
 // Las cartas cuyas columnas cambian al contar las variantes del diccionario
-// (spat también es spit, bit también es participio) no se preguntan: su
+// (spit también puede ser pasado; bit, también participio) no se preguntan: su
 // respuesta dependería de qué formas acepta cada quién.
 function stableColumns(verb, form) {
   const bank = columnsFor(verb, form);

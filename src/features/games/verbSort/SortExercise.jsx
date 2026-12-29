@@ -41,14 +41,14 @@ export default function SortExercise({ card, response, onAnswer, onContinue }) {
 
   return (
     <section className="vg-exercise" aria-label="Ejercicio" data-base={card.base} data-form={card.form}>
-      {/* Sin el color de Token: la diría la respuesta antes de jugar. */}
+      {/* Sin el color de Token: daría la respuesta antes de tiempo. */}
       <h4 ref={headingRef} tabIndex={-1}>
         ¿Qué forma es <span className="vg-sort-word" lang="en">{card.form}</span>?
       </h4>
       <p className="vg-meaning">{verb.es}</p>
       <p className="vg-hint">Marca todas las que le tocan: una, dos o las tres.</p>
 
-      <div className="vg-options" role="group" aria-label="Columnas">
+      <div className="vg-columns" role="group" aria-label="Columnas">
         {COLUMNS.map(([id, label]) => {
           const isCorrect = answered && card.columns.includes(id);
           const isExtra = answered && !isCorrect && response.marked.includes(id);

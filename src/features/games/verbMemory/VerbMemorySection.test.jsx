@@ -84,6 +84,23 @@ describe("Memorama de tríos", () => {
     expect(second).toHaveAccessibleName(/boca abajo$/);
   });
 
+  it("solo anuncia como deshabilitadas las cartas que no hacen nada al tocarlas", () => {
+    const { bases: [one, two], flip, trio } = openMemory();
+    const first = flip(one, "base");
+    expect(first).toHaveAttribute("aria-disabled", "true");
+    // Tras un fallo, tocar una carta a la vista empieza otro turno con ella.
+    const second = flip(two, "past");
+    expect(first).not.toHaveAttribute("aria-disabled", "true");
+    expect(second).not.toHaveAttribute("aria-disabled", "true");
+    fireEvent.click(second);
+    expect(second).toHaveAccessibleName(/, pasado$/);
+    expect(first).toHaveAccessibleName(/boca abajo$/);
+    flip(two, "base");
+    flip(two, "participle");
+    expect(second).toHaveAttribute("aria-disabled", "true");
+    trio(one).forEach(card => expect(card).toHaveAttribute("aria-disabled", "true"));
+  });
+
   it("en Reto solo quita una vida con una carta que ya se había visto", () => {
     const { bases: [one, two, three], flip } = openMemory({ mode: "challenge" });
     flip(one, "base");
@@ -93,6 +110,7 @@ describe("Memorama de tríos", () => {
     flip(two, "past");
     expect(screen.getByText("Vidas: 2 de 3")).toBeInTheDocument();
     expect(status()).toHaveTextContent("Ya la habías visto");
+    expect(status()).not.toHaveTextContent("Toca otra carta");
     flip(three, "base");
     flip(two, "past");
     flip(three, "base");

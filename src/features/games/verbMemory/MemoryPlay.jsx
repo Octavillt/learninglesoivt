@@ -22,13 +22,13 @@ function statusText(board) {
   if (last?.type === "miss") {
     const first = cardById(board, flipped[0]);
     const wrong = cardById(board, flipped.at(-1));
-    const seen = last.slip
-      ? (board.mode === "challenge" ? " Ya la habías visto: pierdes una vida." : " Ya la habías visto.")
-      : "";
+    const next = last.slip
+      ? (board.mode === "challenge" ? "Ya la habías visto: pierdes una vida." : "Ya la habías visto.")
+      : "Toca otra carta para seguir.";
     return (
       <>
         ❌ <span lang="en">{wrong.text}</span> ({KINDS[wrong.field]}) no es del mismo verbo que{" "}
-        <span lang="en">{first.text}</span> ({KINDS[first.field]}). Toca otra carta para seguir.{seen}
+        <span lang="en">{first.text}</span> ({KINDS[first.field]}). {next}
       </>
     );
   }
@@ -45,7 +45,7 @@ function statusText(board) {
   return "Toca una carta para empezar.";
 }
 
-function MemoryCard({ card, index, faceUp, found, onFlip }) {
+function MemoryCard({ card, index, faceUp, found, locked, onFlip }) {
   // Boca abajo no deja rastro del contenido: ni texto ni atributos ni ids.
   if (!faceUp) {
     return (
@@ -60,11 +60,13 @@ function MemoryCard({ card, index, faceUp, found, onFlip }) {
   const name = `Carta ${index + 1}: ${card.text}, ${KINDS[card.field]}${found ? ", trío encontrado" : ""}`;
   return (
     // aria-disabled en lugar de disabled: al voltearla no se pierde el foco.
+    // Solo cuando tocarla no hace nada: trío encontrado, o volteada en el turno
+    // en curso sin fallo. Tras un fallo las cartas a la vista sí se pueden tocar.
     <button
       type="button"
       className={`vg-card vg-card--front${found ? " vg-card--found" : ""}`}
       aria-label={name}
-      aria-disabled="true"
+      aria-disabled={locked ? "true" : undefined}
       onClick={() => onFlip(card.id)}
     >
       <span className="vg-form-label">{LABELS[card.field]}</span>
@@ -140,22 +142,28 @@ export default function MemoryPlay({ initialBoard, verbs, groupLabel, onWin, onC
           />
           <p className="vg-memory-status" role="status">{statusText(board)}</p>
           <div className="vg-board" role="group" aria-label="Cartas">
-            {board.cards.map((card, index) => (
-              <MemoryCard
-                key={card.id}
-                card={card}
-                index={index}
-                faceUp={board.flipped.includes(card.id) || board.found.includes(card.base)}
-                found={board.found.includes(card.base)}
-                onFlip={flip}
-              />
-            ))}
+            {board.cards.map((card, index) => {
+              const found = board.found.includes(card.base);
+              const flipped = board.flipped.includes(card.id);
+              const miss = board.last?.type === "miss";
+              return (
+                <MemoryCard
+                  key={card.id}
+                  card={card}
+                  index={index}
+                  faceUp={flipped || found}
+                  found={found}
+                  locked={found || (flipped && !miss)}
+                  onFlip={flip}
+                />
+              );
+            })}
           </div>
           {over && (
             <button
               ref={resultRef}
               type="button"
-              className="vg-button vg-button--primary vg-ready"
+              className="vg-button vg-button--primary vg-continue"
               onClick={() => setFinished(true)}
             >
               Ver resultado
