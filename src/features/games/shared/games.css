@@ -452,11 +452,22 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
+  margin-bottom: 10px;
 }
 
 .vg-rush-bar .vg-level-heading {
   flex: 1 1 180px;
-  margin-bottom: 10px;
+  margin-bottom: 0;
+}
+
+.vg-hud--rush {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+}
+
+.vg-hud--rush .vg-lives {
+  grid-column: 1 / -1;
 }
 
 .vg-rush-pause {
@@ -465,7 +476,7 @@
 
 .vg-hud-time {
   display: grid;
-  grid-template-columns: auto minmax(56px, 110px);
+  grid-template-columns: auto minmax(16px, 110px);
   align-items: center;
   gap: 8px;
   min-width: 0;
@@ -482,6 +493,7 @@
 .vg-hud-time [role="timer"] {
   display: inline-flex;
   align-items: center;
+  gap: 4px;
   min-height: 1.25em;
   line-height: 1.25;
 }
@@ -498,22 +510,20 @@
   white-space: nowrap;
 }
 
-.vg-rush-title {
-  min-height: calc(1.4em * 2);
-}
-
-.vg-rush-meaning {
-  min-height: 1.5em;
+/* Título y significado comparten el alto: dos renglones, el margen y el significado. */
+.vg-rush-prompt {
+  min-height: calc(19px * 1.4 * 2 + 10px + 15px * 1.5);
 }
 
 .vg-rush-options .vg-option {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
 }
 
 /* El aviso de acierto ocupa siempre el mismo hueco para que las opciones no salten. */
-.vg-rush-hit {
+.vg-feedback.vg-rush-hit {
   min-height: 52px;
   margin-top: 10px;
   padding: 12px;
@@ -964,13 +974,13 @@
   }
 
   .vg-hud-time {
-    grid-template-columns: auto minmax(40px, 72px);
+    grid-template-columns: auto minmax(16px, 72px);
     gap: 6px;
     font-size: 13px;
   }
 
-  .vg-rush-meaning {
-    min-height: 3em;
+  .vg-rush-prompt {
+    min-height: calc(19px * 1.4 * 2 + 10px + 15px * 1.5 * 2);
   }
 
   .vg-rush-options .vg-option {

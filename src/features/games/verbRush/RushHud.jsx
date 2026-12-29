@@ -13,7 +13,7 @@ export default function RushHud({ left, running, score, streak, lives }) {
   }, [left]);
 
   return (
-    <div className="vg-hud">
+    <div className="vg-hud vg-hud--rush">
       <div className={`vg-hud-time${urgent ? " vg-hud-time--urgent" : ""}`}>
         <span role="timer" aria-label="Tiempo restante">
           {!running && <span aria-hidden="true">⏸️ </span>}
