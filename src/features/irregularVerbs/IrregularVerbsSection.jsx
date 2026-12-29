@@ -84,7 +84,10 @@ export default function IrregularVerbsSection() {
       </RuleBox>
 
       <SectionTitle color={COLOR}>📋 Lista de verbos irregulares</SectionTitle>
-      <RelatedTopic levelId="verbos" topicId="verbFinder" label={`📒 ¿Buscas otro verbo? Consulta los ${VERB_BANK.length} verbos`} />
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center" }}>
+        <RelatedTopic levelId="verbos" topicId="verbFinder" label={`📒 ¿Buscas otro verbo? Consulta los ${VERB_BANK.length} verbos`} />
+        <RelatedTopic levelId="juegos" topicId="verbAdventure" label="Practica jugando" />
+      </div>
       <FilterableList
         placeholder="🔍 Busca: go, went, gone, ir..."
         value={filter}

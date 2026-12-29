@@ -63,6 +63,7 @@ import VerbFinderSection from "./features/verbFinder/VerbFinderSection";
 import VerbAdventureSection from "./features/games/verbAdventure/VerbAdventureSection";
 import VerbSortSection from "./features/games/verbSort/VerbSortSection";
 import VerbMemorySection from "./features/games/verbMemory/VerbMemorySection";
+import VerbRushSection from "./features/games/verbRush/VerbRushSection";
 import Footer              from "./components/Footer";
 import BackToTop           from "./components/BackToTop";
 import BackToBottom        from "./components/BackToBottom";
@@ -114,6 +115,7 @@ const SECTIONS = {
   verbAdventure: VerbAdventureSection,
   verbSort:        VerbSortSection,
   verbMemory:      VerbMemorySection,
+  verbRush:        VerbRushSection,
   fruits:         FruitsSection,
   plural:         PluralSection,
   numbers:        NumbersSection,

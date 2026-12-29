@@ -451,6 +451,10 @@ function VerbFinderSection({ highlightTerm, highlightSeq }) {
           </p>
         </div>
 
+        <div data-search-skip style={{ marginBottom: "12px" }}>
+          <RelatedTopic levelId="juegos" topicId="verbAdventure" label="Practica jugando" />
+        </div>
+
         {noFavoritesYet ? (
           <div className="vf-empty">
             <p>Aún no guardas verbos. Toca ☆ en cualquier verbo para tenerlo a la mano aquí.</p>
