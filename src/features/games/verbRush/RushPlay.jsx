@@ -9,10 +9,12 @@ function recordLine(score) {
   return score === 1 ? "1 acierto." : `${score} aciertos.`;
 }
 
-function beatRecord(score, streak, previous) {
-  if (score <= 0) return false;
-  if (!previous) return true;
-  return score > previous.score || streak > previous.streak;
+function beatScore(score, previous) {
+  return score > 0 && (!previous || score > previous.score);
+}
+
+function beatStreakOnly(score, streak, previous) {
+  return Boolean(previous) && score > 0 && score <= previous.score && streak > previous.streak;
 }
 
 // Una partida de Contrarreloj: recibe la ronda ya creada por la sección.
@@ -62,8 +64,10 @@ export default function RushPlay({
   leftRef.current = left;
 
   useEffect(() => {
+    // Al reanudar el panel de pausa es más bajo: hay que volver a subir el título.
+    if (paused) return;
     titleRef.current?.scrollIntoView?.({ block: "start" });
-  }, [phase, turn]);
+  }, [phase, turn, paused]);
 
   useEffect(() => {
     if (phase === "finished") titleRef.current?.focus({ preventScroll: true });
@@ -136,7 +140,8 @@ export default function RushPlay({
     reset();
   }
 
-  const showNew = beatRecord(run.score, run.bestStreak, prior);
+  const showNewScore = beatScore(run.score, prior);
+  const showNewStreak = beatStreakOnly(run.score, run.bestStreak, prior);
 
   return (
     <div className="vg-level">
@@ -150,7 +155,14 @@ export default function RushPlay({
             : `Contrarreloj: ${groupLabel}`}
         </h3>
         {phase === "playing" && !paused && (
-          <button type="button" className="vg-button vg-rush-pause" onClick={pause}>⏸️ Pausar</button>
+          <button
+            type="button"
+            className="vg-button vg-rush-pause"
+            disabled={Boolean(response)}
+            onClick={pause}
+          >
+            ⏸️ Pausar
+          </button>
         )}
       </div>
 
@@ -166,7 +178,7 @@ export default function RushPlay({
           {paused ? (
             <div className="vg-pause">
               <h4>Juego en pausa</h4>
-              <p>Quedan {left} segundos.</p>
+              <p>{left === 1 ? "Queda 1 segundo." : `Quedan ${left} segundos.`}</p>
               <button ref={resumeRef} type="button" className="vg-button vg-button--primary" onClick={resume}>
                 Seguir
               </button>
@@ -187,8 +199,9 @@ export default function RushPlay({
       {phase === "finished" && (
         <div className="vg-end">
           <p className="vg-end-score">{`Aciertos: ${run.score} · Mejor racha: ${run.bestStreak}`}</p>
-          {showNew && <p>🏆 ¡Nuevo récord!</p>}
-          {!showNew && prior && (
+          {showNewScore && <p>🏆 ¡Nuevo récord!</p>}
+          {showNewStreak && <p>🏆 ¡Nueva mejor racha!</p>}
+          {!showNewScore && prior && (
             <p>{`Tu récord con estos verbos: ${recordLine(prior.score)}`}</p>
           )}
           {run.score === 0 && !prior && (

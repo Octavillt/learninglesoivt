@@ -139,6 +139,31 @@ describe("Contrarreloj — partida", () => {
     expect(resumed - seconds()).toBeGreaterThanOrEqual(4);
   });
 
+  it("al fallar señala la opción elegida y la correcta, con la corrección debajo", () => {
+    start();
+    wait(300);
+    const answer = right();
+    const chosen = options().find(option => option.textContent !== answer).textContent;
+    fireEvent.click(options().find(option => option.textContent === chosen));
+    const marked = name => options().filter(option => option.classList.contains(name)).map(option => option.textContent);
+    expect(marked("vg-option--wrong")).toEqual([chosen]);
+    expect(marked("vg-option--correct")).toEqual([answer]);
+    // Debajo de las opciones: así no se mueven al aparecer la corrección.
+    const place = options()[0].compareDocumentPosition(screen.getByRole("status"));
+    expect(place & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // El reloj ya está detenido: no hay nada que pausar.
+    expect(button("⏸️ Pausar")).toBeDisabled();
+    fireEvent.click(button("Continuar"));
+    expect(button("⏸️ Pausar")).toBeEnabled();
+  });
+
+  it("dice en singular el último segundo", () => {
+    start();
+    wait(59500);
+    fireEvent.click(button("⏸️ Pausar"));
+    expect(screen.getByText("Queda 1 segundo.")).toBeInTheDocument();
+  });
+
   it("se pausa con su botón y al ocultar la pestaña, sin dejar ver la pregunta", () => {
     start();
     wait(3000);
@@ -181,6 +206,20 @@ describe("Contrarreloj — partida", () => {
     fireEvent.click(button("Elegir otros verbos"));
     expect(screen.getByText(/Aciertos: 3/)).toBeInTheDocument();
     expect(button("¡Empezar!")).toHaveFocus();
+  });
+
+  it("distingue superar los aciertos de superar solo la racha", () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      ...emptyProgress(), records: { verbRush: { essential: { score: 9, streak: 1, challenge: false } } },
+    }));
+    start();
+    reply();
+    reply();
+    wait(61000);
+    expect(screen.getByText(/Nueva mejor racha/)).toBeInTheDocument();
+    expect(screen.queryByText(/Nuevo récord/)).not.toBeInTheDocument();
+    expect(screen.getByText(/Tu récord con estos verbos: 9 aciertos/)).toBeInTheDocument();
+    expect(loadProgress().records.verbRush.essential).toEqual({ score: 9, streak: 2, challenge: false });
   });
 
   it("sin aciertos no guarda récord", () => {

@@ -469,15 +469,25 @@
   align-items: center;
   gap: 8px;
   min-width: 0;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 2px solid transparent;
+  border-radius: 10px;
   font-size: 14px;
   font-weight: 800;
+  line-height: 1.25;
   white-space: nowrap;
 }
 
+.vg-hud-time [role="timer"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.25em;
+  line-height: 1.25;
+}
+
 .vg-hud-time--urgent {
-  padding: 4px 8px;
-  border: 2px solid #fb7185;
-  border-radius: 10px;
+  border-color: #fb7185;
   color: #fecdd3;
   font-weight: 800;
 }
@@ -494,6 +504,12 @@
 
 .vg-rush-meaning {
   min-height: 1.5em;
+}
+
+.vg-rush-options .vg-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* El aviso de acierto ocupa siempre el mismo hueco para que las opciones no salten. */
@@ -590,8 +606,10 @@
   cursor: pointer;
 }
 
-.vg-option:hover:not(:disabled) {
-  border-color: var(--highlight, #93c5fd);
+@media (hover: hover) {
+  .vg-option:hover:not(:disabled) {
+    border-color: var(--highlight, #93c5fd);
+  }
 }
 
 .vg-option:disabled {
@@ -949,6 +967,17 @@
     grid-template-columns: auto minmax(40px, 72px);
     gap: 6px;
     font-size: 13px;
+  }
+
+  .vg-rush-meaning {
+    min-height: 3em;
+  }
+
+  .vg-rush-options .vg-option {
+    height: 56px;
+    min-height: 56px;
+    padding-top: 6px;
+    padding-bottom: 6px;
   }
 
   .vg-hud-score,

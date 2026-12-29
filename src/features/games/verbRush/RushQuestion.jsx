@@ -43,26 +43,10 @@ export default function RushQuestion({ question, turn, response, hit, onChoose, 
       {/* El renglón se reserva aunque el significado ya vaya en el título. */}
       <p className="vg-meaning vg-rush-meaning">{question.byMeaning ? "\u00a0" : verb.es}</p>
 
-      <div
-        className={`vg-feedback vg-rush-hit${hit && !response ? " vg-feedback--correct" : ""}`}
-        role="status"
-      >
-        {response ? (
-          <>
-            <p className="vg-feedback-title">{`❌ Casi. La respuesta es ${response.correct}.`}</p>
-            <p>⏸️ El reloj está en pausa mientras lees.</p>
-            <VerbTrio verb={verb} />
-            {verb.note && <p className="vg-note"><strong>Nota:</strong> {verb.note}</p>}
-          </>
-        ) : hit ? (
-          <p className="vg-feedback-title">{`✅ Correcto: ${hit}`}</p>
-        ) : null}
-      </div>
-
-      <div className="vg-options" role="group" aria-label="Opciones">
+      <div className="vg-options vg-rush-options" role="group" aria-label="Opciones">
         {question.options.map(option => {
           const isCorrect = response && option === question.correct;
-          const isWrong = response && option === response.selected && !response.correct;
+          const isWrong = response && option === response.selected;
           return (
             <button
               type="button"
@@ -75,6 +59,22 @@ export default function RushQuestion({ question, turn, response, hit, onChoose, 
             </button>
           );
         })}
+      </div>
+
+      <div
+        className={`vg-feedback vg-rush-hit${hit && !response ? " vg-feedback--correct" : ""}${response ? " vg-feedback--wrong" : ""}`}
+        role="status"
+      >
+        {response ? (
+          <>
+            <p className="vg-feedback-title">{`❌ Casi. La respuesta es ${response.correct}.`}</p>
+            <p>⏸️ El reloj está en pausa mientras lees.</p>
+            <VerbTrio verb={verb} />
+            {verb.note && <p className="vg-note"><strong>Nota:</strong> {verb.note}</p>}
+          </>
+        ) : hit ? (
+          <p className="vg-feedback-title">{`✅ Correcto: ${hit}`}</p>
+        ) : null}
       </div>
 
       {response && (
