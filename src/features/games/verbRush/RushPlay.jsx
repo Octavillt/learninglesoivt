@@ -37,14 +37,14 @@ export default function RushPlay({
 
   const clockRunning = phase === "playing" && run.status === "playing" && !response && !paused;
 
-  function saveRun(ended) {
+  function saveRun(current) {
     if (savedRef.current) return;
-    savedRef.current = true;
+    savedRef.current = current.status !== "playing";
     onFinish({
-      score: ended.score,
-      streak: ended.bestStreak,
-      mode: ended.mode,
-      finished: ended.status === "time",
+      score: current.score,
+      streak: current.bestStreak,
+      mode: current.mode,
+      finished: current.status === "time",
     });
   }
 
@@ -93,6 +93,7 @@ export default function RushPlay({
     const answered = answerRush(run, correct);
     answer(run.question.base, correct);
     if (correct) {
+      saveRun(answered);
       setHit(run.question.correct);
       setResponse(null);
       setRun(nextQuestion(answered, { rng: Math.random }));

@@ -1,6 +1,7 @@
 // Reglas de «Clasifica las formas»: una forma por carta y las columnas que le
 // tocan. Funciones puras; la ronda se resuelve con resolveExercise (gameRun).
-import { pickVerbs } from "../shared/verbGroups";
+import { packExercises, unpackExercises } from "../shared/gameRun";
+import { pickVerbs, restoreVerbs, validSelection } from "../shared/verbGroups";
 import { acceptedForms, shuffle } from "../shared/verbRounds";
 
 export const SORT_SIZE = 12;
@@ -48,4 +49,34 @@ export function startSort(verbs, { mode, rng = Math.random }) {
     attempted: [],
     missed: [],
   };
+}
+
+// El id en pantalla incluye la forma escrita. En disco se identifica por
+// su posición en la baraja del verbo para no guardar la respuesta.
+function cardIndex(verbs) {
+  const cards = new Map();
+  for (const verb of verbs) {
+    sortCards(verb).forEach((card, index) => cards.set(`${verb.base}:${index}`, card));
+  }
+  return cards;
+}
+
+export function packSort(run, verbs) {
+  if (run.status !== "playing") return null;
+  const ids = new Map();
+  for (const [key, card] of cardIndex(verbs)) ids.set(card.id, key);
+  return { ...packExercises(run, id => ids.get(id)), bases: verbs.map(verb => verb.base) };
+}
+
+export function unpackSort(saved) {
+  const verbs = restoreVerbs(saved?.bases);
+  if (!verbs || saved.total > SORT_SIZE) return null;
+  const cards = cardIndex(verbs);
+  const run = unpackExercises(saved, cards);
+  if (!run) return null;
+  const bases = new Set([...saved.pending, ...saved.attempted].map(id => cards.get(id).base));
+  if (!validSelection(verbs, bases, SORT_SIZE)) return null;
+  const available = [...cards.values()].filter(card => bases.has(card.base)).length;
+  if (run.total !== Math.min(SORT_SIZE, available)) return null;
+  return { run, verbs };
 }

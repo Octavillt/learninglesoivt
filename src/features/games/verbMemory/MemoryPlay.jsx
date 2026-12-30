@@ -6,7 +6,8 @@ import GameHud from "../shared/GameHud";
 import Stars from "../shared/Stars";
 import VerbTrio from "../shared/VerbTrio";
 import { VERB_BY_BASE } from "../shared/verbRounds";
-import { flipCard, memoryStars, startBoard } from "./memoryGame";
+import { removeGame, saveGame } from "../shared/savedGames";
+import { flipCard, memoryStars, packBoard, startBoard } from "./memoryGame";
 
 // El color de la columna de cada forma; la base usa el del verbo.
 const ROLES = { base: "verb", past: "past", participle: "participle" };
@@ -76,7 +77,7 @@ function MemoryCard({ card, index, faceUp, found, locked, onFlip }) {
 }
 
 // Una partida de Memorama: recibe el tablero ya creado por la sección.
-export default function MemoryPlay({ initialBoard, verbs, groupLabel, onWin, onChoose }) {
+export default function MemoryPlay({ initialBoard, verbs, groupId, groupLabel, onWin, onChoose }) {
   const [board, setBoard] = useState(initialBoard);
   const [finished, setFinished] = useState(false);
   const titleRef = useRef(null);
@@ -105,6 +106,8 @@ export default function MemoryPlay({ initialBoard, verbs, groupLabel, onWin, onC
     const next = flipCard(board, id);
     if (next === board) return;
     setBoard(next);
+    if (next.status === "playing") saveGame("verbMemory", groupId, packBoard(next, verbs));
+    else removeGame("verbMemory", groupId);
     // Se guarda al ganar y una sola vez por partida.
     if (next.status === "won" && !savedRef.current) {
       savedRef.current = true;

@@ -1,6 +1,7 @@
 // Reglas de «Memorama de tríos»: 12 cartas boca abajo y hay que juntar las
 // tres formas de cada verbo. Funciones puras: el estado es inmutable.
-import { pickVerbs } from "../shared/verbGroups";
+import { uniqueList, validLives } from "../shared/gameRun";
+import { pickVerbs, restoreVerbs, validSelection } from "../shared/verbGroups";
 import { shuffle } from "../shared/verbRounds";
 
 export const BOARD_VERBS = 4;
@@ -19,13 +20,17 @@ export function groupProblem(verbs) {
   return null;
 }
 
-export function startBoard(verbs, { mode, rng = Math.random }) {
-  const cards = shuffle(pickVerbs(verbs, BOARD_VERBS, rng).flatMap(verb => FIELDS.map(field => ({
+function cardsFor(verb) {
+  return FIELDS.map(field => ({
     id: `${verb.base}:${field}`,
     base: verb.base,
     field,
     text: field === "base" ? verb.base : verb[field].join(" / "),
-  }))), rng);
+  }));
+}
+
+export function startBoard(verbs, { mode, rng = Math.random }) {
+  const cards = shuffle(pickVerbs(verbs, BOARD_VERBS, rng).flatMap(cardsFor), rng);
   return {
     mode,
     lives: mode === "challenge" ? 3 : null,
@@ -89,4 +94,33 @@ export function memoryStars(slips) {
   if (slips <= 1) return 3;
   if (slips <= 4) return 2;
   return 1;
+}
+
+export function packBoard(board, verbs) {
+  if (board.status !== "playing") return null;
+  const { mode, lives, found, seen, turns, slips } = board;
+  return {
+    mode, lives, found, seen, turns, slips,
+    cards: board.cards.map(card => card.id),
+    bases: verbs.map(verb => verb.base),
+  };
+}
+
+export function unpackBoard(saved) {
+  const verbs = restoreVerbs(saved?.bases);
+  if (!verbs) return null;
+  const { mode, lives, found, seen, turns, slips, cards } = saved;
+  if (!validLives(mode, lives) || ![found, seen, cards].every(uniqueList)) return null;
+  if (cards.length < MIN_VERBS * 3 || cards.length > BOARD_VERBS * 3) return null;
+  const byId = new Map(verbs.flatMap(cardsFor).map(card => [card.id, card]));
+  if (!cards.every(id => byId.has(id)) || !seen.every(id => cards.includes(id))) return null;
+  const deck = cards.map(id => byId.get(id));
+  const bases = new Set(deck.map(card => card.base));
+  if (cards.length !== bases.size * 3 || found.length >= bases.size) return null;
+  if (!validSelection(verbs, bases, BOARD_VERBS)) return null;
+  if (!found.every(base => bases.has(base) && FIELDS.every(field => seen.includes(`${base}:${field}`)))) return null;
+  if (!Number.isSafeInteger(turns) || !Number.isSafeInteger(slips) || slips < 0 || turns < found.length + slips) return null;
+  if (turns - found.length - slips > seen.length || (mode === "challenge" && lives !== 3 - slips)) return null;
+  const board = { mode, lives, found, seen, turns, slips, cards: deck, status: "playing", flipped: [], last: null };
+  return { board, verbs };
 }

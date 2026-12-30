@@ -18,9 +18,14 @@ export function emptyProgress() {
   return { version: 1, mode: "calm", levels: {}, review: {}, records: {} };
 }
 
-export function loadProgress() {
+export function loadProgress(onReadError = emptyProgress()) {
+  let raw;
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    raw = localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return onReadError;
+  }
+  try {
     const saved = raw ? JSON.parse(raw) : null;
     if (!isObject(saved) || saved.version !== 1) return emptyProgress();
 
@@ -66,7 +71,7 @@ export function loadProgress() {
     }
     return clean;
   } catch {
-    // Sin almacenamiento o con JSON dañado, el juego empieza con avance vacío.
+    // Con JSON dañado, el juego empieza con avance vacío.
     return emptyProgress();
   }
 }
@@ -74,8 +79,10 @@ export function loadProgress() {
 export function saveProgress(progress) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    return true;
   } catch {
     // El estado en memoria permite seguir jugando aunque no se pueda guardar.
+    return false;
   }
 }
 

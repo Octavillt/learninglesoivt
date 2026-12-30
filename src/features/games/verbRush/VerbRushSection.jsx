@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { TOPIC_BY_ID } from "../../../constants/topics";
 import GameSetup from "../shared/GameSetup";
-import useGameProgress from "../shared/useGameProgress";
+import useGameProgress, { useGameGroup } from "../shared/useGameProgress";
 import { VERB_GROUPS } from "../shared/verbGroups";
 import "../shared/games.css";
 import RushPlay from "./RushPlay";
@@ -26,7 +26,7 @@ function rushRecord(result) {
 
 export default function VerbRushSection() {
   const { progress, setMode, answer, finishRush } = useGameProgress();
-  const [groupId, setGroupId] = useState("essential");
+  const [groupId, setGroupId] = useGameGroup("verbRush", progress);
   // La lista de verbos se fija al empezar: la partida no cambia aunque el
   // avance (por ejemplo «Por repasar») cambie a media partida.
   const [game, setGame] = useState(null);

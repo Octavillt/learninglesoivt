@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { TOPIC_BY_ID } from "../../../constants/topics";
 import { VERB_BANK } from "../../verbFinder/data";
 import useGameProgress from "../shared/useGameProgress";
+import { loadGame } from "../shared/savedGames";
 import "../shared/games.css";
 import AdventureMap from "./AdventureMap";
 import LevelPlay from "./LevelPlay";
+import { unpackRun } from "./adventureRun";
 import { WORLDS } from "./levels";
 
 const TOPIC = TOPIC_BY_ID.verbAdventure;
@@ -25,7 +27,9 @@ export default function VerbAdventureSection() {
   }, [selected]);
 
   function openLevel(nextWorld, index) {
-    setSelected({ worldId: nextWorld.id, index });
+    const nextLevel = nextWorld.levels[index];
+    const run = unpackRun(nextLevel, loadGame("verbAdventure", nextLevel.id));
+    setSelected({ worldId: nextWorld.id, index, run });
   }
 
   function backToMap() {
@@ -51,6 +55,7 @@ export default function VerbAdventureSection() {
           key={level.id}
           world={world}
           levelIndex={selected.index}
+          initialRun={selected.run}
           mode={progress.mode}
           answer={answer}
           finishLevel={finishLevel}

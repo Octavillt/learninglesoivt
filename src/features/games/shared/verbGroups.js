@@ -4,6 +4,7 @@ import { IRREGULAR_VERBS } from "../../irregularVerbs/data";
 import { VERB_BANK } from "../../verbFinder/data";
 import { PATTERNS, verbPattern } from "../../verbFinder/verbSearch";
 import { VERB_BY_BASE, acceptedForms, shuffle } from "./verbRounds";
+import { uniqueList } from "./gameRun";
 
 export const VERB_GROUPS = [
   { id: "all", label: "Todos" },
@@ -26,6 +27,20 @@ export function verbsInGroup(id, { favorites = [], review = [] } = {}) {
   if (id === "all") return [...VERB_BANK];
   if (id === "essential") return VERB_BANK.filter(verb => ESSENTIAL.has(verb.base));
   return VERB_BANK.filter(verb => verbPattern(verb) === id);
+}
+
+// La lista original puede incluir favoritos o verbos que ya no están por repasar.
+export function restoreVerbs(bases) {
+  if (!uniqueList(bases) || !bases.length || !bases.every(base => VERB_BY_BASE.has(base))) return null;
+  return bases.map(base => VERB_BY_BASE.get(base));
+}
+
+// La selección debe poder salir del grupo original, sin formas compartidas.
+export function validSelection(verbs, bases, limit) {
+  const selected = verbs.filter(verb => bases.has(verb.base));
+  if (pickVerbs(selected, limit, () => 0).length !== bases.size) return false;
+  if (bases.size === limit) return true;
+  return pickVerbs(verbs, limit, () => 0).length === bases.size;
 }
 
 // Elige hasta `count` verbos sin que dos compartan una forma escrita (base o

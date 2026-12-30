@@ -2,6 +2,23 @@
 // entre Básico I/II/III y volver, la app regresa a donde te quedaste.
 
 const STORAGE_KEY = "learningles.activeTopics";
+const LEVEL_KEY = "learningles.activeLevel";
+
+export function loadActiveLevel() {
+  try {
+    return localStorage.getItem(LEVEL_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function saveActiveLevel(levelId) {
+  try {
+    localStorage.setItem(LEVEL_KEY, levelId);
+  } catch {
+    // La navegación sigue funcionando aunque no se pueda recordar el módulo.
+  }
+}
 
 export function loadActiveTopics() {
   try {

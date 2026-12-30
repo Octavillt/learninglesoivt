@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { LEVELS } from "./constants/levels";
-import { loadActiveTopics, saveActiveTopic } from "./constants/activeTopics";
+import { loadActiveLevel, loadActiveTopics, saveActiveLevel, saveActiveTopic } from "./constants/activeTopics";
 import { getAvailableTopics, isTopicAvailable } from "./constants/topicAvailability";
 import { NavigationContext } from "./navigation/NavigationContext";
 import { useTheme } from "./styles/useTheme";
@@ -152,10 +152,14 @@ export default function App() {
   // esté roto/bloqueado); loadActiveTopics/saveActiveTopic solo la sincronizan
   // con localStorage como bonus para sobrevivir a un reload de la página.
   const [activeMap, setActiveMap] = useState(() => loadActiveTopics());
-  const [levelId, setLevelId] = useState(LEVELS[0].id);
+  const [levelId, setLevelId] = useState(() => {
+    const savedId = loadActiveLevel();
+    const saved = LEVELS.find(item => item.id === savedId);
+    return saved?.available && getAvailableTopics(saved.topics, now).length ? saved.id : LEVELS[0].id;
+  });
   const [quizSelection, setQuizSelection] = useState(null);
-  const [active, setActive] = useState(() => activeFor(LEVELS[0], loadActiveTopics()));
   const level = LEVELS.find(l => l.id === levelId);
+  const [active, setActive] = useState(() => activeFor(level, activeMap, now));
   const visibleTopics = getAvailableTopics(level.topics, now);
   // Evita que una sección vencida se pinte siquiera durante el render que
   // ocurre al llegar la hora límite; el efecto de abajo sincroniza el estado.
@@ -198,6 +202,7 @@ export default function App() {
     if (targetLevel.id !== levelId) setLevelId(targetLevel.id);
     setActive(resolved);
     setActiveMap(prev => ({ ...prev, [targetLevel.id]: resolved }));
+    saveActiveLevel(targetLevel.id);
     saveActiveTopic(targetLevel.id, resolved);
   }
 

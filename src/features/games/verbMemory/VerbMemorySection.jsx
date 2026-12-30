@@ -2,11 +2,11 @@ import { useState } from "react";
 import { VerbFormList } from "../../../components/VerbFormName";
 import { TOPIC_BY_ID } from "../../../constants/topics";
 import GameSetup from "../shared/GameSetup";
-import useGameProgress from "../shared/useGameProgress";
+import useGameProgress, { useGameGroup } from "../shared/useGameProgress";
 import { VERB_GROUPS } from "../shared/verbGroups";
 import "../shared/games.css";
 import MemoryPlay from "./MemoryPlay";
-import { groupProblem, startBoard } from "./memoryGame";
+import { groupProblem, startBoard, unpackBoard } from "./memoryGame";
 
 const TOPIC = TOPIC_BY_ID.verbMemory;
 const EXPLANATIONS = {
@@ -19,7 +19,7 @@ export default function VerbMemorySection() {
   // Aquí no se llama a answer: se falla por memoria, no por no saber el verbo,
   // así que «Por repasar» no cambia al jugar Memorama.
   const { progress, setMode, finishGame } = useGameProgress();
-  const [groupId, setGroupId] = useState("essential");
+  const [groupId, setGroupId] = useGameGroup("verbMemory", progress, unpackBoard);
   // Los verbos se fijan al empezar: «Jugar otra vez» reparte el mismo grupo.
   const [game, setGame] = useState(null);
   const [returned, setReturned] = useState(false);
@@ -51,6 +51,7 @@ export default function VerbMemorySection() {
       {game ? (
         <MemoryPlay
           initialBoard={game.board}
+          groupId={groupId}
           verbs={game.verbs}
           groupLabel={groupLabel(groupId)}
           onWin={result => finishGame("verbMemory", groupId, result)}
@@ -66,6 +67,8 @@ export default function VerbMemorySection() {
           onGroup={setGroupId}
           problem={groupProblem}
           onStart={start}
+          unpack={unpackBoard}
+          onResume={setGame}
           focusStart={returned}
         />
       )}
