@@ -5,18 +5,19 @@ import ReviewList from "../shared/ReviewList";
 import Stars from "../shared/Stars";
 import VerbTrio from "../shared/VerbTrio";
 import { resolveExercise, starsFor } from "../shared/gameRun";
+import { removeGame, saveGame } from "../shared/savedGames";
 import { VERB_BY_BASE } from "../shared/verbRounds";
 import Exercise from "./Exercise";
-import { startRun } from "./adventureRun";
+import { packRun, startRun } from "./adventureRun";
 
 const STEPS = ["Conoce", "Elige", "Úsalo", "Escribe"];
 const STEP_INDEX = { choose: 1, sentence: 2, write: 3 };
 
-export default function LevelPlay({ world, levelIndex, mode, answer, finishLevel, onBack, onOpen }) {
+export default function LevelPlay({ world, levelIndex, initialRun, mode, answer, finishLevel, onBack, onOpen }) {
   const level = world.levels[levelIndex];
-  const [phase, setPhase] = useState("meet");
-  const [run, setRun] = useState(null);
-  const [active, setActive] = useState(null);
+  const [phase, setPhase] = useState(initialRun ? "practice" : "meet");
+  const [run, setRun] = useState(initialRun);
+  const [active, setActive] = useState(initialRun?.pending[0] ?? null);
   const [response, setResponse] = useState(null);
   // Sube en cada ejercicio nuevo para que Exercise se monte de cero (campos vacíos).
   const [turn, setTurn] = useState(0);
@@ -37,6 +38,7 @@ export default function LevelPlay({ world, levelIndex, mode, answer, finishLevel
   function begin() {
     // El azar se crea una sola vez por partida, nunca durante un render.
     const fresh = startRun(level, { mode });
+    removeGame("verbAdventure", level.id);
     setRun(fresh);
     setActive(fresh.pending[0]);
     setResponse(null);
@@ -50,10 +52,12 @@ export default function LevelPlay({ world, levelIndex, mode, answer, finishLevel
     setResponse(nextResponse);
     setRun(next);
     answer(active.base, nextResponse.correct);
+    if (next.status === "playing") saveGame("verbAdventure", level.id, packRun(next));
+    else removeGame("verbAdventure", level.id);
     // Se guarda al ganar, no al continuar: si se sale antes, el nivel ya cuenta.
     if (next.status === "won" && !savedRef.current) {
       savedRef.current = true;
-      finishLevel(level.id, { stars: starsFor(next.firstTryOk, next.total), mode });
+      finishLevel(level.id, { stars: starsFor(next.firstTryOk, next.total), mode: next.mode });
     }
   }
 
@@ -88,7 +92,12 @@ export default function LevelPlay({ world, levelIndex, mode, answer, finishLevel
   return (
     <div className="vg-level">
       {phase !== "finished" && (
-        <button type="button" className="vg-button vg-back" onClick={onBack}>← Volver al mapa</button>
+        <div className="vg-level-actions">
+          <button type="button" className="vg-button vg-back" onClick={onBack}>← Volver al mapa</button>
+          {phase === "practice" && run.status === "playing" && (
+            <button type="button" className="vg-button" onClick={repeat}>Empezar de nuevo</button>
+          )}
+        </div>
       )}
       <h3 ref={titleRef} tabIndex={-1} className="vg-level-heading">
         {phase === "finished"
