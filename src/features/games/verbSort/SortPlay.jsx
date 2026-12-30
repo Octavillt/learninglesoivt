@@ -3,11 +3,12 @@ import GameHud from "../shared/GameHud";
 import ReviewList from "../shared/ReviewList";
 import Stars from "../shared/Stars";
 import { resolveExercise, starsFor } from "../shared/gameRun";
+import { removeGame, saveGame } from "../shared/savedGames";
 import SortExercise from "./SortExercise";
-import { startSort } from "./sortRun";
+import { packSort, startSort } from "./sortRun";
 
 // Una ronda de Clasifica: recibe la partida ya creada por la sección.
-export default function SortPlay({ initialRun, verbs, groupLabel, answer, onFinish, onChoose }) {
+export default function SortPlay({ initialRun, verbs, groupId, groupLabel, answer, onFinish, onChoose }) {
   const [run, setRun] = useState(initialRun);
   const [phase, setPhase] = useState("playing");
   const [active, setActive] = useState(initialRun.pending[0]);
@@ -35,6 +36,8 @@ export default function SortPlay({ initialRun, verbs, groupLabel, answer, onFini
     setResponse(nextResponse);
     setRun(next);
     answer(active.base, nextResponse.correct);
+    if (next.status === "playing") saveGame("verbSort", groupId, packSort(next, verbs));
+    else removeGame("verbSort", groupId);
     // Se guarda al ganar, no al continuar: si se sale antes, la ronda ya cuenta.
     if (next.status === "won" && !savedRef.current) {
       savedRef.current = true;

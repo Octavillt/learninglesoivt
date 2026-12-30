@@ -2,11 +2,11 @@ import { useState } from "react";
 import { VerbFormList } from "../../../components/VerbFormName";
 import { TOPIC_BY_ID } from "../../../constants/topics";
 import GameSetup from "../shared/GameSetup";
-import useGameProgress from "../shared/useGameProgress";
+import useGameProgress, { useGameGroup } from "../shared/useGameProgress";
 import { VERB_GROUPS } from "../shared/verbGroups";
 import "../shared/games.css";
 import SortPlay from "./SortPlay";
-import { startSort } from "./sortRun";
+import { startSort, unpackSort } from "./sortRun";
 
 const TOPIC = TOPIC_BY_ID.verbSort;
 const EXPLANATIONS = {
@@ -17,7 +17,7 @@ const groupLabel = id => VERB_GROUPS.find(group => group.id === id)?.label ?? id
 
 export default function VerbSortSection() {
   const { progress, setMode, answer, finishGame } = useGameProgress();
-  const [groupId, setGroupId] = useState("essential");
+  const [groupId, setGroupId] = useGameGroup("verbSort", progress, unpackSort);
   // La lista de verbos se fija al empezar: la ronda no cambia aunque el
   // avance (por ejemplo «Por repasar») cambie a media ronda.
   const [game, setGame] = useState(null);
@@ -50,6 +50,7 @@ export default function VerbSortSection() {
       {game ? (
         <SortPlay
           initialRun={game.run}
+          groupId={groupId}
           verbs={game.verbs}
           groupLabel={groupLabel(groupId)}
           answer={answer}
@@ -65,6 +66,8 @@ export default function VerbSortSection() {
           groupId={groupId}
           onGroup={setGroupId}
           onStart={start}
+          unpack={unpackSort}
+          onResume={setGame}
           focusStart={returned}
         />
       )}
