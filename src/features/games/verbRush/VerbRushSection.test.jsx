@@ -257,18 +257,21 @@ describe("Contrarreloj — Reto", () => {
 });
 
 describe("Contrarreloj — avance", () => {
-  it("salir a media partida no guarda récord ni deja el reloj corriendo", () => {
-    start();
+  it("salir a media partida conserva los aciertos como récord, sin insignia, y detiene el reloj", () => {
+    start("🔥 Reto");
+    reply();
     reply();
     fireEvent.click(button("← Elegir otros verbos"));
     wait(61000);
     expect(button("¡Empezar!")).toBeInTheDocument();
-    expect(loadProgress().records).toEqual({});
+    const saved = { verbRush: { essential: { score: 2, streak: 2, challenge: false } } };
+    expect(loadProgress().records).toEqual(saved);
+    // Salir sin aciertos no cambia el récord ni da la insignia.
     fireEvent.click(button("¡Empezar!"));
     expect(seconds()).toBe(60);
     fireEvent.click(button("🧺 Clasifica las formas"));
     wait(61000);
-    expect(loadProgress().records).toEqual({});
+    expect(loadProgress().records).toEqual(saved);
   });
 
   it("convive con los avances de los demás juegos", () => {
