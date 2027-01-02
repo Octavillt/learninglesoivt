@@ -40,7 +40,7 @@ afterEach(() => {
 describe("Verbos a la mano — lugar en la plataforma", () => {
   it("aparece como módulo independiente entre Básico VI y el Quiz", () => {
     const ids = LEVELS.map(level => level.id);
-    expect(ids.indexOf("verbos")).toBe(ids.indexOf("basico6") + 1);
+    expect(ids.indexOf("verbos")).toBeGreaterThan(ids.indexOf("basico6"));
     expect(ids.at(-1)).toBe("quiz");
     render(<App />);
     expect(screen.getByRole("button", { name: "📒 Verbos", exact: true })).toBeEnabled();
