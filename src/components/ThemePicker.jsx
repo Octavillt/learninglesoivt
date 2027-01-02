@@ -6,7 +6,7 @@ export default function ThemePicker({ themeId, onSelect }) {
   const current = THEMES[themeId];
 
   return (
-    <div style={{ position: "relative" }}>
+    <div className="theme-picker">
       <button
         onClick={() => setOpen(o => !o)}
         aria-haspopup="true"
