@@ -46,7 +46,7 @@ describe("Recorrido de aprendizaje", () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-08-01T12:00:00Z"));
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: level.label, exact: true }));
+    openModule(level.label);
     for (const topic of level.topics) {
       const navigation = within(screen.getByRole("navigation", { name: "Temas del módulo" }));
       fireEvent.click(navigation.getByRole("button", { name: topic.label, exact: true }));

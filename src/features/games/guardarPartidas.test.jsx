@@ -104,7 +104,7 @@ describe("Aventura — un nivel a medias se conserva", () => {
     fireEvent.click(button(SORT));
     fireEvent.click(button(ADVENTURE));
     expect(levelButton()).toHaveAccessibleName(`${LEVEL}. A medias: 3 de 18`);
-    fireEvent.click(button("📒 Verbos"));
+    openModule("📒 Verbos");
     openModule("🎮 Juegos");
     // Acceso directo arriba del mapa, sin buscar el nivel entre los cinco mundos.
     expect(screen.getByText("Continúa donde te quedaste")).toBeInTheDocument();

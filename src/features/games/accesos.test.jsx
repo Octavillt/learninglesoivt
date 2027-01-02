@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import App from "../../App";
 import { LEVELS } from "../../constants/levels";
+import { openModule } from "../../test/levelMenu";
 
 // El mismo tema puede salir en la barra y en la guía del módulo.
 const click = name => fireEvent.click(screen.getAllByRole("button", { name, exact: true })[0]);
@@ -16,7 +17,7 @@ describe("Accesos a los juegos", () => {
   ])("desde %s / %s se llega a la Aventura de verbos", (levelId, topicId) => {
     const level = LEVELS.find(item => item.id === levelId);
     render(<App />);
-    click(level.label);
+    openModule(level.label);
     if (level.topics.length > 1) click(level.topics.find(topic => topic.id === topicId).label);
     fireEvent.click(screen.getByRole("button", { name: /Practica jugando/ }));
     expect(screen.getByRole("heading", { level: 2, name: /Aventura de verbos/ })).toBeInTheDocument();

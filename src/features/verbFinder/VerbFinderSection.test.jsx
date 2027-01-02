@@ -433,7 +433,7 @@ describe("Verbos a la mano — buscador global y enlaces", () => {
   ])("enlaza %s · %s con el módulo, también cuando su lista no tiene el verbo", async (levelLabel, topicLabel) => {
     const user = userEvent.setup();
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: levelLabel, exact: true }));
+    openModule(levelLabel);
     fireEvent.click(within(screen.getByRole("navigation", { name: "Temas del módulo" })).getByRole("button", { name: topicLabel }));
     expect(screen.getByRole("button", { name: new RegExp(`Consulta los ${TOTAL} verbos`) })).toBeInTheDocument();
 
