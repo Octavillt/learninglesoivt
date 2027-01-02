@@ -6,6 +6,7 @@ import { TOPICS_EXAM_END } from "../../constants/topicAvailability";
 import { searchTopics } from "../../constants/searchIndex";
 import { getByTopic } from "../quiz/questions";
 import { findTabForTerm } from "./tabSearch";
+import { openModule } from "../../test/levelMenu";
 
 describe("Topics Exam temporal", () => {
   beforeEach(() => localStorage.clear());
@@ -21,20 +22,20 @@ describe("Topics Exam temporal", () => {
     vi.useFakeTimers();
     vi.setSystemTime(TOPICS_EXAM_END - 1);
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "Básico III" }));
+    openModule("Básico III");
     fireEvent.click(within(screen.getByRole("navigation", { name: "Temas del módulo" })).getByRole("button", { name: "📝 Guía de examen por temas" }));
     expect(screen.getByRole("heading", { name: /Guía de examen por temas —/ })).toBeInTheDocument();
     act(() => vi.advanceTimersByTime(1));
     expect(screen.queryByRole("heading", { name: /Guía de examen por temas —/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "📝 Guía de examen por temas" })).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "🎯 Quiz", exact: true }));
+    openModule("🎯 Quiz");
     expect(screen.queryByRole("option", { name: "📝 Guía de examen por temas" })).not.toBeInTheDocument();
   }, 15000);
   it("mantiene el Quiz utilizable si vence el tema con el que se abrió", () => {
     vi.useFakeTimers();
     vi.setSystemTime(TOPICS_EXAM_END - 1);
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "Básico III", exact: true }));
+    openModule("Básico III");
     fireEvent.click(within(screen.getByRole("navigation", { name: "Temas del módulo" })).getByRole("button", { name: "📝 Guía de examen por temas" }));
     fireEvent.click(screen.getByRole("button", { name: "Practicar este tema en el Quiz" }));
     expect(screen.getByLabelText("Sección")).toHaveValue("topicsExam");

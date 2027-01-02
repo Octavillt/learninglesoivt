@@ -5,6 +5,7 @@ import { TOPIC_BY_ID } from "../../constants/topics";
 import { VERB_BANK } from "../verbFinder/data";
 import { QUESTIONS, QUIZ_LEVELS, checkAnswer, getByTopic, questionKey } from "./questions";
 import QuizSection from "./QuizSection";
+import { openModule } from "../../test/levelMenu";
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -117,7 +118,7 @@ describe("Quiz — módulo Verbos", () => {
     vi.spyOn(Math, "random").mockReturnValue(0);
     const first = VERB_BANK[0];
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "🎯 Quiz" }));
+    openModule("🎯 Quiz");
     fireEvent.change(screen.getByLabelText("Módulo", { exact: true }), { target: { value: "verbos" } });
     fireEvent.change(screen.getByLabelText("Sección", { exact: true }), { target: { value: "verbPast" } });
     expect(screen.getByText(new RegExp(`^${TOTAL} preguntas disponibles`))).toBeInTheDocument();
@@ -137,7 +138,7 @@ describe("Quiz — módulo Verbos", () => {
   it("conserva el enlace a la lección en las preguntas de los módulos de estudio", () => {
     vi.spyOn(Math, "random").mockReturnValue(0);
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "🎯 Quiz" }));
+    openModule("🎯 Quiz");
     fireEvent.change(screen.getByLabelText("Módulo", { exact: true }), { target: { value: "basico2" } });
     fireEvent.change(screen.getByLabelText("Sección", { exact: true }), { target: { value: "irregularVerbs" } });
     fireEvent.click(screen.getByRole("button", { name: /Empezar Quiz/ }));

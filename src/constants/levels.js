@@ -2,14 +2,12 @@ import { QUIZ_TOPICS_VERBOS, TOPICS_BY_LEVEL } from "./topics";
 import { getAvailableTopics } from "./topicAvailability";
 import { verbFormText } from "./verbForms";
 
-// Niveles del selector. Los de estudio (study) tienen varios módulos y
-// muestran una segunda fila; los demás son un solo módulo que se abre directo.
+// Grupos del menú de módulos. Los de estudio (study) también forman el
+// recorrido que resume studyRange.
 export const LEVEL_GROUPS = [
   { id: "basico", label: "Básico", study: true },
   { id: "intermedio", label: "Intermedio", study: true },
-  { id: "verbos", label: "📒 Verbos" },
-  { id: "juegos", label: "🎮 Juegos" },
-  { id: "quiz", label: "🎯 Quiz" },
+  { id: "practicar", label: "Practicar" },
 ];
 
 // Para abrir un módulo, agrega sus temas en TOPICS_BY_LEVEL, registra cada
@@ -67,13 +65,13 @@ export const LEVELS = [
   // Nivel de referencia: herramienta de consulta, no una lección que se cursa.
   // quizTopics: secciones con que el Quiz practica este módulo de consulta.
   {
-    id: "verbos", label: "📒 Verbos", group: "verbos", topics: TOPICS_BY_LEVEL.verbos, quizTopics: QUIZ_TOPICS_VERBOS, reference: true,
+    id: "verbos", label: "📒 Verbos", group: "practicar", topics: TOPICS_BY_LEVEL.verbos, quizTopics: QUIZ_TOPICS_VERBOS, reference: true,
     purpose: "Consulta rápida de verbos: formas, significado y pronunciación",
   },
   // Módulo de referencia: sin quizTopics queda fuera del Quiz; reference lo
   // excluye también de la guía de módulo y del pie de lección.
-  { id: "juegos", label: "🎮 Juegos", group: "juegos", topics: TOPICS_BY_LEVEL.juegos, reference: true, purpose: `Aprende jugando: verbos en ${verbFormText("past")} y ${verbFormText("participle")}` },
-  { id: "quiz", label: "🎯 Quiz", group: "quiz", topics: TOPICS_BY_LEVEL.quiz },
+  { id: "juegos", label: "🎮 Juegos", group: "practicar", topics: TOPICS_BY_LEVEL.juegos, reference: true, purpose: `Aprende jugando: verbos en ${verbFormText("past")} y ${verbFormText("participle")}` },
+  { id: "quiz", label: "🎯 Quiz", group: "practicar", topics: TOPICS_BY_LEVEL.quiz },
 ];
 
 // Módulos de un nivel que ya se pueden abrir: los que tienen temas vigentes.

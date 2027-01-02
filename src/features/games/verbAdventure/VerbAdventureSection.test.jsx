@@ -9,6 +9,7 @@ import { STORAGE_KEY, loadProgress } from "../shared/gameProgress";
 import { VERB_BY_BASE } from "../shared/verbRounds";
 import { WORLDS } from "./levels";
 import { SENTENCES } from "./sentences";
+import { openModule } from "../../../test/levelMenu";
 
 const FIRST = "Nivel 1 de Las tres iguales: Los de todos los días";
 const GO_LEVEL = "Nivel 1 de Tres caras: Imprescindibles";
@@ -20,7 +21,7 @@ const status = () => screen.getByRole("status");
 
 function openGames() {
   render(<App />);
-  fireEvent.click(screen.getByRole("button", { name: "🎮 Juegos", exact: true }));
+  openModule("🎮 Juegos");
 }
 
 function startLevel(name) {

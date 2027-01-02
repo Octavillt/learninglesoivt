@@ -8,12 +8,13 @@ import { searchTopics } from "../../constants/searchIndex";
 import { getByTopic } from "../quiz/questions";
 import NovemberExamSection from "./NovemberExamSection";
 import { PRACTICE, STUDY_TOPICS } from "./data";
+import { openModule } from "../../test/levelMenu";
 
 const LABEL = "📝 Guía de examen — Noviembre";
 const TITLES = ["Comparatives", "Review of Tenses", "Vocabulary: Money", "Vocabulary: Natural Features"];
 
 function openGuide() {
-  fireEvent.click(screen.getByRole("button", { name: "Básico V", exact: true }));
+  openModule("Básico V");
   fireEvent.click(within(screen.getByRole("navigation", { name: "Temas del módulo" })).getByRole("button", { name: LABEL, exact: true }));
 }
 
@@ -82,7 +83,7 @@ describe("Guía temporal de examen de noviembre", () => {
     vi.setSystemTime(NOVEMBER_EXAM_END + 1);
     saveActiveTopic("basico5", "novemberExam");
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "Básico V", exact: true }));
+    openModule("Básico V");
     expect(screen.getByRole("heading", { level: 2, name: /Pasado simple/ })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: LABEL, exact: true })).not.toBeInTheDocument();
   }, 30000);

@@ -5,6 +5,7 @@ import { LEVELS } from "./constants/levels";
 import VerbTrio from "./features/games/shared/VerbTrio";
 import { VERB_BY_BASE } from "./features/games/shared/verbRounds";
 import { QUESTIONS } from "./features/quiz/questions";
+import { openModule } from "./test/levelMenu";
 
 // En los juegos, el Quiz y Verbos a la mano cada forma se nombra en español con
 // su nombre en inglés, que es el que usan las lecciones.
@@ -16,7 +17,7 @@ const exercise = () => screen.getByRole("region", { name: "Ejercicio" });
 
 function openGame(tab) {
   render(<App />);
-  fireEvent.click(screen.getByRole("button", { name: "🎮 Juegos", exact: true }));
+  openModule("🎮 Juegos");
   if (tab) fireEvent.click(button(tab));
 }
 

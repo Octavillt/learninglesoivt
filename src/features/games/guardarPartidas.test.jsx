@@ -8,6 +8,7 @@ import { verbsInGroup } from "./shared/verbGroups";
 import { SENTENCES } from "./verbAdventure/sentences";
 import { startBoard } from "./verbMemory/memoryGame";
 import { columnsFor } from "./verbSort/sortRun";
+import { openModule } from "../../test/levelMenu";
 
 const ADVENTURE = "🗺️ Aventura de verbos";
 const SORT = "🧺 Clasifica las formas";
@@ -23,7 +24,7 @@ const levelButton = () => screen.getByRole("button", { name: new RegExp(`^${LEVE
 
 function open(tab) {
   render(<App />);
-  fireEvent.click(screen.getByRole("button", { name: "🎮 Juegos", exact: true }));
+  openModule("🎮 Juegos");
   if (tab) fireEvent.click(button(tab));
 }
 
@@ -103,8 +104,8 @@ describe("Aventura — un nivel a medias se conserva", () => {
     fireEvent.click(button(SORT));
     fireEvent.click(button(ADVENTURE));
     expect(levelButton()).toHaveAccessibleName(`${LEVEL}. A medias: 3 de 18`);
-    fireEvent.click(button("📒 Verbos"));
-    fireEvent.click(screen.getByRole("button", { name: "🎮 Juegos", exact: true }));
+    openModule("📒 Verbos");
+    openModule("🎮 Juegos");
     // Acceso directo arriba del mapa, sin buscar el nivel entre los cinco mundos.
     expect(screen.getByText("Continúa donde te quedaste")).toBeInTheDocument();
     fireEvent.click(button(`Continuar ${LEVEL}`));

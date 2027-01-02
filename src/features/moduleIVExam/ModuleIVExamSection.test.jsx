@@ -8,11 +8,12 @@ import { searchTopics } from "../../constants/searchIndex";
 import { getByTopic } from "../quiz/questions";
 import ModuleIVExamSection from "./ModuleIVExamSection";
 import { PRACTICE, STUDY_TOPICS } from "./data";
+import { openModule } from "../../test/levelMenu";
 
 const LABEL = "📝 Guía de examen — Módulo IV";
 
 function openGuide() {
-  fireEvent.click(screen.getByRole("button", { name: "Básico IV", exact: true }));
+  openModule("Básico IV");
   fireEvent.click(within(screen.getByRole("navigation", { name: "Temas del módulo" })).getByRole("button", { name: LABEL, exact: true }));
 }
 
@@ -64,7 +65,7 @@ describe("Guía temporal de examen IV", () => {
     vi.setSystemTime(MODULE_IV_EXAM_END + 1);
     saveActiveTopic("basico4", "moduleIVExam");
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "Básico IV", exact: true }));
+    openModule("Básico IV");
     expect(screen.getByRole("heading", { level: 2, name: /Partes del cuerpo/ })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: LABEL, exact: true })).not.toBeInTheDocument();
   }, 30000);
