@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { LEVEL_GROUPS, LEVELS, openLevels } from "./constants/levels";
-import { loadActiveLevel, loadActiveLevels, loadActiveTopics, saveActiveLevel, saveActiveLevelOfGroup, saveActiveTopic } from "./constants/activeTopics";
+import { LEVELS } from "./constants/levels";
+import { loadActiveLevel, loadActiveTopics, saveActiveLevel, saveActiveTopic } from "./constants/activeTopics";
 import { getAvailableTopics, isTopicAvailable } from "./constants/topicAvailability";
 import { NavigationContext } from "./navigation/NavigationContext";
 import { useTheme } from "./styles/useTheme";
@@ -70,7 +70,7 @@ import BackToBottom        from "./components/BackToBottom";
 import BackToPrevious      from "./components/BackToPrevious";
 import ModuleGuide from "./components/ModuleGuide";
 import LessonFooter from "./components/LessonFooter";
-import LevelNav from "./components/LevelNav";
+import LevelMenu from "./components/LevelMenu";
 
 const SECTIONS = {
   verbs:          VerbsSection,
@@ -161,19 +161,16 @@ export default function App() {
   const [quizSelection, setQuizSelection] = useState(null);
   const level = LEVELS.find(l => l.id === levelId);
   const [active, setActive] = useState(() => activeFor(level, activeMap, now));
-  const [levelByGroup, setLevelByGroup] = useState(() => ({
-    ...loadActiveLevels(),
-    [level.group]: level.id,
-  }));
-  const [emptyGroupId, setEmptyGroupId] = useState(null);
-  const currentGroupId = emptyGroupId ?? level.group;
-  const currentGroup = LEVEL_GROUPS.find(group => group.id === currentGroupId);
-  const availableTopics = getAvailableTopics(level.topics, now);
+  const visibleTopics = getAvailableTopics(level.topics, now);
   // Evita que una sección vencida se pinte siquiera durante el render que
   // ocurre al llegar la hora límite; el efecto de abajo sincroniza el estado.
-  const resolvedActive = availableTopics.some(t => t.id === active)
+  const resolvedActive = visibleTopics.some(t => t.id === active)
     ? active
     : activeFor(level, activeMap, now);
+  const Section = SECTIONS[resolvedActive];
+  // Módulos de estudio: los niveles de referencia (Verbos) y el Quiz no son
+  // lecciones que se cursan, así que no llevan guía ni autoevaluación.
+  const isStudyLevel = level.id !== "quiz" && !level.reference;
   const navRef = useRef(null);
   const navWrapRef = useRef(null);
   const btnRefs = useRef({});
@@ -199,17 +196,14 @@ export default function App() {
   // apila el tema que se deja atrás) como goBack (que la consume).
   function applyNavigation(targetLevel, resolved, highlightTerm) {
     pendingHighlightRef.current = highlightTerm
-      ? { term: highlightTerm, sameSection: !emptyGroupId && targetLevel.id === levelId && resolved === active }
+      ? { term: highlightTerm, sameSection: targetLevel.id === levelId && resolved === active }
       : null;
     setHighlightTerm(highlightTerm ?? null);
-    setEmptyGroupId(null);
     setNavSeq(n => n + 1);
     if (targetLevel.id !== levelId) setLevelId(targetLevel.id);
     setActive(resolved);
     setActiveMap(prev => ({ ...prev, [targetLevel.id]: resolved }));
-    setLevelByGroup(prev => ({ ...prev, [targetLevel.group]: targetLevel.id }));
     saveActiveLevel(targetLevel.id);
-    saveActiveLevelOfGroup(targetLevel.group, targetLevel.id);
     saveActiveTopic(targetLevel.id, resolved);
   }
 
@@ -247,27 +241,9 @@ export default function App() {
     if (resolved) applyNavigation(targetLevel, resolved, null);
   }
 
-  function selectGroup(groupId) {
-    if (groupId === currentGroupId) return;
-    const levels = openLevels(groupId, now);
-    if (!levels.length) {
-      setEmptyGroupId(groupId);
-      setNavSeq(n => n + 1);
-      return;
-    }
-    const target = levels.find(l => l.id === levelByGroup[groupId]) ?? levels[0];
-    goToTopic(target.id, activeFor(target, activeMap, now));
-  }
-
-  function selectModule(targetLevelId) {
-    if (targetLevelId === levelId && !emptyGroupId) return;
-    const target = LEVELS.find(item => item.id === targetLevelId);
-    if (target) goToTopic(target.id, activeFor(target, activeMap, now));
-  }
-
-  function closeEmptyGroup() {
-    setEmptyGroupId(null);
-    setNavSeq(n => n + 1);
+  function selectLevel(l) {
+    if (l.id === levelId) return;
+    goToTopic(l.id, activeFor(l, activeMap, now));
   }
 
   function selectTopic(topicId) {
@@ -325,7 +301,7 @@ export default function App() {
     if (btn) {
       btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
     }
-  }, [resolvedActive, emptyGroupId]);
+  }, [resolvedActive]);
 
   // En iOS, al enfocar un buscador el zoom visual puede dejar scrollX > 0 y
   // la pantalla se ve "corrida" a la izquierda. Recolocamos en 0 sin tocar el
@@ -374,43 +350,23 @@ export default function App() {
     const observer = new ResizeObserver(measure);
     observer.observe(wrap);
     return () => observer.disconnect();
-  }, [theme, levelId, emptyGroupId]);
-
-  const showingEmptyGroup = emptyGroupId !== null;
-  const visibleTopics = showingEmptyGroup ? [] : availableTopics;
-  const Section = showingEmptyGroup ? undefined : SECTIONS[resolvedActive];
-  // Los módulos de consulta y el Quiz no llevan guía ni autoevaluación.
-  const isStudyLevel = level.id !== "quiz" && !level.reference;
-  const displayedLabel = showingEmptyGroup ? currentGroup.label : level.label;
-  const subtitle = showingEmptyGroup
-    ? null
-    : (level.purpose ?? "Practica a tu ritmo y vuelve a la explicación cuando lo necesites");
-  const backLabel = showingEmptyGroup
-    ? topicLabel(levelId, active, now)
-    : previous ? topicLabel(previous.levelId, previous.topicId, now) : null;
+  }, [theme, levelId]);
 
   return (
     <NavigationContext.Provider value={{ goTo: goToTopic }}>
     <div style={{ fontFamily: "'Segoe UI', sans-serif", minHeight: "100vh", background: theme.bg, color: theme.text }}>
       <div style={{ background: theme.headerGradient, padding: "18px 20px", textAlign: "center", position: "relative" }}>
-        <div className="app-theme-control" style={{ position: "absolute", top: "14px", right: "16px" }}>
+        <div className="app-header-bar">
+          <LevelMenu level={level} now={now} onSelect={selectLevel} />
           <ThemePicker themeId={themeId} onSelect={selectTheme} />
         </div>
 
-        <h1 style={{ margin: 0, fontSize: "22px", fontWeight: 800, color: "#fff" }}>🎓 English — {displayedLabel}</h1>
-        {subtitle && <p style={{ margin: "5px 0 0", opacity: 0.8, fontSize: "13px", color: "#fff" }}>{subtitle}</p>}
+        <h1 style={{ margin: 0, fontSize: "22px", fontWeight: 800, color: "#fff" }}>🎓 English — {level.label}</h1>
+        <p style={{ margin: "5px 0 0", opacity: 0.8, fontSize: "13px", color: "#fff" }}>{level.purpose ?? "Practica a tu ritmo y vuelve a la explicación cuando lo necesites"}</p>
 
         <div style={{ marginTop: "12px", display: "flex", justifyContent: "center", minWidth: 0, width: "100%" }}>
           <GlobalSearch onSelect={goToTopic} now={now} />
         </div>
-
-        <LevelNav
-          groupId={currentGroupId}
-          levelId={levelId}
-          now={now}
-          onSelectGroup={selectGroup}
-          onSelectLevel={selectModule}
-        />
       </div>
 
       {visibleTopics.length > 0 && (
@@ -440,7 +396,7 @@ export default function App() {
         </div>
       )}
 
-      <main key={showingEmptyGroup ? `empty-${emptyGroupId}` : resolvedActive ?? level.id} className="section-transition" style={{ padding: "20px", maxWidth: "860px", margin: "0 auto" }}>
+      <main key={resolvedActive ?? level.id} className="section-transition" style={{ padding: "20px", maxWidth: "860px", margin: "0 auto" }}>
         {Section && isStudyLevel && <ModuleGuide level={level} topics={visibleTopics} active={resolvedActive} />}
         {Section ? (
           <Section
@@ -452,7 +408,7 @@ export default function App() {
         ) : (
           <div style={{ textAlign: "center", padding: "60px 20px" }}>
             <div style={{ fontSize: "52px", marginBottom: "14px" }}>🚧</div>
-            <h2 style={{ margin: "0 0 8px", color: theme.text }}>Estamos preparando {displayedLabel}</h2>
+            <h2 style={{ margin: "0 0 8px", color: theme.text }}>Estamos preparando {level.label}</h2>
             <p style={{ margin: 0, color: theme.textMuted, fontSize: "14px" }}>
               Muy pronto encontrarás aquí nuevos temas para seguir avanzando.
             </p>
@@ -472,8 +428,8 @@ export default function App() {
       <Footer theme={theme} />
       <BackToPrevious
         theme={theme}
-        label={backLabel}
-        onClick={showingEmptyGroup ? closeEmptyGroup : goBack}
+        label={previous ? topicLabel(previous.levelId, previous.topicId, now) : null}
+        onClick={goBack}
       />
       <div className="scroll-arrows">
         <BackToTop theme={theme} />

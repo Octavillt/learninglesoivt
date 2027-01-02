@@ -1,20 +1,21 @@
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
 import { LEVELS, LEVEL_GROUPS, openLevels, studyRange } from "./constants/levels";
 import { SEARCH_INDEX } from "./constants/searchIndex";
 import { TOPICS_BY_LEVEL, TOPIC_BY_ID } from "./constants/topics";
 import { QUIZ_LEVELS } from "./features/quiz/questions";
+import { menuButton, menuPanel, openMenu, openModule } from "./test/levelMenu";
 
 const BASICO = ["Básico I", "Básico II", "Básico III", "Básico IV", "Básico V", "Básico VI"];
 const INTERMEDIO = ["Intermedio I", "Intermedio II", "Intermedio III", "Intermedio IV", "Intermedio V", "Intermedio VI"];
 
-const levelButton = name => within(screen.getByRole("group", { name: "Niveles" })).getByRole("button", { name, exact: true });
-const moduleRow = () => screen.queryByRole("group", { name: /^Módulos de / });
-const moduleButton = name => within(moduleRow()).getByRole("button", { name, exact: true });
 const title = () => screen.getByRole("heading", { level: 1 }).textContent;
 const lesson = () => screen.getByRole("heading", { level: 2 }).textContent;
 const arrow = () => screen.queryByRole("button", { name: /^Volver a / });
+const topicBar = () => within(screen.getByRole("navigation", { name: "Temas del módulo" }));
+const group = name => openMenu().getByRole("group", { name });
+const names = name => within(group(name)).queryAllByRole("button").map(button => button.getAttribute("aria-label") ?? button.textContent);
 
 // Recargar: la app se monta de cero y solo queda lo guardado en el navegador.
 function reload() {
@@ -26,14 +27,12 @@ beforeEach(() => localStorage.clear());
 afterEach(() => vi.restoreAllMocks());
 
 describe("Niveles — datos", () => {
-  it("agrupa los módulos en cinco niveles, con seis de Básico y seis de Intermedio", () => {
-    expect(LEVEL_GROUPS.map(group => group.id)).toEqual(["basico", "intermedio", "verbos", "juegos", "quiz"]);
+  it("agrupa los módulos en Básico, Intermedio y Practicar", () => {
+    expect(LEVEL_GROUPS.map(group => group.id)).toEqual(["basico", "intermedio", "practicar"]);
     const labels = id => LEVELS.filter(level => level.group === id).map(level => level.label);
     expect(labels("basico")).toEqual(BASICO);
     expect(labels("intermedio")).toEqual(INTERMEDIO);
-    for (const id of ["verbos", "juegos", "quiz"]) {
-      expect(labels(id)).toEqual([LEVEL_GROUPS.find(group => group.id === id).label]);
-    }
+    expect(labels("practicar")).toEqual(["📒 Verbos", "🎮 Juegos", "🎯 Quiz"]);
     expect(LEVELS.every(level => LEVEL_GROUPS.some(group => group.id === level.group))).toBe(true);
   });
 
@@ -71,208 +70,147 @@ describe("Niveles — datos", () => {
   });
 });
 
-describe("Niveles — navegación en dos pasos", () => {
-  it("muestra los cinco niveles y, debajo, los módulos del nivel abierto", () => {
+describe("Menú de módulos", () => {
+  it("empieza cerrado y su botón dice en qué módulo estás", () => {
     render(<App />);
-    const levels = within(screen.getByRole("group", { name: "Niveles" })).getAllByRole("button");
-    expect(levels.map(button => button.textContent)).toEqual(["Básico", "Intermedio", "📒 Verbos", "🎮 Juegos", "🎯 Quiz"]);
-    expect(levels.map(button => button.getAttribute("aria-pressed"))).toEqual(["true", "false", "false", "false", "false"]);
-    const modules = within(screen.getByRole("group", { name: "Módulos de Básico" })).getAllByRole("button");
-    expect(modules.map(button => button.textContent)).toEqual(BASICO);
-    expect(modules.map(button => button.getAttribute("aria-pressed"))).toEqual(["true", "false", "false", "false", "false", "false"]);
+    expect(menuButton()).toHaveAccessibleName("Menú de módulos, Básico I");
+    expect(menuButton()).toHaveTextContent("Básico I");
+    expect(menuButton()).toHaveAttribute("aria-expanded", "false");
+    expect(menuPanel()).not.toBeInTheDocument();
+    for (const name of [...BASICO, "Básico", "Intermedio", "📒 Verbos", "🎮 Juegos", "🎯 Quiz"]) {
+      expect(screen.queryByRole("button", { name })).not.toBeInTheDocument();
+    }
+    expect(screen.getByPlaceholderText("Buscar tema o palabra...")).toBeInTheDocument();
+    expect(topicBar().getAllByRole("button").length).toBeGreaterThan(0);
   });
 
-  it.each(["📒 Verbos", "🎮 Juegos", "🎯 Quiz"])("abre %s directo, sin fila de módulos", name => {
+  it("abre los tres grupos, con los módulos en números romanos y el actual marcado", () => {
     render(<App />);
-    fireEvent.click(levelButton(name));
+    fireEvent.click(menuButton());
+    expect(menuButton()).toHaveAttribute("aria-expanded", "true");
+    expect(menuPanel()).toHaveAttribute("id", menuButton().getAttribute("aria-controls"));
+    expect(within(menuPanel()).getAllByRole("group").map(item => item.getAttribute("aria-label") ?? document.getElementById(item.getAttribute("aria-labelledby")).textContent))
+      .toEqual(["Básico", "Intermedio", "Practicar"]);
+    expect(names("Básico")).toEqual(BASICO);
+    expect(within(group("Básico")).getAllByRole("button").map(button => button.textContent)).toEqual(["I", "II", "III", "IV", "V", "VI"]);
+    expect(names("Practicar")).toEqual(["📒 Verbos", "🎮 Juegos", "🎯 Quiz"]);
+    const current = within(menuPanel()).getAllByRole("button").filter(button => button.hasAttribute("aria-current"));
+    expect(current.map(button => button.getAttribute("aria-label"))).toEqual(["Básico I"]);
+    expect(current[0]).toHaveAttribute("aria-current", "page");
+  });
+
+  it("Intermedio dice «En preparación», sin botones, mientras no tenga temas", () => {
+    render(<App />);
+    expect(group("Intermedio")).toHaveTextContent("En preparación");
+    expect(names("Intermedio")).toEqual([]);
+    for (const name of INTERMEDIO) expect(screen.queryByRole("button", { name })).not.toBeInTheDocument();
+    expect(group("Básico")).not.toHaveTextContent("En preparación");
+  });
+
+  it.each([...BASICO.slice(1), "📒 Verbos", "🎮 Juegos", "🎯 Quiz"])("abre %s, se cierra y devuelve el foco a su botón", name => {
+    render(<App />);
+    openModule(name);
     expect(title()).toBe(`🎓 English — ${name}`);
-    expect(levelButton(name)).toHaveAttribute("aria-pressed", "true");
-    expect(levelButton("Básico")).toHaveAttribute("aria-pressed", "false");
-    expect(moduleRow()).not.toBeInTheDocument();
-    expect(screen.getByRole("navigation", { name: "Temas del módulo" })).toBeInTheDocument();
+    expect(menuPanel()).not.toBeInTheDocument();
+    expect(menuButton()).toHaveAccessibleName(`Menú de módulos, ${name}`);
+    expect(menuButton()).toHaveFocus();
+    expect(openMenu().getByRole("button", { name })).toHaveAttribute("aria-current", "page");
+    expect(openMenu().getByRole("button", { name: "Básico I" })).not.toHaveAttribute("aria-current");
   });
 
-  it("volver a elegir el nivel abierto no mueve nada", () => {
+  it("elegir el módulo abierto solo cierra el menú", () => {
     render(<App />);
-    fireEvent.click(moduleButton("Básico V"));
+    openModule("Básico V");
     const before = [title(), lesson(), arrow().getAttribute("aria-label")];
-    fireEvent.click(levelButton("Básico"));
+    openModule("Básico V");
+    expect(menuPanel()).not.toBeInTheDocument();
     expect([title(), lesson(), arrow().getAttribute("aria-label")]).toEqual(before);
   });
 
-  it("un enlace a otro módulo marca su nivel y su módulo", () => {
-    render(<App />);
-    fireEvent.click(moduleButton("Básico VI"));
-    fireEvent.click(screen.getByRole("button", { name: /Repasar el presente progresivo/ }));
-    expect(moduleButton("Básico I")).toHaveAttribute("aria-pressed", "true");
-    expect(moduleButton("Básico VI")).toHaveAttribute("aria-pressed", "false");
-    expect(levelButton("Básico")).toHaveAttribute("aria-pressed", "true");
-  });
-});
-
-describe("Niveles — Intermedio sin temas todavía", () => {
-  function openIntermedio() {
-    fireEvent.click(levelButton("Intermedio"));
-  }
-
-  it("avisa que se está preparando, sin módulos, temas, guía ni pie de lección", () => {
+  it("se cierra con su botón, con Escape, al tocar fuera y al salir con el teclado", () => {
     const { container } = render(<App />);
-    openIntermedio();
-    expect(title()).toBe("🎓 English — Intermedio");
-    expect(screen.queryByText(/Practica a tu ritmo/)).not.toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2, name: "Estamos preparando Intermedio" })).toBeInTheDocument();
-    expect(levelButton("Intermedio")).toHaveAttribute("aria-pressed", "true");
-    expect(levelButton("Básico")).toHaveAttribute("aria-pressed", "false");
-    expect(moduleRow()).not.toBeInTheDocument();
-    for (const name of INTERMEDIO) expect(screen.queryByRole("button", { name, exact: true })).not.toBeInTheDocument();
-    expect(screen.queryByRole("navigation", { name: "Temas del módulo" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("region", { name: "Comprueba lo aprendido" })).not.toBeInTheDocument();
-    expect(container.querySelector(".module-guide")).toBeNull();
-    openIntermedio();
-    expect(title()).toBe("🎓 English — Intermedio");
+    openMenu();
+    fireEvent.click(menuButton());
+    expect(menuPanel()).not.toBeInTheDocument();
+
+    openMenu();
+    fireEvent.keyDown(document.body, { key: "Escape" });
+    expect(menuPanel()).not.toBeInTheDocument();
+    expect(menuButton()).toHaveFocus();
+
+    openMenu();
+    fireEvent.click(container.querySelector(".level-menu-backdrop"));
+    expect(menuPanel()).not.toBeInTheDocument();
+    expect(container.querySelector(".level-menu-backdrop")).toBeNull();
+
+    const last = openMenu().getByRole("button", { name: "🎯 Quiz" });
+    last.focus();
+    fireEvent.blur(last, { relatedTarget: openMenu().getByRole("button", { name: "🎮 Juegos" }) });
+    expect(menuPanel()).toBeInTheDocument();
+    fireEvent.blur(last, { relatedTarget: screen.getByPlaceholderText("Buscar tema o palabra...") });
+    expect(menuPanel()).not.toBeInTheDocument();
+    expect(title()).toBe("🎓 English — Básico I");
   });
 
-  it("la flecha regresa al tema que estaba abierto y conserva el historial", () => {
+  it("un enlace a otro módulo actualiza el botón y la marca", () => {
     render(<App />);
-    fireEvent.click(moduleButton("Básico II"));
-    openIntermedio();
+    openModule("Básico VI");
+    fireEvent.click(screen.getByRole("button", { name: /Repasar el presente progresivo/ }));
+    expect(menuButton()).toHaveAccessibleName("Menú de módulos, Básico I");
+    expect(openMenu().getByRole("button", { name: "Básico I" })).toHaveAttribute("aria-current", "page");
+    expect(openMenu().getByRole("button", { name: "Básico VI" })).not.toHaveAttribute("aria-current");
+  });
+
+  it("la flecha vuelve al tema que estaba abierto antes de cambiar de módulo", () => {
+    render(<App />);
+    openModule("Básico II");
+    openModule("🎯 Quiz");
     expect(arrow()).toHaveAccessibleName("Volver a 📖 Artículos · Básico II");
     fireEvent.click(arrow());
     expect(title()).toBe("🎓 English — Básico II");
-    expect(lesson()).toMatch(/Artículos/);
-    expect(arrow()).toHaveAccessibleName("Volver a 🔢 Números y abecedario · Básico I");
     fireEvent.click(arrow());
     expect(title()).toBe("🎓 English — Básico I");
     expect(arrow()).not.toBeInTheDocument();
   });
-
-  it("el botón Básico regresa al mismo tema, sin una flecha que apunte a él", () => {
-    render(<App />);
-    openIntermedio();
-    fireEvent.click(levelButton("Básico"));
-    expect(title()).toBe("🎓 English — Básico I");
-    expect(lesson()).toMatch(/Números y abecedario/);
-    expect(arrow()).not.toBeInTheDocument();
-  });
-
-  it("desde ahí se puede ir a otro nivel y la flecha vuelve al último tema", () => {
-    render(<App />);
-    openIntermedio();
-    fireEvent.click(levelButton("🎯 Quiz"));
-    expect(title()).toBe("🎓 English — 🎯 Quiz");
-    expect(arrow()).toHaveAccessibleName("Volver a 🔢 Números y abecedario · Básico I");
-  });
-
-  it("buscar desde ahí abre el resultado y lo resalta, aunque sea del último tema abierto", async () => {
-    render(<App />);
-    fireEvent.click(within(screen.getByRole("navigation", { name: "Temas del módulo" })).getByRole("button", { name: /Verbos de uso diario/ }));
-    openIntermedio();
-    fireEvent.change(screen.getByPlaceholderText("Buscar tema o palabra..."), { target: { value: "dance" } });
-    fireEvent.click(screen.getByRole("option", { name: /Verbos de uso diario/ }));
-    expect(title()).toBe("🎓 English — Básico I");
-    expect(lesson()).toMatch(/Verbos de uso diario/);
-    await waitFor(() => expect(document.querySelector("main mark.search-highlight")).toHaveTextContent(/dance/i));
-  });
-
-  it("al recargar abre el último módulo con temas", () => {
-    render(<App />);
-    fireEvent.click(moduleButton("Básico III"));
-    openIntermedio();
-    reload();
-    expect(title()).toBe("🎓 English — Básico III");
-    expect(arrow()).not.toBeInTheDocument();
-  });
-
-  it.each(["nivel", "flecha"])("al volver con %s deja a la vista el tema abierto en la barra de temas", way => {
-    render(<App />);
-    fireEvent.click(within(screen.getByRole("navigation", { name: "Temas del módulo" })).getAllByRole("button").at(-1));
-    openIntermedio();
-    Element.prototype.scrollIntoView.mockClear();
-    fireEvent.click(way === "nivel" ? levelButton("Básico") : arrow());
-    const active = within(screen.getByRole("navigation", { name: "Temas del módulo" })).getAllByRole("button").at(-1);
-    expect(active).toHaveAttribute("aria-current", "page");
-    expect(Element.prototype.scrollIntoView.mock.contexts).toContain(active);
-  });
-
-  it("recalcula el alto de la barra de temas al entrar y al salir", () => {
-    vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue({ height: 52, width: 300, top: 0, left: 0, right: 300, bottom: 52 });
-    const navHeight = () => document.documentElement.style.getPropertyValue("--nav-h");
-    render(<App />);
-    expect(navHeight()).toBe("52px");
-    openIntermedio();
-    expect(navHeight()).toBe("0px");
-    fireEvent.click(levelButton("Básico"));
-    expect(navHeight()).toBe("52px");
-  });
 });
 
-describe("Niveles — cada nivel recuerda su último módulo", () => {
-  it("al ir a otro nivel y volver", () => {
+describe("Avance guardado", () => {
+  it("al recargar abre el último módulo y su tema, y cada módulo recuerda el suyo", () => {
     render(<App />);
-    fireEvent.click(moduleButton("Básico V"));
-    fireEvent.click(within(screen.getByRole("navigation", { name: "Temas del módulo" })).getByRole("button", { name: /going to/i }));
+    openModule("Básico V");
+    fireEvent.click(topicBar().getByRole("button", { name: /going to/i }));
     const before = lesson();
-    for (const name of ["🎮 Juegos", "Intermedio", "📒 Verbos"]) fireEvent.click(levelButton(name));
-    fireEvent.click(levelButton("Básico"));
-    expect(title()).toBe("🎓 English — Básico V");
+    reload();
+    expect([title(), lesson()]).toEqual(["🎓 English — Básico V", before]);
+    expect(menuButton()).toHaveAccessibleName("Menú de módulos, Básico V");
+    openModule("🎮 Juegos");
+    reload();
+    expect(title()).toBe("🎓 English — 🎮 Juegos");
+    openModule("Básico V");
     expect(lesson()).toBe(before);
   });
 
-  it("también después de recargar en otro nivel", () => {
-    render(<App />);
-    fireEvent.click(moduleButton("Básico IV"));
-    fireEvent.click(levelButton("🎯 Quiz"));
-    reload();
-    expect(title()).toBe("🎓 English — 🎯 Quiz");
-    fireEvent.click(levelButton("Básico"));
-    expect(title()).toBe("🎓 English — Básico IV");
-  });
-
-  it("cuenta los saltos por enlace y por la flecha", () => {
-    render(<App />);
-    fireEvent.click(moduleButton("Básico VI"));
-    fireEvent.click(screen.getByRole("button", { name: /Repasar el presente progresivo/ }));
-    fireEvent.click(levelButton("📒 Verbos"));
-    fireEvent.click(levelButton("Básico"));
-    expect(title()).toBe("🎓 English — Básico I");
-    expect(lesson()).toMatch(/Presente progresivo/);
-  });
-
-  it("respeta el avance guardado antes de que existieran los niveles", () => {
+  it("respeta el avance guardado con la versión anterior", () => {
     localStorage.setItem("learningles.activeLevel", "basico5");
     localStorage.setItem("learningles.activeTopics", JSON.stringify({ basico5: "goingTo", basico2: "gerunds" }));
     render(<App />);
     expect(title()).toBe("🎓 English — Básico V");
     expect(lesson()).toMatch(/going to/i);
-    fireEvent.click(levelButton("🎮 Juegos"));
-    fireEvent.click(levelButton("Básico"));
-    expect(title()).toBe("🎓 English — Básico V");
-    fireEvent.click(moduleButton("Básico II"));
+    openModule("Básico II");
     expect(lesson()).toMatch(/Gerundios/);
   });
 
-  it.each(["{oops", "null", "[]", "3", '{"basico":"inventado"}', '{"basico":"verbos"}', '{"basico":"intermedio1"}'])(
-    "con lo guardado dañado (%s) abre Básico I", saved => {
-      localStorage.setItem("learningles.activeLevel", "quiz");
-      localStorage.setItem("learningles.activeLevels", saved);
-      render(<App />);
-      expect(title()).toBe("🎓 English — 🎯 Quiz");
-      fireEvent.click(levelButton("Básico"));
-      expect(title()).toBe("🎓 English — Básico I");
-    });
-
-  it("con un módulo sin temas guardado como último abre Básico I", () => {
-    localStorage.setItem("learningles.activeLevel", "intermedio1");
+  it.each(["intermedio1", "inventado", ""])("con un último módulo que no se puede abrir (%s) abre Básico I", saved => {
+    localStorage.setItem("learningles.activeLevel", saved);
     render(<App />);
     expect(title()).toBe("🎓 English — Básico I");
   });
 
-  it("con el almacenamiento bloqueado lo recuerda mientras la página siga abierta", () => {
+  it("con el almacenamiento bloqueado el menú funciona igual", () => {
     for (const method of ["getItem", "setItem"]) vi.spyOn(localStorage, method).mockImplementation(() => { throw new Error("bloqueado"); });
     render(<App />);
-    fireEvent.click(moduleButton("Básico III"));
-    fireEvent.click(levelButton("🎮 Juegos"));
-    fireEvent.click(levelButton("Básico"));
-    expect(title()).toBe("🎓 English — Básico III");
+    openModule("Básico III");
+    openModule("🎮 Juegos");
+    expect(title()).toBe("🎓 English — 🎮 Juegos");
   });
 });
