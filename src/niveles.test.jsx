@@ -119,6 +119,7 @@ describe("Niveles — Intermedio sin temas todavía", () => {
     const { container } = render(<App />);
     openIntermedio();
     expect(title()).toBe("🎓 English — Intermedio");
+    expect(screen.queryByText(/Practica a tu ritmo/)).not.toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Estamos preparando Intermedio" })).toBeInTheDocument();
     expect(levelButton("Intermedio")).toHaveAttribute("aria-pressed", "true");
     expect(levelButton("Básico")).toHaveAttribute("aria-pressed", "false");
@@ -180,6 +181,17 @@ describe("Niveles — Intermedio sin temas todavía", () => {
     reload();
     expect(title()).toBe("🎓 English — Básico III");
     expect(arrow()).not.toBeInTheDocument();
+  });
+
+  it.each(["nivel", "flecha"])("al volver con %s deja a la vista el tema abierto en la barra de temas", way => {
+    render(<App />);
+    fireEvent.click(within(screen.getByRole("navigation", { name: "Temas del módulo" })).getAllByRole("button").at(-1));
+    openIntermedio();
+    Element.prototype.scrollIntoView.mockClear();
+    fireEvent.click(way === "nivel" ? levelButton("Básico") : arrow());
+    const active = within(screen.getByRole("navigation", { name: "Temas del módulo" })).getAllByRole("button").at(-1);
+    expect(active).toHaveAttribute("aria-current", "page");
+    expect(Element.prototype.scrollIntoView.mock.contexts).toContain(active);
   });
 
   it("recalcula el alto de la barra de temas al entrar y al salir", () => {
