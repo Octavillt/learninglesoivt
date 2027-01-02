@@ -5,6 +5,7 @@ import { searchTopics } from "../../../constants/searchIndex";
 import { emptyProgress, loadProgress, STORAGE_KEY } from "../shared/gameProgress";
 import { verbsInGroup } from "../shared/verbGroups";
 import { startBoard } from "./memoryGame";
+import { openModule } from "../../../test/levelMenu";
 
 const KINDS = { base: "base", past: "pasado (Simple Past)", participle: "participio (Past Participle)" };
 const button = name => screen.getByRole("button", { name });
@@ -16,7 +17,7 @@ const group = name => within(screen.getByRole("group", { name: "Verbos para prac
 function openMemory({ mode = "calm", groupName, verbs = verbsInGroup("essential") } = {}) {
   vi.spyOn(Math, "random").mockReturnValue(0.42);
   render(<App />);
-  fireEvent.click(screen.getByRole("button", { name: "🎮 Juegos", exact: true }));
+  openModule("🎮 Juegos");
   fireEvent.click(button("🃏 Memorama de tríos"));
   if (mode === "challenge") fireEvent.click(button("🔥 Reto"));
   if (groupName) fireEvent.click(group(groupName));
@@ -149,7 +150,7 @@ describe("Memorama de tríos", () => {
   it("pide al menos dos verbos que se puedan jugar juntos", () => {
     localStorage.setItem("learningles.favoriteVerbs", JSON.stringify(["lay", "lie"]));
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "🎮 Juegos", exact: true }));
+    openModule("🎮 Juegos");
     fireEvent.click(button("🃏 Memorama de tríos"));
     fireEvent.click(group("★ Mis verbos (2)"));
     expect(button("¡Empezar!")).toBeDisabled();

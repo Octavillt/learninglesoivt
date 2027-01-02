@@ -15,6 +15,7 @@ import * as enough from "./features/enough/data";
 import * as comparativeAdjectives from "./features/comparativeAdjectives/data";
 import * as indefinitePronouns from "./features/indefinitePronouns/data";
 import * as usedTo from "./features/usedTo/data";
+import { openModule } from "./test/levelMenu";
 
 const NEW_TOPICS = ["countableNouns", "quantifiers", "enough", "comparativeAdjectives", "indefinitePronouns", "usedTo"];
 const DATA = { countableNouns, quantifiers, enough, comparativeAdjectives, indefinitePronouns, usedTo };
@@ -25,7 +26,7 @@ const label = id => TOPIC_BY_ID[id].label;
 const heading = id => `${TOPIC_BY_ID[id].label} — ${TOPIC_BY_ID[id].english}`;
 
 function openTopic(id) {
-  fireEvent.click(screen.getByRole("button", { name: "Básico VI", exact: true }));
+  openModule("Básico VI");
   const navigation = within(screen.getByRole("navigation", { name: "Temas del módulo" }));
   fireEvent.click(navigation.getByRole("button", { name: label(id), exact: true }));
   expect(screen.getByRole("heading", { level: 2, name: heading(id) })).toBeInTheDocument();
@@ -181,7 +182,7 @@ describe("Básico VI — ejemplos principales", () => {
 describe("Básico VI — temas nuevos en pantalla", () => {
   it("lista las siete secciones en la barra de temas del módulo", () => {
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "Básico VI", exact: true }));
+    openModule("Básico VI");
     const navigation = within(screen.getByRole("navigation", { name: "Temas del módulo" }));
     expect(navigation.getAllByRole("button").map(button => button.textContent)).toEqual(TOPICS_BASICO6.map(topic => topic.label));
   });
@@ -208,7 +209,7 @@ describe("Básico VI — temas nuevos en pantalla", () => {
 
   it("avanza de Pasado progresivo a Contables e incontables con Siguiente tema", () => {
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "Básico VI", exact: true }));
+    openModule("Básico VI");
     fireEvent.click(screen.getByRole("button", { name: new RegExp(`Siguiente tema.*${label("countableNouns").slice(3)}`) }));
     expect(screen.getByRole("heading", { level: 2, name: heading("countableNouns") })).toBeInTheDocument();
   });

@@ -5,6 +5,7 @@ import { LEVELS } from "./constants/levels";
 import { LEARNING_GUIDE } from "./constants/learningGuide";
 import { TOPIC_FORMULAS } from "./constants/topicFormulas";
 import { scrollToAndHighlight } from "./constants/highlightMatch";
+import { openModule } from "./test/levelMenu";
 
 const membership = {
   basico1: "verbs fruits plural numbers time dates countries family jobs tobe demonstratives prepositions progressive vocabulary",
@@ -67,13 +68,13 @@ describe("Recorrido de aprendizaje", () => {
     fireEvent.click(within(screen.getByRole("navigation", { name: "Temas del módulo" })).getByRole("button", { name: /Conversación y vocabulario/ }));
     fireEvent.click(screen.getByRole("button", { name: "Continuar con Básico II →" }));
     expect(screen.getByRole("heading", { level: 2, name: /Artículos/ })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Básico I", exact: true }));
+    openModule("Básico I");
     expect(screen.getByRole("heading", { level: 2, name: /Conversación y vocabulario/ })).toBeInTheDocument();
   });
 
   it("abre el Quiz con el tema actual y permite volver a su explicación", () => {
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "Básico IV", exact: true }));
+    openModule("Básico IV");
     fireEvent.click(screen.getByRole("button", { name: "Practicar este tema en el Quiz" }));
     expect(screen.getByLabelText("Módulo")).toHaveValue("basico4");
     expect(screen.getByLabelText("Sección")).toHaveValue("bodyParts");

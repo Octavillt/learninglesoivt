@@ -4,6 +4,7 @@ import App from "./App";
 import { openLevels, studyRange } from "./constants/levels";
 import { searchTopics } from "./constants/searchIndex";
 import { QUIZ_LEVELS } from "./features/quiz/questions";
+import { openMenu, openModule } from "./test/levelMenu";
 
 // Comprueba la promesa de la estructura: para abrir un módulo basta con darle
 // su primer tema en TOPICS_BY_LEVEL. Aquí Intermedio I estrena uno de prueba,
@@ -22,8 +23,7 @@ vi.mock("./constants/topics", async importOriginal => {
 const AFTER = Date.parse("2027-01-02T12:00:00-06:00");
 const BEFORE = Date.parse("2026-12-30T12:00:00-06:00");
 const title = () => screen.getByRole("heading", { level: 1 }).textContent;
-const level = name => within(screen.getByRole("group", { name: "Niveles" })).getByRole("button", { name, exact: true });
-const modules = name => within(screen.getByRole("group", { name: `Módulos de ${name}` })).getAllByRole("button").map(button => button.textContent);
+const modules = name => within(openMenu().getByRole("group", { name })).getAllByRole("button").map(button => button.getAttribute("aria-label"));
 
 beforeEach(() => {
   localStorage.clear();
@@ -38,15 +38,15 @@ describe("Intermedio con su primer tema", () => {
     expect(studyRange(BEFORE)).toBe("Básico I a VI e Intermedio I a II");
   });
 
-  it("abre el módulo desde su nivel, con su barra de temas", () => {
+  it("aparece solo en el menú y se abre con su barra de temas", () => {
     render(<App />);
-    fireEvent.click(level("Intermedio"));
-    expect(title()).toBe("🎓 English — Intermedio I");
     expect(modules("Intermedio")).toEqual(["Intermedio I"]);
-    expect(screen.getByRole("button", { name: "Intermedio I", exact: true })).toHaveAttribute("aria-pressed", "true");
+    expect(openMenu().queryByText(/En preparación/)).not.toBeInTheDocument();
+    openModule("Intermedio I");
+    expect(title()).toBe("🎓 English — Intermedio I");
     const topics = within(screen.getByRole("navigation", { name: "Temas del módulo" })).getAllByRole("button");
     expect(topics.map(button => button.textContent)).toEqual(["🧪 Tema de prueba"]);
-    fireEvent.click(level("Básico"));
+    expect(openMenu().getByRole("button", { name: "Intermedio I" })).toHaveAttribute("aria-current", "page");
     expect(modules("Básico")).toHaveLength(6);
   });
 
@@ -63,7 +63,7 @@ describe("Intermedio con su primer tema", () => {
     expect(QUIZ_LEVELS.map(item => item.id)).toContain("intermedio1");
     expect(QUIZ_LEVELS.map(item => item.id)).not.toContain("intermedio3");
     render(<App />);
-    fireEvent.click(level("🎯 Quiz"));
+    openModule("🎯 Quiz");
     const options = within(screen.getByLabelText("Módulo", { exact: true })).getAllByRole("option").map(option => option.textContent);
     expect(options[0]).toBe("Todos los módulos (Básico I a VI e Intermedio I)");
     expect(options).toContain("Intermedio I");
@@ -73,10 +73,10 @@ describe("Intermedio con su primer tema", () => {
 
   it("Básico VI continúa con Intermedio I", () => {
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "Básico VI", exact: true }));
+    openModule("Básico VI");
     fireEvent.click(within(screen.getByRole("navigation", { name: "Temas del módulo" })).getAllByRole("button").at(-1));
     fireEvent.click(screen.getByRole("button", { name: "Continuar con Intermedio I →" }));
     expect(title()).toBe("🎓 English — Intermedio I");
-    expect(level("Intermedio")).toHaveAttribute("aria-pressed", "true");
+    expect(openMenu().getByRole("button", { name: "Intermedio I" })).toHaveAttribute("aria-current", "page");
   });
 });

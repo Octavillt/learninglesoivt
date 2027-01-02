@@ -6,6 +6,7 @@ import { QUESTIONS } from "../../quiz/questions";
 import { STORAGE_KEY, emptyProgress, loadProgress } from "../shared/gameProgress";
 import { VERB_BY_BASE } from "../shared/verbRounds";
 import { columnsFor } from "./sortRun";
+import { openModule } from "../../../test/levelMenu";
 
 const LABELS = { base: "Base", past: "Pasado", participle: "Participio" };
 const button = name => screen.getByRole("button", { name });
@@ -16,7 +17,7 @@ const group = name => within(screen.getByRole("group", { name: "Verbos para prac
 
 function openSort() {
   render(<App />);
-  fireEvent.click(screen.getByRole("button", { name: "🎮 Juegos", exact: true }));
+  openModule("🎮 Juegos");
   fireEvent.click(button("🧺 Clasifica las formas"));
 }
 
