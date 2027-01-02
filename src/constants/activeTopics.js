@@ -3,6 +3,7 @@
 
 const STORAGE_KEY = "learningles.activeTopics";
 const LEVEL_KEY = "learningles.activeLevel";
+const LEVELS_KEY = "learningles.activeLevels";
 
 export function loadActiveLevel() {
   try {
@@ -20,23 +21,39 @@ export function saveActiveLevel(levelId) {
   }
 }
 
-export function loadActiveTopics() {
+function loadMap(key) {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
+    const saved = localStorage.getItem(key);
     const parsed = saved ? JSON.parse(saved) : null;
-    return parsed && typeof parsed === "object" ? parsed : {};
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
   } catch {
-    // localStorage no disponible (modo privado, etc.) — usar mapa vacío
+    // localStorage no disponible o datos dañados: usar un mapa vacío.
     return {};
   }
 }
 
-export function saveActiveTopic(levelId, topicId) {
+function saveMapEntry(key, id, value) {
   try {
-    const current = loadActiveTopics();
-    current[levelId] = topicId;
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
+    const current = loadMap(key);
+    current[id] = value;
+    localStorage.setItem(key, JSON.stringify(current));
   } catch {
-    // Si no se puede persistir, la sesión actual sigue funcionando igual
+    // Si no se puede persistir, la sesión actual sigue funcionando igual.
   }
+}
+
+export function loadActiveTopics() {
+  return loadMap(STORAGE_KEY);
+}
+
+export function saveActiveTopic(levelId, topicId) {
+  saveMapEntry(STORAGE_KEY, levelId, topicId);
+}
+
+export function loadActiveLevels() {
+  return loadMap(LEVELS_KEY);
+}
+
+export function saveActiveLevelOfGroup(groupId, levelId) {
+  saveMapEntry(LEVELS_KEY, groupId, levelId);
 }

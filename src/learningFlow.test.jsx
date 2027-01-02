@@ -15,14 +15,18 @@ const membership = {
   basico6: "pastProgressive countableNouns quantifiers enough comparativeAdjectives indefinitePronouns usedTo",
 };
 
+// Un módulo sin temas está oculto: todavía no forma parte del recorrido. Los
+// niveles de referencia (Verbos) son consulta, no lecciones que se cursan.
+const STUDY_LEVELS = LEVELS.filter(level => level.id !== "quiz" && !level.reference && level.topics.length);
+
 beforeEach(() => localStorage.clear());
 afterEach(() => vi.useRealTimers());
 
 describe("Recorrido de aprendizaje", () => {
   it("conserva todas las secciones en su módulo y enlaza bases anteriores", () => {
     const seen = new Set();
-    // Los niveles de referencia (Verbos) son consulta, no lecciones del recorrido.
-    for (const level of LEVELS.filter(level => level.id !== "quiz" && !level.reference)) {
+    expect(STUDY_LEVELS.map(level => level.id)).toEqual(Object.keys(membership));
+    for (const level of STUDY_LEVELS) {
       expect(level.topics.map(t => t.id).sort()).toEqual(membership[level.id].split(" ").sort());
       for (const topic of level.topics) {
         expect(seen.has(topic.id)).toBe(false);
@@ -37,7 +41,7 @@ describe("Recorrido de aprendizaje", () => {
     expect(seen.size).toBe(51);
   });
 
-  it.each(LEVELS.filter(level => level.id !== "quiz" && !level.reference))("abre cada sección y su autoevaluación en $label", level => {
+  it.each(STUDY_LEVELS)("abre cada sección y su autoevaluación en $label", level => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-08-01T12:00:00Z"));
     render(<App />);

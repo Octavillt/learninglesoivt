@@ -98,6 +98,25 @@ export const TOPICS_QUIZ = [
   { id: "quiz", label: "🎯 Práctica general", english: "Quiz", color: "#EAB308" },
 ];
 
-export const TOPIC_BY_ID = Object.fromEntries(
-  [...TOPICS, ...TOPICS_BASICO2, ...TOPICS_BASICO3, ...TOPICS_BASICO4, ...TOPICS_BASICO5, ...TOPICS_BASICO6, ...TOPICS_VERBOS, ...TOPICS_JUEGOS, ...TOPICS_QUIZ].map(topic => [topic.id, topic]),
-);
+// Temas de cada módulo: la única lista que hay que tocar para darle contenido
+// a uno. De aquí salen la navegación, el buscador y el Quiz. Un módulo sin
+// temas está oculto; se abre solo al agregarle el primero.
+export const TOPICS_BY_LEVEL = {
+  basico1: TOPICS,
+  basico2: TOPICS_BASICO2,
+  basico3: TOPICS_BASICO3,
+  basico4: TOPICS_BASICO4,
+  basico5: TOPICS_BASICO5,
+  basico6: TOPICS_BASICO6,
+  intermedio1: [],
+  intermedio2: [],
+  intermedio3: [],
+  intermedio4: [],
+  intermedio5: [],
+  intermedio6: [],
+  verbos: TOPICS_VERBOS,
+  juegos: TOPICS_JUEGOS,
+  quiz: TOPICS_QUIZ,
+};
+
+export const TOPIC_BY_ID = Object.fromEntries(Object.values(TOPICS_BY_LEVEL).flat().map(topic => [topic.id, topic]));

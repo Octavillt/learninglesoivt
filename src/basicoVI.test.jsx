@@ -27,12 +27,12 @@ describe("Básico VI — datos del módulo", () => {
   it("ubica Básico VI después de Básico V y antes de Verbos y el Quiz, con Pasado progresivo como primera sección", () => {
     const ids = LEVELS.map(level => level.id);
     expect(ids.indexOf("basico6")).toBe(ids.indexOf("basico5") + 1);
-    expect(ids.indexOf("verbos")).toBe(ids.indexOf("basico6") + 1);
+    expect(ids.indexOf("verbos")).toBeGreaterThan(ids.indexOf("basico6"));
     expect(ids.at(-1)).toBe("quiz");
     expect(TOPICS_BASICO6.map(topic => topic.id)).toEqual(["pastProgressive", "countableNouns", "quantifiers", "enough", "comparativeAdjectives", "indefinitePronouns", "usedTo"]);
     expect(TOPICS_BASICO6[0].availableUntil).toBeUndefined();
     const level = LEVELS.find(item => item.id === "basico6");
-    expect(level).toMatchObject({ label: "Básico VI", available: true });
+    expect(level).toMatchObject({ label: "Básico VI", group: "basico" });
     expect(level.purpose && level.description && level.outcome).toBeTruthy();
     expect(level.bridge).toMatch(/seis módulos/);
     expect(LEVELS.find(item => item.id === "basico5").bridge).toMatch(/Básico VI/);
