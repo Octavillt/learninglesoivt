@@ -1059,7 +1059,7 @@ export function questionKey(question) {
 
 // Módulos que el Quiz puede practicar. Uno de consulta entra solo si define
 // sus secciones (quizTopics); el Quiz no se lista a sí mismo.
-export const QUIZ_LEVELS = LEVELS.filter(level => level.id !== "quiz" && (!level.reference || level.quizTopics));
+export const QUIZ_LEVELS = LEVELS.filter(level => level.id !== "quiz" && level.topics.length > 0 && (!level.reference || level.quizTopics));
 
 export function quizTopicsOf(level) {
   return level.quizTopics ?? level.topics;

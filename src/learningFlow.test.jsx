@@ -5,6 +5,7 @@ import { LEVELS } from "./constants/levels";
 import { LEARNING_GUIDE } from "./constants/learningGuide";
 import { TOPIC_FORMULAS } from "./constants/topicFormulas";
 import { scrollToAndHighlight } from "./constants/highlightMatch";
+import { openModule } from "./test/levelMenu";
 
 const membership = {
   basico1: "verbs fruits plural numbers time dates countries family jobs tobe demonstratives prepositions progressive vocabulary",
@@ -15,14 +16,18 @@ const membership = {
   basico6: "pastProgressive countableNouns quantifiers enough comparativeAdjectives indefinitePronouns usedTo",
 };
 
+// Un módulo sin temas está oculto: todavía no forma parte del recorrido. Los
+// niveles de referencia (Verbos) son consulta, no lecciones que se cursan.
+const STUDY_LEVELS = LEVELS.filter(level => level.id !== "quiz" && !level.reference && level.topics.length);
+
 beforeEach(() => localStorage.clear());
 afterEach(() => vi.useRealTimers());
 
 describe("Recorrido de aprendizaje", () => {
   it("conserva todas las secciones en su módulo y enlaza bases anteriores", () => {
     const seen = new Set();
-    // Los niveles de referencia (Verbos) son consulta, no lecciones del recorrido.
-    for (const level of LEVELS.filter(level => level.id !== "quiz" && !level.reference)) {
+    expect(STUDY_LEVELS.map(level => level.id)).toEqual(Object.keys(membership));
+    for (const level of STUDY_LEVELS) {
       expect(level.topics.map(t => t.id).sort()).toEqual(membership[level.id].split(" ").sort());
       for (const topic of level.topics) {
         expect(seen.has(topic.id)).toBe(false);
@@ -37,11 +42,11 @@ describe("Recorrido de aprendizaje", () => {
     expect(seen.size).toBe(51);
   });
 
-  it.each(LEVELS.filter(level => level.id !== "quiz" && !level.reference))("abre cada sección y su autoevaluación en $label", level => {
+  it.each(STUDY_LEVELS)("abre cada sección y su autoevaluación en $label", level => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-08-01T12:00:00Z"));
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: level.label, exact: true }));
+    openModule(level.label);
     for (const topic of level.topics) {
       const navigation = within(screen.getByRole("navigation", { name: "Temas del módulo" }));
       fireEvent.click(navigation.getByRole("button", { name: topic.label, exact: true }));
@@ -63,13 +68,13 @@ describe("Recorrido de aprendizaje", () => {
     fireEvent.click(within(screen.getByRole("navigation", { name: "Temas del módulo" })).getByRole("button", { name: /Conversación y vocabulario/ }));
     fireEvent.click(screen.getByRole("button", { name: "Continuar con Básico II →" }));
     expect(screen.getByRole("heading", { level: 2, name: /Artículos/ })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Básico I", exact: true }));
+    openModule("Básico I");
     expect(screen.getByRole("heading", { level: 2, name: /Conversación y vocabulario/ })).toBeInTheDocument();
   });
 
   it("abre el Quiz con el tema actual y permite volver a su explicación", () => {
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "Básico IV", exact: true }));
+    openModule("Básico IV");
     fireEvent.click(screen.getByRole("button", { name: "Practicar este tema en el Quiz" }));
     expect(screen.getByLabelText("Módulo")).toHaveValue("basico4");
     expect(screen.getByLabelText("Sección")).toHaveValue("bodyParts");

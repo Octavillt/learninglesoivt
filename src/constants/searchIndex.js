@@ -1,4 +1,4 @@
-import { TOPICS, TOPICS_BASICO2, TOPICS_BASICO3, TOPICS_BASICO4, TOPICS_BASICO5, TOPICS_BASICO6, TOPICS_VERBOS, TOPICS_JUEGOS, TOPICS_QUIZ } from "./topics";
+import { TOPICS_BY_LEVEL } from "./topics";
 import { BODY_WORDS } from "../features/bodyParts/data";
 import { FOOD_GROUPS, FOOD_ADJECTIVES, EXTRA_WORDS } from "../features/foodGroups/data";
 import { EXERCISE_WORDS } from "../features/exerciseWords/data";
@@ -15,9 +15,6 @@ import { isTopicAvailable } from "./topicAvailability";
 // poder buscar por tema completo y saltar directo a él con goTo().
 // Si se agrega contenido nuevo a un data.js, conviene sumar aquí sus
 // palabras más relevantes (no hace falta ser exhaustivo).
-
-const topicMeta = {};
-[...TOPICS, ...TOPICS_BASICO2, ...TOPICS_BASICO3, ...TOPICS_BASICO4, ...TOPICS_BASICO5, ...TOPICS_BASICO6, ...TOPICS_VERBOS, ...TOPICS_JUEGOS, ...TOPICS_QUIZ].forEach(t => { topicMeta[t.id] = t; });
 
 const SEARCH_KEYWORDS = {
   pastProgressive: [
@@ -387,17 +384,7 @@ const SEARCH_KEYWORDS = {
 
 function buildIndex() {
   const entries = [];
-  [
-    { levelId: "basico1", topics: TOPICS },
-    { levelId: "basico2", topics: TOPICS_BASICO2 },
-    { levelId: "basico3", topics: TOPICS_BASICO3 },
-    { levelId: "basico4", topics: TOPICS_BASICO4 },
-    { levelId: "basico5", topics: TOPICS_BASICO5 },
-    { levelId: "basico6", topics: TOPICS_BASICO6 },
-    { levelId: "verbos", topics: TOPICS_VERBOS },
-    { levelId: "juegos", topics: TOPICS_JUEGOS },
-    { levelId: "quiz", topics: TOPICS_QUIZ },
-  ].forEach(({ levelId, topics }) => {
+  Object.entries(TOPICS_BY_LEVEL).forEach(([levelId, topics]) => {
     topics.forEach(t => {
       entries.push({
         levelId,

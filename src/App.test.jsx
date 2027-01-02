@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen, waitFor, within } from "@testing-librar
 import userEvent from "@testing-library/user-event";
 import App from "./App";
 import { EXAM_REVIEW_END } from "./constants/topicAvailability";
+import { openMenu, openModule } from "./test/levelMenu";
 
 describe("App — selector de color y niveles", () => {
   beforeEach(() => localStorage.clear());
@@ -49,27 +50,26 @@ describe("App — selector de color y niveles", () => {
 
   it("muestra los seis niveles en romano habilitados", () => {
     render(<App />);
-    expect(screen.getByRole("button", { name: "Básico I" })).toBeEnabled();
-    expect(screen.getByRole("button", { name: "Básico II" })).toBeEnabled();
-    expect(screen.getByRole("button", { name: "Básico III" })).toBeEnabled();
-    expect(screen.getByRole("button", { name: "Básico IV" })).toBeEnabled();
-    expect(screen.getByRole("button", { name: "Básico V" })).toBeEnabled();
-    expect(screen.getByRole("button", { name: "Básico VI" })).toBeEnabled();
+    expect(openMenu().getByRole("button", { name: "Básico I" })).toBeEnabled();
+    expect(openMenu().getByRole("button", { name: "Básico II" })).toBeEnabled();
+    expect(openMenu().getByRole("button", { name: "Básico III" })).toBeEnabled();
+    expect(openMenu().getByRole("button", { name: "Básico IV" })).toBeEnabled();
+    expect(openMenu().getByRole("button", { name: "Básico V" })).toBeEnabled();
+    expect(openMenu().getByRole("button", { name: "Básico VI" })).toBeEnabled();
   });
 
   it("abre Partes del cuerpo al entrar a Básico IV", () => {
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "Básico IV" }));
+    openModule("Básico IV");
     expect(screen.getByRole("heading", { name: "🧍 Partes del cuerpo — Body Parts" })).toBeInTheDocument();
     expect(screen.getByText("eyelashes")).toBeInTheDocument();
     expect(screen.getByText("dedo del pie")).toBeInTheDocument();
   });
 
-  it("entrar a Básico II muestra la sección de Artículos", async () => {
-    const user = userEvent.setup();
+  it("entrar a Básico II muestra la sección de Artículos", () => {
     render(<App />);
 
-    await user.click(screen.getByRole("button", { name: "Básico II" }));
+    openModule("Básico II");
 
     expect(screen.getByRole("heading", { name: "🎓 English — Básico II" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "📖 Artículos — A / An / The / Ø" })).toBeInTheDocument();
@@ -80,7 +80,7 @@ describe("App — selector de color y niveles", () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByRole("button", { name: "Básico II" }));
+    openModule("Básico II");
     await user.click(within(screen.getByRole("navigation", { name: "Temas del módulo" })).getByRole("button", { name: /⏰ Presente simple/ }));
 
     expect(screen.getByRole("heading", { name: /Presente simple — Simple Present/ })).toBeInTheDocument();
@@ -90,11 +90,10 @@ describe("App — selector de color y niveles", () => {
     expect(screen.queryByRole("heading", { name: /Adverbios de frecuencia/ })).not.toBeInTheDocument();
   });
 
-  it("entrar a Básico III muestra rutinas, preguntas y frecuencia", async () => {
-    const user = userEvent.setup();
+  it("entrar a Básico III muestra rutinas, preguntas y frecuencia", () => {
     render(<App />);
 
-    await user.click(screen.getByRole("button", { name: "Básico III" }));
+    openModule("Básico III");
 
     expect(screen.getByRole("heading", { name: "🎓 English — Básico III" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /Rutinas, preguntas y frecuencia — Simple Present in context/ })).toBeInTheDocument();
@@ -106,7 +105,7 @@ describe("App — selector de color y niveles", () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByRole("button", { name: "Básico III" }));
+    openModule("Básico III");
     await user.click(within(screen.getByRole("navigation", { name: "Temas del módulo" })).getByRole("button", { name: /🔁 Rutinas, preguntas y frecuencia/ }));
 
     expect(screen.getByRole("heading", { name: /Rutinas, preguntas y frecuencia/ })).toBeInTheDocument();
@@ -119,7 +118,7 @@ describe("App — selector de color y niveles", () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByRole("button", { name: "Básico III" }));
+    openModule("Básico III");
     await user.click(within(screen.getByRole("navigation", { name: "Temas del módulo" })).getByRole("button", { name: /Pedir y dar indicaciones/ }));
 
     expect(screen.getByRole("heading", { name: /Pedir y dar indicaciones — Asking for & Giving Directions/ })).toBeInTheDocument();
@@ -133,7 +132,7 @@ describe("App — selector de color y niveles", () => {
     vi.setSystemTime(EXAM_REVIEW_END - 1);
     render(<App />);
 
-    fireEvent.click(screen.getByRole("button", { name: "Básico III" }));
+    openModule("Básico III");
     fireEvent.click(within(screen.getByRole("navigation", { name: "Temas del módulo" })).getByRole("button", { name: "📝 Repaso: rutinas y descripciones" }));
     expect(screen.getByRole("heading", { name: /Repaso: rutinas y descripciones/ })).toBeInTheDocument();
 
@@ -144,12 +143,11 @@ describe("App — selector de color y niveles", () => {
     expect(screen.getByRole("heading", { name: /Rutinas, preguntas y frecuencia — Simple Present in context/ })).toBeInTheDocument();
   });
 
-  it("volver de Básico II a Básico I restaura los temas", async () => {
-    const user = userEvent.setup();
+  it("volver de Básico II a Básico I restaura los temas", () => {
     render(<App />);
 
-    await user.click(screen.getByRole("button", { name: "Básico II" }));
-    await user.click(screen.getByRole("button", { name: "Básico I" }));
+    openModule("Básico II");
+    openModule("Básico I");
 
     // Nombre exacto: la flecha de regreso también menciona el tema anterior
     expect(within(screen.getByRole("navigation", { name: "Temas del módulo" })).getByRole("button", { name: "🏃 Verbos de uso diario" })).toBeInTheDocument();
@@ -161,7 +159,7 @@ describe("App — selector de color y niveles", () => {
     const topics = within(screen.getByRole("navigation", { name: "Temas del módulo" }));
     expect(topics.getByRole("button", { name: /🏃 Verbos/ })).toBeInTheDocument();
     expect(topics.queryByRole("button", { name: /Quiz/ })).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "🎯 Quiz" })).toBeInTheDocument();
+    expect(openMenu().getByRole("button", { name: "🎯 Quiz" })).toBeInTheDocument();
   });
 
   it("Numbers & Letters incluye números, abecedario y vocales", async () => {
@@ -191,7 +189,7 @@ describe("App — flecha para volver a la sección anterior", () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByRole("button", { name: /🎯 Quiz/ }));
+    openModule("🎯 Quiz");
     expect(screen.getByRole("heading", { name: "🎯 Quiz" })).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Volver a 🔢 Números y abecedario · Básico I" }));
@@ -205,7 +203,7 @@ describe("App — flecha para volver a la sección anterior", () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByRole("button", { name: "Básico II" }));
+    openModule("Básico II");
     expect(screen.getByRole("heading", { name: "📖 Artículos — A / An / The / Ø" })).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Volver a 🔢 Números y abecedario · Básico I" }));

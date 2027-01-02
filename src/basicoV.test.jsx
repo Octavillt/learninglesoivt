@@ -14,6 +14,7 @@ import { PRACTICE as NATURAL_FEATURES, FEATURES, COMPARE as NATURE_COMPARE } fro
 import { PRACTICE as COMPARATIVES, ADJECTIVE_BANK, IRREGULARS, SHORT_EXAMPLES, LONG_EXAMPLES } from "./features/comparatives/data";
 import { VERB_BANK } from "./features/verbFinder/data";
 import { getAvailableTopics } from "./constants/topicAvailability";
+import { openModule } from "./test/levelMenu";
 
 const BASICO5_TOPICS = ["simplePast", "goingTo", "socialCollocations", "moneyCareer", "comparatives", "naturalFeatures", "reviewOfTenses", "moduleVExam", "novemberExam"];
 
@@ -23,7 +24,7 @@ function openTopic(label) {
 }
 
 function openBasicoV() {
-  fireEvent.click(screen.getByRole("button", { name: "Básico V", exact: true }));
+  openModule("Básico V");
 }
 
 beforeEach(() => localStorage.clear());
@@ -288,7 +289,7 @@ describe("Básico V — navegación, búsqueda y Quiz", () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-10-22T12:00:00-06:00"));
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "Básico IV", exact: true }));
+    openModule("Básico IV");
     openTopic("🎶 Adverbios de modo");
     fireEvent.click(screen.getByRole("button", { name: "Continuar con Básico V →" }));
     expect(screen.getByRole("heading", { level: 2, name: "⏪ Pasado simple — Simple Past" })).toBeInTheDocument();

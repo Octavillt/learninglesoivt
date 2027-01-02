@@ -10,6 +10,7 @@ import { getAvailableTopics } from "./constants/topicAvailability";
 import { MODULE_QUESTIONS } from "./features/quiz/moduleQuestions";
 import { QUIZ_LEVELS, checkAnswer, getByTopic } from "./features/quiz/questions";
 import { PRACTICE, SUBJECTS, PP_AFF, PP_NEG, PP_INT, PP_WH, GUIDED_WAS_WERE, GUIDED_TRANSFORM, GUIDED_SCHEDULE, MISTAKES } from "./features/pastProgressive/data";
+import { openMenu, openModule } from "./test/levelMenu";
 
 const LABEL = "⏳ Pasado progresivo";
 const HEADING = "⏳ Pasado progresivo — Past Progressive / Continuous";
@@ -17,7 +18,7 @@ const sentence = pts => pts.map(part => typeof part === "string" ? part : part.t
 const partsOf = row => row.pts ?? row.q;
 
 function openBasicoVI() {
-  fireEvent.click(screen.getByRole("button", { name: "Básico VI", exact: true }));
+  openModule("Básico VI");
 }
 
 beforeEach(() => localStorage.clear());
@@ -27,12 +28,12 @@ describe("Básico VI — datos del módulo", () => {
   it("ubica Básico VI después de Básico V y antes de Verbos y el Quiz, con Pasado progresivo como primera sección", () => {
     const ids = LEVELS.map(level => level.id);
     expect(ids.indexOf("basico6")).toBe(ids.indexOf("basico5") + 1);
-    expect(ids.indexOf("verbos")).toBe(ids.indexOf("basico6") + 1);
+    expect(ids.indexOf("verbos")).toBeGreaterThan(ids.indexOf("basico6"));
     expect(ids.at(-1)).toBe("quiz");
     expect(TOPICS_BASICO6.map(topic => topic.id)).toEqual(["pastProgressive", "countableNouns", "quantifiers", "enough", "comparativeAdjectives", "indefinitePronouns", "usedTo"]);
     expect(TOPICS_BASICO6[0].availableUntil).toBeUndefined();
     const level = LEVELS.find(item => item.id === "basico6");
-    expect(level).toMatchObject({ label: "Básico VI", available: true });
+    expect(level).toMatchObject({ label: "Básico VI", group: "basico" });
     expect(level.purpose && level.description && level.outcome).toBeTruthy();
     expect(level.bridge).toMatch(/seis módulos/);
     expect(LEVELS.find(item => item.id === "basico5").bridge).toMatch(/Básico VI/);
@@ -107,7 +108,7 @@ describe("Básico VI — datos del módulo", () => {
 describe("Básico VI — contenido visible", () => {
   it("habilita Básico VI y abre Pasado progresivo como primera sección del módulo", () => {
     render(<App />);
-    expect(screen.getByRole("button", { name: "Básico VI", exact: true })).toBeEnabled();
+    expect(openMenu().getByRole("button", { name: "Básico VI" })).toBeEnabled();
     openBasicoVI();
     expect(screen.getByRole("heading", { level: 1, name: "🎓 English — Básico VI" })).toBeInTheDocument();
     const navigation = within(screen.getByRole("navigation", { name: "Temas del módulo" }));
@@ -157,7 +158,7 @@ describe("Básico VI — navegación, búsqueda y Quiz", () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-11-09T12:00:00-06:00"));
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "Básico V", exact: true }));
+    openModule("Básico V");
     const last = getAvailableTopics(TOPICS_BASICO5).at(-1);
     const navigation = within(screen.getByRole("navigation", { name: "Temas del módulo" }));
     fireEvent.click(navigation.getByRole("button", { name: last.label, exact: true }));

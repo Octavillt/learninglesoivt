@@ -70,6 +70,7 @@ import BackToBottom        from "./components/BackToBottom";
 import BackToPrevious      from "./components/BackToPrevious";
 import ModuleGuide from "./components/ModuleGuide";
 import LessonFooter from "./components/LessonFooter";
+import LevelMenu from "./components/LevelMenu";
 
 const SECTIONS = {
   verbs:          VerbsSection,
@@ -155,7 +156,7 @@ export default function App() {
   const [levelId, setLevelId] = useState(() => {
     const savedId = loadActiveLevel();
     const saved = LEVELS.find(item => item.id === savedId);
-    return saved?.available && getAvailableTopics(saved.topics, now).length ? saved.id : LEVELS[0].id;
+    return saved && getAvailableTopics(saved.topics, now).length ? saved.id : LEVELS[0].id;
   });
   const [quizSelection, setQuizSelection] = useState(null);
   const level = LEVELS.find(l => l.id === levelId);
@@ -212,7 +213,7 @@ export default function App() {
   // y el buscador global, que además puede pedir resaltar un término.
   function goToTopic(targetLevelId, topicId, highlightTerm, practiceSelection = null) {
     const targetLevel = LEVELS.find(l => l.id === targetLevelId);
-    if (!targetLevel || !targetLevel.available) return;
+    if (!targetLevel) return;
     const availableTopics = getAvailableTopics(targetLevel.topics, now);
     const resolved = availableTopics.some(t => t.id === topicId)
       ? topicId
@@ -241,7 +242,7 @@ export default function App() {
   }
 
   function selectLevel(l) {
-    if (!l.available || l.id === levelId) return;
+    if (l.id === levelId) return;
     goToTopic(l.id, activeFor(l, activeMap, now));
   }
 
@@ -355,7 +356,8 @@ export default function App() {
     <NavigationContext.Provider value={{ goTo: goToTopic }}>
     <div style={{ fontFamily: "'Segoe UI', sans-serif", minHeight: "100vh", background: theme.bg, color: theme.text }}>
       <div style={{ background: theme.headerGradient, padding: "18px 20px", textAlign: "center", position: "relative" }}>
-        <div className="app-theme-control" style={{ position: "absolute", top: "14px", right: "16px" }}>
+        <div className="app-header-bar">
+          <LevelMenu level={level} now={now} onSelect={selectLevel} />
           <ThemePicker themeId={themeId} onSelect={selectTheme} />
         </div>
 
@@ -364,28 +366,6 @@ export default function App() {
 
         <div style={{ marginTop: "12px", display: "flex", justifyContent: "center", minWidth: 0, width: "100%" }}>
           <GlobalSearch onSelect={goToTopic} now={now} />
-        </div>
-
-        <div style={{ marginTop: "12px", display: "flex", gap: "8px", justifyContent: "center", flexWrap: "wrap" }}>
-          {LEVELS.map(l => (
-            <button
-              key={l.id}
-              onClick={() => selectLevel(l)}
-              disabled={!l.available}
-              aria-pressed={l.id === levelId}
-              title={l.available ? l.label : "Próximamente"}
-              style={{
-                padding: "6px 14px", borderRadius: "20px",
-                border: l.id === levelId ? "1px solid rgba(255,255,255,0.9)" : "1px solid rgba(255,255,255,0.3)",
-                background: l.id === levelId ? "rgba(255,255,255,0.2)" : "rgba(255,255,255,0.06)",
-                color: "#fff", fontSize: "12px", fontWeight: l.id === levelId ? 700 : 500,
-                cursor: l.available ? "pointer" : "not-allowed",
-                opacity: l.available ? 1 : 0.45,
-              }}
-            >
-              {l.label}{!l.available && " 🔒"}
-            </button>
-          ))}
         </div>
       </div>
 

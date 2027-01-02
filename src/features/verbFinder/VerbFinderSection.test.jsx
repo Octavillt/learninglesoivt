@@ -5,13 +5,14 @@ import App from "../../App";
 import { LEVELS } from "../../constants/levels";
 import { scrollToAndHighlight } from "../../constants/highlightMatch";
 import { VERB_BANK } from "./data";
+import { openMenu, openModule } from "../../test/levelMenu";
 
 const TOTAL = VERB_BANK.length;
 const IRREGULAR = VERB_BANK.filter(verb => verb.kind === "irregular").length;
 const REGULAR = VERB_BANK.filter(verb => verb.kind === "regular").length;
 
 function openVerbFinder() {
-  fireEvent.click(screen.getByRole("button", { name: "📒 Verbos", exact: true }));
+  openModule("📒 Verbos");
 }
 
 function moduleSearch() {
@@ -40,10 +41,10 @@ afterEach(() => {
 describe("Verbos a la mano — lugar en la plataforma", () => {
   it("aparece como módulo independiente entre Básico VI y el Quiz", () => {
     const ids = LEVELS.map(level => level.id);
-    expect(ids.indexOf("verbos")).toBe(ids.indexOf("basico6") + 1);
+    expect(ids.indexOf("verbos")).toBeGreaterThan(ids.indexOf("basico6"));
     expect(ids.at(-1)).toBe("quiz");
     render(<App />);
-    expect(screen.getByRole("button", { name: "📒 Verbos", exact: true })).toBeEnabled();
+    expect(openMenu().getByRole("button", { name: "📒 Verbos" })).toBeEnabled();
   });
 
   it("abre como herramienta de consulta, sin ruta de módulo ni autoevaluación", () => {
@@ -59,7 +60,7 @@ describe("Verbos a la mano — lugar en la plataforma", () => {
 
   it("entra al Quiz por sus secciones, no como la lección de consulta", () => {
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "🎯 Quiz", exact: true }));
+    openModule("🎯 Quiz");
     const modules = within(screen.getByLabelText("Módulo")).getAllByRole("option").map(option => option.textContent);
     expect(modules).toContain("📒 Verbos");
     const sections = within(screen.getByLabelText("Sección")).getAllByRole("option").map(option => option.textContent);
@@ -70,7 +71,7 @@ describe("Verbos a la mano — lugar en la plataforma", () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-11-01T12:00:00-06:00"));
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "Básico VI", exact: true }));
+    openModule("Básico VI");
     const navigation = within(screen.getByRole("navigation", { name: "Temas del módulo" }));
     const topics = navigation.getAllByRole("button");
     fireEvent.click(topics.at(-1));
@@ -313,7 +314,7 @@ describe("Verbos a la mano — Mis verbos, práctica y audio", () => {
 
   it("la leyenda de símbolos solo aparece en el módulo de verbos", () => {
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "Básico II", exact: true }));
+    openModule("Básico II");
     fireEvent.click(within(screen.getByRole("navigation", { name: "Temas del módulo" })).getByRole("button", { name: "🏃 Verbos irregulares" }));
     expect(screen.getByText("COLORES")).toBeInTheDocument();
     expect(screen.queryByText("SÍMBOLOS")).not.toBeInTheDocument();
@@ -419,7 +420,7 @@ describe("Verbos a la mano — buscador global y enlaces", () => {
   it("vuelve a la lección desde la que se buscó el verbo", async () => {
     const user = userEvent.setup();
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "Básico V", exact: true }));
+    openModule("Básico V");
     await user.type(screen.getByPlaceholderText("Buscar tema o palabra..."), "bought");
     await user.keyboard("{Enter}");
     fireEvent.click(screen.getByRole("button", { name: /Volver a ⏪ Pasado simple/ }));
@@ -432,7 +433,7 @@ describe("Verbos a la mano — buscador global y enlaces", () => {
   ])("enlaza %s · %s con el módulo, también cuando su lista no tiene el verbo", async (levelLabel, topicLabel) => {
     const user = userEvent.setup();
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: levelLabel, exact: true }));
+    openModule(levelLabel);
     fireEvent.click(within(screen.getByRole("navigation", { name: "Temas del módulo" })).getByRole("button", { name: topicLabel }));
     expect(screen.getByRole("button", { name: new RegExp(`Consulta los ${TOTAL} verbos`) })).toBeInTheDocument();
 
@@ -445,7 +446,7 @@ describe("Verbos a la mano — buscador global y enlaces", () => {
 
   it("enlaza Pasado simple con el módulo", () => {
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "Básico V", exact: true }));
+    openModule("Básico V");
     fireEvent.click(screen.getAllByRole("button", { name: /Verbos a la mano|Consulta los/ })[0]);
     expect(screen.getByRole("heading", { level: 2, name: "📒 Verbos a la mano — Verb Finder" })).toBeInTheDocument();
   });

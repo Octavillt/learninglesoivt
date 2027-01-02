@@ -8,12 +8,13 @@ import { searchTopics } from "../../constants/searchIndex";
 import { getByTopic } from "../quiz/questions";
 import ReviewOfTensesSection from "./ReviewOfTensesSection";
 import { DETECTOR, PRACTICE, SAME_VERB, TENSES, TRAPS } from "./data";
+import { openModule } from "../../test/levelMenu";
 
 const LABEL = "🧭 Repaso de tiempos verbales";
 const HEADING = "🧭 Repaso de tiempos verbales — Review of Tenses";
 
 function openSection() {
-  fireEvent.click(screen.getByRole("button", { name: "Básico V", exact: true }));
+  openModule("Básico V");
   fireEvent.click(within(screen.getByRole("navigation", { name: "Temas del módulo" })).getByRole("button", { name: LABEL, exact: true }));
 }
 
@@ -104,7 +105,7 @@ describe("Review of Tenses — disponibilidad temporal", () => {
     vi.setSystemTime(NOVEMBER_EXAM_END + 1);
     saveActiveTopic("basico5", "reviewOfTenses");
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "Básico V", exact: true }));
+    openModule("Básico V");
     expect(screen.getByRole("heading", { level: 2, name: /Pasado simple/ })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: LABEL, exact: true })).not.toBeInTheDocument();
   }, 30000);

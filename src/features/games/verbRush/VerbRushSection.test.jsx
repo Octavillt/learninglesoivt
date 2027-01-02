@@ -5,6 +5,7 @@ import { searchTopics } from "../../../constants/searchIndex";
 import { QUESTIONS } from "../../quiz/questions";
 import { STORAGE_KEY, emptyProgress, loadProgress } from "../shared/gameProgress";
 import { VERB_BY_BASE } from "../shared/verbRounds";
+import { openModule } from "../../../test/levelMenu";
 
 const button = name => screen.getByRole("button", { name });
 const exercise = () => screen.getByRole("region", { name: "Ejercicio" });
@@ -20,7 +21,7 @@ const right = () => {
 
 function openRush() {
   render(<App />);
-  fireEvent.click(screen.getByRole("button", { name: "🎮 Juegos", exact: true }));
+  openModule("🎮 Juegos");
   fireEvent.click(button("⏱️ Contrarreloj"));
 }
 
