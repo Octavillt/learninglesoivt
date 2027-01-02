@@ -251,23 +251,6 @@ body {
 }
 
 @media (min-width: 700px) {
-  .app-header-bar {
-    margin: 0;
-  }
-
-  .app-header-bar > * {
-    position: absolute;
-    top: 14px;
-  }
-
-  .app-header-bar > .level-menu {
-    left: 16px;
-  }
-
-  .app-header-bar > .theme-picker {
-    right: 16px;
-  }
-
   .nav-scroller {
     flex-wrap: wrap !important;
     overflow-x: visible !important;
@@ -277,6 +260,16 @@ body {
   .nav-wrap::before,
   .nav-wrap::after {
     display: none;
+  }
+}
+
+@media (min-width: 820px) {
+  .app-header-bar {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    right: 16px;
+    margin: 0;
   }
 }
 

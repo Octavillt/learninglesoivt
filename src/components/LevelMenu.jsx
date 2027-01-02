@@ -3,7 +3,6 @@ import { LEVEL_GROUPS, openLevels } from "../constants/levels";
 
 export default function LevelMenu({ level, now, onSelect }) {
   const [open, setOpen] = useState(false);
-  const rootRef = useRef(null);
   const buttonRef = useRef(null);
   const panelId = useId();
 
@@ -35,7 +34,7 @@ export default function LevelMenu({ level, now, onSelect }) {
   }
 
   return (
-    <div className="level-menu" ref={rootRef} onBlur={handleBlur}>
+    <div className="level-menu" onBlur={handleBlur}>
       <button
         ref={buttonRef}
         type="button"
